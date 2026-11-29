@@ -1,5 +1,7 @@
 # An engineering standard for AI agents
 
+![build standard: software that works today and is easy to change next month. A project layout drawn like an engineering plan: README.md at the top, then docs/, src/ and tests/](media/build-standard-hero.jpg)
+
 **AI agents can build software that works today and is painful to change next month. A better prompt doesn't fix that. A standard the agent follows from the first file does.**
 
 This is that standard, packaged as an Agent Skill. It makes structure, clear ownership, tests, documentation and Git hygiene part of the build instead of a clean-up job for later — and it scales down, so a small project stays small.
