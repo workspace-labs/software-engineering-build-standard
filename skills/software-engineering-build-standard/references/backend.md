@@ -30,8 +30,10 @@ documentation and rate limits separately.
   (for example, OIDC), keep it with the library's state and nonce checks in §92.
   Mail scanners open links. A GET on an emailed action link opens a page without completing
   the action or spending its one-time token. Let the person press a button that sends a
-  write request. For a sign-in link managed by an accepted provider or library, follow its
-  documented protections. Keep the mail client's one-click unsubscribe POST working.
+  write request. If an accepted sign-in provider or library owns the emailed link flow,
+  follow its documented protections. This includes sign-in, password reset and email
+  verification. A mail service that only delivers the message does not own the flow.
+  Keep the mail client's one-click unsubscribe POST working.
   To check, use a caller allowed to make the change. Send each GET and HEAD the product
   supports for that resource or action and compare the business data before and after.
   It must match. A signed-out refusal cannot prove this.

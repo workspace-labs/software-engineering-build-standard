@@ -82,7 +82,7 @@ messages, but two callers can both pass a check before either writes.
 - If the store cannot express a rule, such as bookings that must never overlap, use an
   atomic write or a transaction or lock proven to prevent competing writes from breaking
   it. A transaction's default isolation may let both writes succeed. A small local tool
-  without a database, such as one that saves a settings file, needs none for this (§22).
+  does not need to add a database just to enforce its data rules (§22).
 - Give the person a clear answer when a known rule rejects a write. Over HTTP, return a
   suitable 4xx in the §66 error shape, often 409 for a conflict. Keep raw database errors
   private and reserve 5xx for server failures. Report unrelated failures separately.
