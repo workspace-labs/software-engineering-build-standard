@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.19.0 — 2026-11-30
+
+- S1. Keep business data safe when a browser or mail scanner opens a link. Check GET and
+  HEAD with someone who has permission to make the change (§66).
+- S2. Make the store enforce rules such as one booking per slot. Check what happens when
+  two people try to book it at once, and give the person who misses out a clear answer (§39).
+
+No rule IDs were added or removed.
+
 ## 1.18.0 — 2026-11-27
 
 - F11. Keep a local action and its audit record in one transaction. After an interrupted payment, check the original charge and record its confirmed success once.

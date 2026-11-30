@@ -4,6 +4,35 @@ The dated records below distinguish executed checks from behavioral exercises an
 Each record remains evidence for its original revision; earlier cross-platform results do not
 certify the current local release candidate.
 
+## 1.19.0 local candidate — 2026-11-30
+
+Started from clean `main` at `b25284efd8d40b6a1fe9e3e1826ba0d3b048790f`.
+The 23-file package on `release/1.19.0` has SHA-256 digest
+`f5aa97f1223aa8b5b2cd07a5d6bd740f070a025f1472feef66631bc1c77b2582`
+using the path-and-content recipe in the 1.16.0 entry.
+
+Ran `python3 -B -m unittest discover -s tests -v` on arm64 macOS.
+
+- Python 3.9.6 passed 58/58 on the base and 58/58 on the candidate, zero skips.
+- Python 3.15.2 passed 58/58 on the base and 58/58 on the candidate, zero skips.
+
+Read the candidate instructions in §§66 and 39 against each of the six cases.
+
+a. A GET on a Delete link cannot delete the record. Deleting requires an authorized write.
+b. A required OIDC sign-in callback may use GET with the library protections in §92.
+c. A mail scanner can open the page without completing the action or using the token.
+   The person's button sends the write. An accepted sign-in provider or library that owns
+   the flow supplies its documented protections. One-click unsubscribe still uses POST.
+d. Two people booking the last slot at the same time get one saved booking and a clear
+   conflict answer for the other person. The proof calls for overlapping writes on a
+   disposable copy with the product's store engine and relevant settings.
+e. Before adding a unique rule, find duplicate rows and take them to the owner under §43.
+   The owner decides what to do before any rows are changed or deleted.
+f. A small tool that saves one settings file keeps using the file (§22).
+
+Behavioral agent exercises: NOT RUN. These six results are readings of the instructions.
+No HTTP requests, database writes or cross-platform CI runs were part of this check.
+
 ## 1.18.0 local candidate — 2026-11-27
 
 Base commit `5522c9b38e3471ae85a1b9c797023fb0e1bdf76e` (v1.17.0), clean before
