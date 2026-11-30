@@ -6,6 +6,8 @@ certify the current local release candidate.
 
 ## 1.20.0 local candidate — 2026-11-30
 
+### Original candidate at `4548740`
+
 Created `release/1.20.0` from clean `main` at `fd81e33845f60e6c9c9d1f57c952252265c5b081`.
 The 23-file installable package has SHA-256 digest
 `88d13b01655655f05c7dca0f5d2822ac0ec039ddd6b67d8c9461f26fb81f062c`
@@ -66,6 +68,43 @@ Each result below quotes the words that decide it. These were readings of instru
   flagged makes the result unacceptable, whatever the overall score.
   “The owner decides which mistakes matter most and what is acceptable.” “A failed required
   example or a forbidden result is unacceptable however good the average.”
+
+### Add-on 1 — finding the rules
+
+The Add-on 1 package has 23 files and SHA-256 digest
+`0eabb6bef631e47ebe46a61e30d24f485e9fd04e6f698fe92318b659b23f5775`
+using the same recipe as the original candidate. On arm64 macOS, the suite above
+passed 58/58 on Python 3.9.6 and 58/58 on Python 3.15.2, zero skips on each.
+
+Read these six routes starting at SKILL.md. Cases a, b, c and f use the §105 link or its
+trigger at line 136. Cases d and e use the chooser at line 235. Its AI service link is
+in references/trees/README.md at line 24. The Stage 3 heading is at ai-service.md line 52.
+The evaluations row in layout-map.md at line 236 also links directly to that heading.
+
+- **a. Bookings dashboard for staffing.** Follow the §105 link before building the monthly count that managers use to plan
+  staffing.
+  “build or change a calculated number people rely on to decide or act” “write the rule down and
+  walk the cases nobody mentioned”
+- **b. Saved customer name.** Displaying the saved name alone does not send the agent to §105.
+  “Simply displaying a stored fact or an informational count does not trigger this route.”
+- **c. Informational search count.** Displaying the result count for information alone does not send the agent to §105.
+  “Simply displaying a stored fact or an informational count does not trigger this route.”
+- **d. Prompt improvement in an existing app.** Start at the chooser, open its AI service example and follow Stage 3 for the examples
+  used to improve the prompt. Keep the app’s structure.
+  “In a new or existing project, use the chooser’s AI service example when adding or improving a
+  product feature that itself calls a model.” “Keep the project’s established structure.” “When
+  you use evaluation examples to improve an AI feature, reserve some representative examples for
+  an independent final check.”
+- **e. AI agent builds an app whose features never call a model.** Using an AI coding agent alone does not activate the AI feature route.
+  “when adding or improving a product feature that itself calls a model.” “project that never
+  calls a model never grows any of this.”
+- **f. Two meanings for one number.** If people would understand the two definitions differently, the main guide assigns
+  the decision to the owner.
+  “The owner decides cases that change money, access or data and choices that change what the
+  number means to people.”
+
+Reread the ten original cases above. All ten outcomes still follow from §105 and Stage 3.
+All 18 deciding quotations still match. Both rule files are byte-identical to `4548740`.
 
 Behavioral agent exercises: **NOT RUN**. The checks above cover the package and its wording.
 

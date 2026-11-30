@@ -233,7 +233,7 @@ The `ai/` paths below belong inside the owning app's source root, as shown in
 | `ai/contracts/` | the first shape a model answer must satisfy, checked like any other external input (§39) |
 | `ai/memory/` | the first thing carried between runs — with an owner, like any other state (§13) |
 | `ai/runtime/` | the first time this runs in the real product |
-| `ai/evaluations/` | the first prompt worth not breaking — this is the AI part's test folder |
+| `ai/evaluations/` | the first prompt worth not breaking — this is the AI part's test folder. When evaluation examples guide improvements to the feature, follow [Stage 3 of the AI service example](trees/ai-service.md#stage-3--real-users-real-stakes) even if this folder is absent. |
 
 ## Tests
 

@@ -6,6 +6,7 @@
   Check it against a worked example and show when data is missing, incomplete or out of date (§105).
 - N2. When examples guide changes to an AI feature, keep some examples for a separate
   final check. Report the mistakes that matter and whether every required example passed.
+- The main guide now points to both rules when they apply, and the layout map links to the AI check.
 
 No rule IDs were added or removed.
 
