@@ -159,8 +159,11 @@ Prefer code whose structure explains itself. Comments explain why, invariants, n
 ## §105 Business rules and edge cases
 
 **Due at:** the first feature whose result depends on a rule about the product: who may do
-what, what something costs, what is allowed and when. A static page or a plain display of
-stored data earns none of this (§22).
+what, what something costs, what is allowed and when. This includes the first calculated
+number people rely on to decide or act, whether on a screen, in a report, in an export or
+in a message. Simply displaying a stored fact such as a customer name earns none of this,
+on a static page or elsewhere (§22). Counts shown only for information, such as the number
+of search results, need no calculation checks.
 
 A request describes the ordinary day. "Make a booking site" does not mention two people
 taking the same slot, a refund after a cancellation or an empty basket. Those cases are
@@ -179,9 +182,33 @@ part of the feature, and the person asking may not know to raise them.
   - **halfway:** the step fails after the previous one succeeded (§42, §67).
 - A case whose answer changes money, access, what data is kept or what a customer was
   promised is the owner's decision. Ask in plain words with a recommended answer (§84);
-  never invent a business rule silently. For the remaining cases choose the safest
+  never invent a business rule silently. For cases that need no owner decision, choose the safest
   ordinary behaviour and write it beside the rule.
 - Each rule and each kept case has a test at the domain boundary, named in the rule's own
   words, runnable without the screen or the network where practical (§8, §15, §74).
 - A rule lives in one place (§8). The screen, the API and the job call it; none repeats it.
 - When a rule changes, its sentence, its code and its test change in the same change (§19).
+
+### Calculated numbers
+
+- For a number covered above, such as a total, average, percentage or rate, write a short
+  definition where the project keeps product decisions. Name the data source and what the
+  calculation includes and excludes. Where they affect the result, give the period, its
+  start and end, the time zone, the unit, the rounding and what a percentage or rate is
+  divided by. If the choice changes what people understand or decide, ask the owner to
+  choose (§84) and record the choice.
+- Use one calculation everywhere the number appears. It can live in code, a query or a
+  reporting tool. Saved or cached results must come from that calculation. Give numbers
+  with different meanings different names.
+- Show a genuine zero as 0. If data is missing, a source fails or the data is incomplete,
+  show that state. Never present it as 0 or as a complete result. When there is nothing
+  to divide by, show the percentage or rate as unavailable unless its approved definition
+  says otherwise. When age could change a decision, show when the data was last updated
+  and flag it when it is out of date.
+- When combining tables, count each intended record once. Use its identity (§39) to spot
+  repeats. Keep distinct records even when their visible values match.
+- Work out the expected answer separately, for example by hand, using a few synthetic
+  records. Never take it from the calculation under test. Cover the included, excluded,
+  boundary, missing-data, zero and combined-table cases this number can reach. For the
+  same data and filters, check that every place showing it agrees apart from documented
+  rounding.

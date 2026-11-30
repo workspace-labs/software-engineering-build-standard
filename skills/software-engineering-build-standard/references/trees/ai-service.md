@@ -64,6 +64,29 @@ the tool may close it.
                           record model/prompt versions and eval locations before incidents
 ```
 
+When you use evaluation examples to improve an AI feature, reserve some representative
+examples for an independent final check. This applies to changes to the prompt, examples,
+model or settings. Keep the reserved examples and near copies out of the improvement work,
+including the prompt, its built-in examples and any content prepared from the evaluation
+examples. Normal product content the feature needs to search may stay, even when it
+contains the answer.
+
+Keep final-check examples and their results out of decisions about changes. If an example
+or its result guides a change, it becomes a working example. Replace it with a fresh
+representative example before the next final check. Every example the owner or client
+requires must still pass, and you can use it while building. The separate check is extra.
+If there are too few suitable examples beyond the required and working examples, report
+that there was no independent final check and what remains unproven. Never invent client
+facts to fill the gap.
+
+Report how many examples you checked and which mistakes mattered alongside any score.
+For a feature that flags or sorts items, these might be missed cases and false alarms.
+The owner decides which mistakes matter most and what is acceptable. Never invent an accuracy target.
+A failed required example or a forbidden result is unacceptable however good the average.
+A small set cannot establish how often the feature will be right in real use. Follow §27.
+Use synthetic examples where possible. Use real or private examples only when their use
+is authorized and they are protected.
+
 ## What this tree must never do
 
 - Never let a model's output write to persistence, call tools or reach users without passing

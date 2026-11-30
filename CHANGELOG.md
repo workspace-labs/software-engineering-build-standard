@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.20.0 — 2026-11-30
+
+- N1. Define what a calculated number counts when people use it to make a decision.
+  Check it against a worked example and show when data is missing, incomplete or out of date (§105).
+- N2. When examples guide changes to an AI feature, keep some examples for a separate
+  final check. Report the mistakes that matter and whether every required example passed.
+
+No rule IDs were added or removed.
+
 ## 1.19.0 — 2026-11-30
 
 - S1. Keep business data safe when a browser or mail scanner opens a link. Check GET and

@@ -4,6 +4,71 @@ The dated records below distinguish executed checks from behavioral exercises an
 Each record remains evidence for its original revision; earlier cross-platform results do not
 certify the current local release candidate.
 
+## 1.20.0 local candidate — 2026-11-30
+
+Created `release/1.20.0` from clean `main` at `fd81e33845f60e6c9c9d1f57c952252265c5b081`.
+The 23-file installable package has SHA-256 digest
+`88d13b01655655f05c7dca0f5d2822ac0ec039ddd6b67d8c9461f26fb81f062c`
+using the path-and-content recipe in the 1.16.0 entry.
+
+Ran `python3 -B -m unittest discover -s tests -v` on arm64 macOS against the repository package.
+
+- Python 3.9.6 passed 58/58 on the baseline and 58/58 on the candidate, zero skips in each run.
+- Python 3.15.2 passed 58/58 on the baseline and 58/58 on the candidate, zero skips in each run.
+
+### Ten readings of the written rules
+
+Read cases a–f against §105 and g–j against Stage 3 of the AI service tree.
+Each result below quotes the words that decide it. These were readings of instructions.
+
+- **a. Cancelled bookings.** The owner chooses whether cancellations count toward “Bookings this
+  month” and the definition records the choice.
+  “write a short definition where the project keeps product decisions.” “Name the data source
+  and what the calculation includes and excludes.” “If the choice changes what people understand
+  or decide, ask the owner to choose (§84) and record the choice.”
+- **b. Failed source or empty month.** A failed source shows a failure. A complete month with no
+  bookings shows 0.
+  “Show a genuine zero as 0.” “If data is missing, a source fails or the data is incomplete,
+  show that state. Never present it as 0 or as a complete result.”
+- **c. Completion rate with no tasks.** Show the rate as unavailable unless the approved
+  definition specifies another outcome.
+  “When there is nothing to divide by, show the percentage or rate as unavailable unless its
+  approved definition says otherwise.”
+- **d. Two payments with equal amounts.** Count both payment IDs. Count one payment only once if
+  combining tables repeats it.
+  “When combining tables, count each intended record once. Use its identity (§39) to spot
+  repeats. Keep distinct records even when their visible values match.”
+- **e. Screen and export.** Both use the same calculation. Matching data and filters must
+  produce matching results apart from documented rounding.
+  “Use one calculation everywhere the number appears.” “For the same data and filters, check
+  that every place showing it agrees apart from documented rounding.”
+- **f. Name display and search count.** Showing a saved customer name or an informational search
+  count adds no calculation checks.
+  “Simply displaying a stored fact such as a customer name earns none of this, on a static page
+  or elsewhere (§22).” “Counts shown only for information, such as the number of search results,
+  need no calculation checks.”
+- **g. Twenty examples used to improve a prompt.** Passing all 20 working examples supplies no
+  independent final result.
+  “When you use evaluation examples to improve an AI feature, reserve some representative
+  examples for an independent final check.” “Keep final-check examples and their results out of
+  decisions about changes.”
+- **h. A reserved failure guides a prompt change.** The failed example becomes a working example
+  and needs a fresh replacement before the next final check.
+  “If an example or its result guides a change, it becomes a working example. Replace it with a
+  fresh representative example before the next final check.”
+- **i. Five required examples and no others.** All five must pass. Report that there was no
+  independent final check and explain what remains unproven.
+  “Every example the owner or client requires must still pass, and you can use it while
+  building. The separate check is extra.” “If there are too few suitable examples beyond the
+  required and working examples, report that there was no independent final check and what
+  remains unproven.”
+- **j. A forbidden miss of an urgent message.** Missing a message the owner said must always be
+  flagged makes the result unacceptable, whatever the overall score.
+  “The owner decides which mistakes matter most and what is acceptable.” “A failed required
+  example or a forbidden result is unacceptable however good the average.”
+
+Behavioral agent exercises: **NOT RUN**. The checks above cover the package and its wording.
+
 ## 1.19.0 local candidate — 2026-11-30
 
 Started from clean `main` at `b25284efd8d40b6a1fe9e3e1826ba0d3b048790f`.
