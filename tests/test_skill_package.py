@@ -456,6 +456,10 @@ class SkillPackageTests(unittest.TestCase):
         readme = checked_local_path(REPO / "README.md", REPO).read_text(encoding="utf-8")
         public_summary = next(line for line in readme.splitlines()
                               if line.startswith("- **Give every job one home.**"))
+        sizing = next(line for line in readme.splitlines() if line.startswith("- **Size the work first.**"))
+        for condition in ("searches across files for anything connected to it", "stands alone",
+                          "leaves saved data unchanged"):
+            self.assertIn(condition, sizing)
         self.assertIn(trigger, public_summary)
         self.assertIn("A file that does one job is never cut to meet a number.", public_summary)
         self.assertIn("A tiny fix in a long file gets a focused check.", public_summary)
@@ -468,7 +472,7 @@ class SkillPackageTests(unittest.TestCase):
         # reviewed change to §7 or its summary line, replace the fingerprint.
         self.assertIn("A review that finds one responsibility ends there: the file stays whole.", alarms)
         self.assertEqual(hashlib.sha256(section.encode("utf-8")).hexdigest(),
-                         "891fdac31a8ac992c30b3256c3cb57feee10b8aa74e8e6580da6efa220c91878",
+                         "4ef93180c07f52bd3ef7df073cf13237f028a0ce351b271cdf23b845b3aea3d0",
                          "§7 wording changed: review it, then update this fingerprint")
         self.assertEqual(hashlib.sha256(bullet.encode("utf-8")).hexdigest(),
                          "3189b1cebabe6d471b02839c968bbb95e033235ced1829118df0edd1285a3f60",

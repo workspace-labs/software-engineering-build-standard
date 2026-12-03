@@ -67,7 +67,9 @@ controls become due at their own triggers below.
   machine.**
 - Graceful shutdown finishes or safely stops in-flight requests and jobs when the server
   stops; do not abandon partially completed work without an explicit recovery path.
-- **Logs are due at the first error worth keeping**, as in the layout map. Make them
+- **Logs are due at the first error worth keeping**, such as a save that could fail for a real user.
+  When unsure, start the log. A missing log cannot be written afterwards.
+  A one-file tool with no realistic failure needs no log. Make logs
   structured, carry one request id through the request, and never log a secret or personal
   data (§27).
 - **Metrics and alerts are due at the first deployment someone depends on.** Record enough

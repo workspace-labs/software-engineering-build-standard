@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.21.0 — 2026-12-04
+
+- Check what connects to a change before calling it tiny. A screen that starts remembering a choice changes what the project saves.
+- If a requested file count or size would split jobs in the wrong places, show the owner where each job lives and let them decide before editing. Added sources for the file-size guidance.
+- Give examples for when to group tests and start logging failures. List each feature in the scope document and explain hidden rules on their own page.
+- Give incremental refactoring and the checks for each slice their own definitions under their existing rule numbers.
+
 ## 1.20.1 — 2026-12-03
 
 - A01. Include the licence in a copied skill folder and check it against the original.

@@ -70,6 +70,9 @@ each, named in that same file (§5, §6, §11).
 
 ## Root files and documentation
 
+From the first feature, keep one list in `docs/scope.md`. Give every feature one line with its name and what it does.
+For a one-file tool with one feature, its existing scope sentence counts if it names and describes that feature.
+
 | Piece | Due at |
 |---|---|
 | the six pieces above | day one |
@@ -91,7 +94,7 @@ each, named in that same file (§5, §6, §11).
 | `docs/adr/` | the first real decision (§36, §77) |
 | `docs/adr/README.md` (index) | the second ADR (§77) |
 | `docs/api/` | the first endpoint something else calls |
-| `docs/features/` | the first feature a newcomer would have to ask about |
+| `docs/features/` | Write a page only for a feature with a hidden rule someone could not guess by looking. If someone had to ask “Why does it work this way?”, give it a page explaining the rule and why it exists. |
 | `docs/deployment/` | the first release — and where the domain, DNS and certificate ownership are recorded (§91) |
 | `docs/operations/` | the first time it is built, signed, shipped or released — and where backup and restore live |
 | `docs/security.md` | the first stored data, sign-in, network call or secret |
@@ -154,7 +157,7 @@ each, named in that same file (§5, §6, §11).
 | `security/authorization/`, `permissions/` | the first thing one caller may do and another may not |
 | `validation/` | the first check that lives outside a schema |
 | configuration boundary such as `config/` | the first server setting — read configuration in one place, with `.env.example` at the app root when settings use environment variables (§49, §69) |
-| `logging/` | the first error worth keeping — never a secret, never personal data (§27) |
+| `logging/` | the first error worth keeping, such as a save that could fail for a real user. When unsure, start the log. A missing log cannot be written afterwards. A one-file tool with no realistic failure needs no log. Never record a secret or personal data (§27). |
 | `Dockerfile` at the app's build-context root | the chosen way to run or deliver the app uses a container image (§70) |
 | `.dockerignore` beside the Dockerfile | the first Dockerfile, to keep excluded files out of its build context (§70) |
 | `compose.yaml` at the local setup root | the first local multi-service setup, even when the app itself runs outside a container (§70) |
@@ -244,7 +247,7 @@ cross apps, so no check has two homes.
 
 | Folder | Due at |
 |---|---|
-| `tests/unit/` | the first split, once a flat `tests/` holds more than a handful of files |
+| `tests/unit/` | the first split, when unit tests become hard to find in a flat `tests/`. A handful might be about 5 to 7 files. Use ease of finding a test to decide when to split. |
 | `tests/integration/` | the first two parts that must work together |
 | `tests/contract/` | the first interface both sides of this repository own (§39) |
 | `tests/architecture/` | the first boundary worth guarding automatically — the check that dependencies still point inward |
@@ -254,7 +257,7 @@ cross apps, so no check has two homes.
 | `tests/security/` | the first sign-in, permission or secret (§27) |
 | `tests/fixtures/` | the first test needing data — never real user data |
 
-A flat `tests/` is correct while it holds a handful of files.
+A flat `tests/` is fine for a handful of files, for example about 5 to 7. Keep it flat while tests are easy to find.
 
 ## Settings, commands, tools, published files
 

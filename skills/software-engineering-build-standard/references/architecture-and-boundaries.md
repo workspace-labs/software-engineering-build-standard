@@ -80,11 +80,17 @@ A review that finds one responsibility ends there: the file stays whole. Through
 
 After any split, run the program through its original entry point or public import and run the existing tests before calling it done. Take restructuring beyond the task through the Human Gate.
 
+Choose the number of files from the jobs you found. A target count from a rule or the owner does not decide the split. If a requested count or size does not fit those jobs, stop before editing. Tell the owner what they asked for, show each job with its line range, and recommend how to group the jobs. Wait for the owner's decision.
+
 - **Functions and hooks:** review any that pass about 40 to 50 lines.
 - **No minimum file size.** A small file is fine if it has one job.
 - Stricter project or owner limits still apply (§61). An accepted rule that replaces these alarms takes precedence. A higher ceiling alone leaves the alarms in place.
 
 The 400 to 500 review and the reason over 1,000 are this standard's choices. They draw on ESLint `max-lines` (300 when enabled), SwiftLint (400 warning and 1,000 error by default), Pylint (1,000 per module by default) and Sonar (when active, 1,000 for JavaScript/TypeScript and 750 for Java). Google's TypeScript guide advises considering a split at about 40 lines per function.
+
+MITRE notes that file size depends on the product and that “CISQ recommends a default threshold value of 1000.” The Racket style guide calls 10,000 lines too large for a module, 1,000 “tolerable” and 500 “the right size.” [CWE-1080](https://cwe.mitre.org/data/definitions/1080.html) · [Racket style guide §3.2](https://docs.racket-lang.org/style/Units_of_Code.html)
+
+Longer code can also make an AI task harder. Li et al. (2025) found that code-understanding performance “drops dramatically when the long code length is greater than 32K”. Raju et al. (2026) found that successful bug-fixing runs “typically remain under 20k-30k tokens”. Both measure tokens across a task. Neither measured lines in one file or established a file-size limit. [LongCodeU](https://arxiv.org/html/2503.04359) · [The Limits of Long-Context Reasoning in Automated Bug Fixing](https://arxiv.org/html/2602.16069v2)
 
 ## §8 Domain logic must have a home
 

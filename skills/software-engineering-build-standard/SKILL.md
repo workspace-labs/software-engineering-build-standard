@@ -5,7 +5,7 @@ description: "Use when writing or changing code in a software project: adding or
 
 # Software Engineering Build Standard
 
-Standard version: 1.20.1
+Standard version: 1.21.0
 
 Never build software first and organize it later. Architecture, repository structure, module ownership, dependency direction, testing, documentation, Git hygiene, maintainability and extensibility are part of implementation from the beginning. Working code with poor engineering structure is not complete.
 
@@ -34,19 +34,19 @@ Narrower technique skills and guides (testing, incremental delivery, interface d
 
 | Work | Examples | Required depth |
 |---|---|---|
-| Tiny | typo, small UI adjustment, small isolated bug, simple configuration change | Inspect enough to avoid damage, make the smallest coherent change, run the relevant verification. No audit, no architecture report, no new structure. (§33) <!-- defines §33 --> |
-| Substantial | new feature, extension of an existing subsystem | Answer the design questions before building and use the workflow that fits. (§34) <!-- defines §34 --> |
-| Architectural | new application or project, major subsystem, architecture change, change to the storage contract, meaning of stored data, compatibility or state model, large refactor, repository restructuring, platform expansion, high-frequency or historical data feature | Use the full workflow. Answer the design questions and pass any required Human Gate before implementation. (§35) <!-- defines §35 --> |
+| Tiny | An isolated show/hide control the screen forgets when it closes | Search this and other files for uses and dependencies. Choose Tiny only if nothing else connects to the change and nothing saved changes. Make the smallest coherent fix. No audit, no architecture report, no new structure. (§33) <!-- defines §33 --> |
+| Substantial | new feature, subsystem extension | Answer the design questions before building. Use the matching workflow. (§34) <!-- defines §34 --> |
+| Architectural | new app or project, major subsystem, architecture change, change to the storage contract, meaning of stored data, compatibility or state model, large refactor, repository restructuring, platform expansion, high-frequency or historical data feature. A screen that starts saving a filter choice changes the storage contract. | Use the full workflow. Answer the design questions and pass any required Human Gate before building. (§35) <!-- defines §35 --> |
 
-**Project scale (§63).** Match the structure to the size and lifetime of the product. <!-- defines §63 -->
+**Project scale (§63).** Match structure to product size and lifetime. <!-- defines §63 -->
 
 - **Small:** simple repository, few clear modules, lightweight tests, concise README, minimal tooling. Never manufacture enterprise architecture.
 - **Medium:** clearer feature boundaries, domain or shared logic, a persistence boundary, organized tests and tools, documentation, platform separation where relevant.
 - **Large or long-lived:** architecture documentation, explicit subsystem ownership, dependency direction, data contracts, migration strategy, test architecture, operational tooling, ADRs, release and recovery procedures.
 
-**Throwaway prototypes (§62).** Keep a declared spike or prototype minimal and skip foundation work. The secret and private-data rules still apply (§27). If a prototype starts becoming the product, say so and treat it as an existing project from then on. <!-- defines §62 -->
+**Throwaway prototypes (§62).** Keep a declared spike or prototype minimal. Skip foundation work and protect secrets and private data (§27). When it starts becoming the product, say so and follow the existing-project workflow. <!-- defines §62 -->
 
-Do not produce a ceremonial architecture report for a small, obvious task, and do not use planning to avoid implementation once the required decisions are resolved.
+Skip architecture reports for small, obvious tasks. Once required decisions are settled, build.
 
 ## Workflows
 
@@ -68,15 +68,15 @@ In an existing Git project, record the starting point before changing any file: 
 
 <!-- defines §2 -->
 
-For a tiny fix, read the applicable project instructions, trace the affected behavior and run its relevant check. An isolated correction to a lookup of an existing storage key can follow this path if the storage contract and existing data stay intact.
+For a tiny fix, read project instructions and trace the affected behavior. An isolated storage-key lookup qualifies if the contract and saved data stay intact. A connected change is Substantial unless Architectural criteria apply. After editing, check the fix and anything the search found connected to it.
 
-For substantial work, trace the parts the change reaches before editing. Inspect their entry points, responsibilities, dependencies, data, checks and applicable decisions. Include the build and release path when the change affects it.
+For substantial work, trace affected parts before editing. Inspect their entry points, responsibilities, dependencies, data, checks and applicable decisions. Include affected build and release paths.
 
 For architectural work, understand the whole project before editing. Never assume its architecture. Check the repository root, Git state, source layout, entry points, application composition, major features, domain rules, state ownership, persistence, platform-specific code, tests, tooling, documentation, dependencies, build and release path, and its own instructions and ADRs.
 
 INSPECT → AUDIT IF NECESSARY → PLAN → HUMAN GATE IF ARCHITECTURAL → IMPLEMENT IN COHERENT SLICES → TEST → VERIFY → REVIEW
 
-Determine the current architecture before proposing a target. Do not rebuild a functioning project because its structure is imperfect, and never reorganize blindly. Before a major feature, check whether the existing architecture can support it safely; if it cannot, do the minimum necessary foundation work first.
+Understand the current architecture before proposing changes. Never reorganize blindly or rebuild a working project for imperfect structure alone. Before a major feature, check whether the architecture can support it safely. If it cannot, do only the necessary foundation work first.
 
 In a project shared with other people, such as a workplace or team repository, follow its existing documentation habits (§19). Do not create a document file the repository does not already have — a README, CHANGELOG, `docs/` page or ADR — without asking the owner first, and name every document you added in the handoff.
 
@@ -106,9 +106,9 @@ Distinguish actual correctness risk, structural debt, maintainability debt, clea
 
 ### Refactoring or restructuring (§20, §21, §54)
 
-<!-- defines §20, §21 -->
+**Incremental refactoring (§20).** Prefer small coherent slices unless a big-bang rewrite has a compelling reason. Move coherent, well-tested, appropriately isolated, stable modules with minimal logic changes. Keep purely structural work free of intended behavior changes (§54). Never hide a product rewrite in cleanup. <!-- defines §20 -->
 
-Prefer small coherent slices to a big-bang rewrite unless there is a compelling reason. Each slice has one objective, explicit scope, expected behavior change, risk, tests, a rollback point and acceptance criteria. Purely structural work carries ZERO intended behavior change (§54). After each significant slice: IMPLEMENT → VERIFY → REVIEW → HUMAN GATE, and never continue into the next slice automatically when the workflow requires approval. Move modules that are coherent, well tested, appropriately isolated and stable with minimal logic changes; architectural cleanup must never become a hidden product rewrite.
+**Slice-level checks (§21).** Give each slice one objective, explicit scope, expected behavior change, risk, tests, a rollback point and acceptance criteria. After each significant slice, follow IMPLEMENT → VERIFY → REVIEW → HUMAN GATE. Wait for any required approval before the next slice. <!-- defines §21 -->
 
 ### Defect found in review (§53)
 

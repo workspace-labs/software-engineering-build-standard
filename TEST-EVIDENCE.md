@@ -4,6 +4,50 @@ The dated records below distinguish executed checks from behavioral exercises an
 Each record remains evidence for its original revision; earlier cross-platform results do not
 certify the current local release candidate.
 
+## 1.21.0 owner decisions — 2026-12-04
+
+On arm64 macOS, the clean 1.20.1 base `05629f3` passed 65/65 on Python 3.15.2.
+The candidate passed all 77 offline tests on both Python 3.9.6 and 3.15.2, with zero
+skips, using `-B -m unittest discover -s tests -v`. Twelve new tests cover sizing,
+the two refactoring definitions, file-splitting decisions, source wording and layout
+guidance. The existing alarm test also checks the public sizing summary. Its §7
+fingerprint was updated after reading the diff. Historical evidence below is unchanged.
+
+On Python 3.15.2, copied the candidate to a temporary directory for isolated controls.
+Each run changed one location, ran the relevant test with unittest discovery and
+`-k`, and restored the text. All 80 final mutations returned exit 1 with the intended
+assertion failure. The intact scratch copy passed 77/77. The controls were:
+
+| Runs | Change tested separately |
+|---|---|
+| 1–9 | Remove the cross-file search, isolation finding, saved-data condition, temporary control, saved filter, storage-contract reason, connected-work size, fix check, or connected check. |
+| 10–13 | Remove the marker or title of §20 or §21, one at a time. |
+| 14–21 | Remove jobs as the basis, rule/owner origin, count or size, stop before editing, original request, jobs with ranges, recommendation, or owner's decision. |
+| 22–32 | Remove each of the three table labels, then each of eight parts of the file-size evidence (the standard's own choice, product dependence, CISQ's default, three Racket sizes and the two source links). |
+| 33–41 | Remove each AI attribution, finding or link, the task-token unit, the distinction from file lines, or the limit on the conclusion. |
+| 42–47 | Remove “handful”, the 5 to 7 example or the practical decision in each of the two test-folder instructions. |
+| 48–56 | Remove the feature-list trigger, home, one-line duty, name and purpose, one-file allowance, hidden-rule condition, visible-behavior distinction, question or explanation. |
+| 57–71 | From each of the layout map, backend guide and API tree remove the logging trigger, user-failure example, tie-breaker, missing-log reason or one-file exemption. |
+| 72–74 | Remove the cross-file search, isolation or saved-data condition from the public README. |
+| 75–80 | Delete §20, delete §21, merge both paragraphs, drop “small coherent” in §20, replace the significant-slice trigger in §21, or add an earlier beginner alarm to the table. |
+
+Compared every package Markdown file with its base blob. All 106 IDs had one
+definition, in the same files and order. The 192 heading anchors matched. Local
+links and fragments resolved, all 21 references were reachable, and the tree chooser
+linked each of its ten examples once. The offline cl100k_base encoder counted 4,999
+tokens in the SKILL.md body (including the blank line after YAML), 5,150 in the whole
+file. A single-skill static scan of the baseline and candidate completed with the
+same ten structural findings: the staged tree examples are reached through the chooser.
+Neither scan found a broken skill.
+
+Opened the MITRE, Racket and two arXiv sources linked from §7 and checked the quoted
+words and units. The two AI studies report task-level token measurements.
+The 24-file candidate package digest was
+`109511e5f8090184c20c824bde81cce422f7794f677293dcb7dc7d20a485f99a`
+(SHA-256 over sorted relative names, a NUL and each file's binary SHA-256).
+The worked examples were readings of instructions. No model exercise, installation
+or hosted cross-platform run was performed for this revision.
+
 ## 1.20.1 file-size alarm Fix 1 (N1) — 2026-12-04
 
 On macOS arm64, the 64 tests at `b232822` passed in two separate copies with the
