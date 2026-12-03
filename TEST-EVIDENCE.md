@@ -4,6 +4,35 @@ The dated records below distinguish executed checks from behavioral exercises an
 Each record remains evidence for its original revision; earlier cross-platform results do not
 certify the current local release candidate.
 
+## 1.20.1 file-size alarm Fix 1 (N1) — 2026-12-04
+
+On macOS arm64, the 64 tests at `b232822` passed in two separate copies with the
+old library and CLI rows restored respectively. Added one wording test over folder
+triggers in the tree examples and CLI rows in the layout map. The real text passed
+65/65 with zero skips on Python 3.9.6 and 3.15.2.
+
+For each row below, ran `python3 -B -m unittest discover -s tests -v` on a fresh
+copy with the final test, using Python 3.15.2. Also ran it with
+`-k test_source_folders_are_not_earned_by_file_size_or_count`. Counts are passes.
+
+| Scratch input | Focused | Full |
+|---|---:|---:|
+| Intact, including the website collection that outgrows hand-written pages | 1/1 | 65/65 |
+| Library module row restored from `480ab19`: too big for one file | 0/1 | 64/65 |
+| CLI layer row restored from `1e153b6`: when a command stops being one file | 0/1 | 64/65 |
+| Library module rationale removed | 0/1 | 64/65 |
+| Website styles folder earned because styles are too big for one file | 0/1 | 64/65 |
+| Website styles folder earned when a command spans two files | 0/1 | 64/65 |
+| CLI infrastructure row earned when a command spans two files | 0/1 | 64/65 |
+| Website styles folder earned when a stylesheet exceeds 500 lines | 0/1 | 63/65 |
+| Rename the website content folder, keeping the hand-written-pages rationale | 1/1 | 65/65 |
+| Two files share the same theme rules | 1/1 | 65/65 |
+| Two themes need separate owners, with 625 lines mentioned as context | 1/1 | 65/65 |
+
+Only the new test failed on each red control except the 500-line plant, where the
+existing §7 test also rejected repeating its threshold in a tree. These are static
+wording checks. No model exercise or installation ran.
+
 ## 1.20.1 file-size alarm repairs — 2026-12-03
 
 Base `480ab19`. On arm64 macOS, the intact base and revised candidate each passed

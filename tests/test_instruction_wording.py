@@ -23,6 +23,47 @@ def words(text):
 
 
 class DecisionWordingTests(unittest.TestCase):
+    def test_source_folders_are_not_earned_by_file_size_or_count(self):
+        references = package.SKILL / "references"
+        trees = package.checked_local_path(references / "trees", package.SKILL)
+        layout = package.checked_local_path(references / "layout-map.md", package.SKILL)
+        triggers = []
+        for tree in sorted(trees.glob("*.md")):
+            text = package.checked_local_path(tree, package.SKILL).read_text(encoding="utf-8")
+            # Join hanging descriptions inside tree diagrams, preserving distinct entries.
+            text = re.sub(r"\n[ \t]{12,}(?=\S)(?![^\n]*earned by:)", " ", text)
+            for entry, reason in re.findall(r"(?m)^([^\n]*?)[ \t]+earned by:[ \t]*(.*)$", text):
+                if "/" in entry or "folder" in entry:
+                    triggers.append((tree.name, entry.strip(), reason))
+
+        for row in layout.read_text(encoding="utf-8").splitlines():
+            if row.startswith("| CLI:"):
+                entry, reason = row.strip("|").split("|")
+                triggers.append((layout.name, entry.strip(), reason))
+
+        # Losing the library rationale entirely was the original green deletion.
+        self.assertTrue(any(doc == "library.md" and entry == "<module>/"
+                            and "separate internal job" in reason
+                            for doc, entry, reason in triggers), "Missing library module responsibility")
+        self.assertTrue(any(doc == layout.name for doc, _, _ in triggers), "Missing CLI triggers")
+
+        # Test size as the trigger. A shared job can mention two files, and a
+        # content collection can outgrow hand-written pages without sizing source.
+        measure = (r"(?:(?:more than one|multiple|several|two|three|a second|\d+) (?:source )?files?"
+                   r"|(?:too many|[\d,]+) (?:lines|loc))")
+        size_trigger = re.compile(
+            r"\b(?:too (?:big|large|long) for (?:a single |a |one )?(?:source )?file"
+            r"|(?:file|module|command) (?:is|gets|grows|becomes) too (?:big|large|long)"
+            r"|(?:stops being|no longer fits (?:in|into)) (?:a single|one) (?:source )?file"
+            rf"|(?:spans|has|reaches|exceeds|passes|crosses|grows (?:to|past)|there are|over) {measure}"
+            rf"|{measure} (?:exist|is reached|are reached)|(?:line|file)[ -]count alone)\b"
+        )
+        for doc, entry, reason in triggers:
+            with self.subTest(document=doc, entry=entry):
+                trigger = words(reason).rstrip(".")
+                self.assertNotRegex(trigger, size_trigger, reason)
+                self.assertNotRegex(trigger, rf"^(?:the )?{measure}$", reason)
+
     def test_tiny_fix_excludes_audit_report_and_new_structure(self):
         sizing = section("SKILL.md", "## Size the work before acting")
         tiny = re.search(r"^\| Tiny \|.*$", sizing, re.MULTILINE)
