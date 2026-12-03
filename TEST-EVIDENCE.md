@@ -4,6 +4,42 @@ The dated records below distinguish executed checks from behavioral exercises an
 Each record remains evidence for its original revision; earlier cross-platform results do not
 certify the current local release candidate.
 
+## 1.21.0 Fix 1 — 2026-12-04
+
+The reviewed candidate `b93ffdb` passed 77/77 before edits. On arm64 macOS,
+the corrected package passed all 78 offline tests with zero skips on both
+Python 3.9.6 and 3.15.2 (`-B -m unittest discover -s tests`). With the final
+sizing tests against the reviewed text, two methods failed (six assertions
+including subtests). Restoring the corrected text passed all five focused tests.
+
+On Python 3.15.2 each of 23 separate mutations in disposable copies failed the
+intended assertion, exit 1. These check the two findings from the first review.
+
+- F1, runs 1–4: move the saved filter to Tiny, copy it to Tiny, move it to
+  Architectural, copy it to Architectural.
+- F1, runs 5–10: remove each protection for existing values, format, meaning or
+  compatibility from Substantial, then remove the default check or the missing/broken
+  value check.
+- F1, runs 11–14: remove format, meaning, compatibility or the qualification that
+  the data already exists from Architectural.
+- F2, runs 15–19: remove the typo, small UI adjustment, small isolated bug or
+  simple configuration change example, then remove the README typo sentence.
+- F2, runs 20–23: remove the show/hide example, cross-file search, isolation
+  condition or saved-data condition. Restoring the copy returned it to 5/5.
+
+Reran the previous 80 controls listed below, updating runs 5 and 6 for the new
+Substantial filter example and its existing-data condition. All 80 mutations
+failed as expected. The intact scratch checkout passed 78/78.
+
+The package retained all 106 rule IDs and 192 heading anchors. Local links and
+fragments resolved and all 21 references were reachable. The static skills scan
+again reported ten indirect tree-guide paths through their chooser and zero broken
+skills. The entry-point body measured 5,000 tokens using offline cl100k_base,
+including the blank line after YAML. The setting-to-README comparison moved to
+the existing §85 handover reference, which the entry point links at the same
+trigger. The five sizing cases were readings of the published instructions.
+No model exercise or hosted CI ran for this correction.
+
 ## 1.21.0 owner decisions — 2026-12-04
 
 On arm64 macOS, the clean 1.20.1 base `05629f3` passed 65/65 on Python 3.15.2.

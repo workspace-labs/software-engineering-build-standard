@@ -34,9 +34,9 @@ Narrower technique skills and guides (testing, incremental delivery, interface d
 
 | Work | Examples | Required depth |
 |---|---|---|
-| Tiny | An isolated show/hide control the screen forgets when it closes | Search this and other files for uses and dependencies. Choose Tiny only if nothing else connects to the change and nothing saved changes. Make the smallest coherent fix. No audit, no architecture report, no new structure. (§33) <!-- defines §33 --> |
-| Substantial | new feature, subsystem extension | Answer the design questions before building. Use the matching workflow. (§34) <!-- defines §34 --> |
-| Architectural | new app or project, major subsystem, architecture change, change to the storage contract, meaning of stored data, compatibility or state model, large refactor, repository restructuring, platform expansion, high-frequency or historical data feature. A screen that starts saving a filter choice changes the storage contract. | Use the full workflow. Answer the design questions and pass any required Human Gate before building. (§35) <!-- defines §35 --> |
+| Tiny | typo, small UI adjustment, small isolated bug, simple configuration change, or an isolated show/hide control the screen forgets when it closes | Search this and other files for uses and dependencies. Choose Tiny only if nothing else connects to the change and nothing saved changes. Make the smallest coherent fix. No audit, no architecture report, no new structure. (§33) <!-- defines §33 --> |
+| Substantial | new feature, subsystem extension, a screen that starts saving a filter choice | Adding a new saved value is Substantial if existing values, their format, meaning and compatibility stay unchanged. Check the default and what happens if the value is missing or broken (§43, §44). Answer the design questions before building. Use the matching workflow. (§34) <!-- defines §34 --> |
+| Architectural | new app or project, major subsystem, architecture change, change to the format, meaning or compatibility of existing saved data, state model change, large refactor, repository restructuring, platform expansion, high-frequency or historical data feature | Use the full workflow. Answer the design questions and pass any required Human Gate before building. (§35) <!-- defines §35 --> |
 
 **Project scale (§63).** Match structure to product size and lifetime. <!-- defines §63 -->
 
@@ -200,7 +200,7 @@ For substantial work, apply the [definition of done, self-check and handoff](ref
 
 Reconcile [project coverage and approved documents (§87)](references/coverage-and-evidence.md#87-project-coverage-and-approved-documents) against actual evidence before claiming substantial work complete. Preserve the project’s human-only approval and checked statuses.
 
-When code starts reading or changes a configuration setting, load [the handover settings requirements (§85)](references/team-and-lifecycle.md#85-the-ten-year-handover). Compare the settings read by the code with the README Settings section and the examples for the actual configuration sources. Each setting needs its name, purpose and where to obtain its value. Use `.env.example` for environment-backed settings.
+When code starts reading or changes a setting, run the [handover check](references/team-and-lifecycle.md#85-the-ten-year-handover).
 
 For meaningful builder work, including a small change to a contract, load `engineering-builder-handoff` before your final message if it is installed. It sets the handoff format. Skip it for tiny fixes unless the owner or project requires a handoff. Skip it for review or explanation alone.
 

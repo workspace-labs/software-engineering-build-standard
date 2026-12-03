@@ -2,24 +2,49 @@
 
 import unittest
 
+import test_skill_package as package
 from test_instruction_wording import section, words
+
+
+def sizing_row(size):
+    sizing = section("SKILL.md", "## Size the work before acting")
+    matches = [line for line in sizing.splitlines() if line.startswith(f"| {size} |")]
+    if len(matches) != 1:
+        raise AssertionError(f"Expected one {size} row, found {len(matches)}")
+    return words(matches[0])
 
 
 class SizingAndRefactoringTests(unittest.TestCase):
     def test_tiny_requires_a_dependency_search_and_two_findings(self):
-        sizing = section("SKILL.md", "## Size the work before acting")
-        tiny = next(line for line in sizing.splitlines() if line.startswith("| Tiny |"))
+        tiny = sizing_row("Tiny")
         for condition in ("search this and other files for uses and dependencies",
                           "choose tiny only if nothing else connects to the change", "nothing saved changes"):
             with self.subTest(condition=condition):
-                self.assertIn(condition, words(tiny))
+                self.assertIn(condition, tiny)
 
     def test_temporary_control_and_new_saved_preference_have_distinct_sizes(self):
-        sizing = section("SKILL.md", "## Size the work before acting")
-        tiny = next(line for line in sizing.splitlines() if line.startswith("| Tiny |"))
-        architectural = next(line for line in sizing.splitlines() if line.startswith("| Architectural |"))
-        self.assertIn("show/hide control the screen forgets when it closes", words(tiny))
-        self.assertIn("a screen that starts saving a filter choice changes the storage contract", words(architectural))
+        tiny = sizing_row("Tiny")
+        substantial = sizing_row("Substantial")
+        architectural = sizing_row("Architectural")
+        self.assertIn("show/hide control the screen forgets when it closes", tiny)
+        self.assertIn("a screen that starts saving a filter choice", substantial)
+        self.assertIn("adding a new saved value is substantial if existing values, their format, "
+                      "meaning and compatibility stay unchanged", substantial)
+        self.assertIn("check the default and what happens if the value is missing or broken", substantial)
+        self.assertIn("change to the format, meaning or compatibility of existing saved data", architectural)
+        for size, row in (("Tiny", tiny), ("Architectural", architectural)):
+            with self.subTest(wrong_size=size):
+                self.assertNotIn("filter choice", row)
+
+    def test_tiny_examples_and_public_typo_example(self):
+        tiny = sizing_row("Tiny")
+        for example in ("typo", "small ui adjustment", "small isolated bug", "simple configuration change"):
+            with self.subTest(example=example):
+                self.assertIn(example, tiny)
+        readme = package.checked_local_path(package.REPO / "README.md", package.REPO)
+        sizing = next(line for line in readme.read_text(encoding="utf-8").splitlines()
+                      if line.startswith("- **Size the work first.**"))
+        self.assertIn("A typo gets the smallest safe change.", sizing)
 
     def test_connected_fix_is_resized_and_checked(self):
         existing = words(section("SKILL.md", "### Existing project"))
