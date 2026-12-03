@@ -35,7 +35,7 @@ It keeps private settings out of shared history and explains where the key lives
 
 What goes wrong: unrelated jobs become tangled, so changing one thing can break another.
 Instead: your agent gives different responsibilities clear homes; it does not split a file just to make it shorter.
-For example, the composition root is the place that connects the parts when the app starts. [§7]
+For example, the composition root is the place that connects the parts when the app starts. [See the file-size alarms in §7](../skills/software-engineering-build-standard/references/architecture-and-boundaries.md#file-size-alarms).
 
 ### 3. Building without tests
 

@@ -413,22 +413,37 @@ class SkillPackageTests(unittest.TestCase):
                 self.assertIn(threshold, alarms)
         rows = {row.split(" | ")[0].lstrip("| "): row for row in alarms.splitlines() if row.startswith("| ")}
         # Match the depth to the change before applying the size thresholds.
-        self.assertIn("adds a responsibility, materially grows the file, or exposes coupling", alarms)
+        trigger = "adds a responsibility, materially grows the file, or exposes coupling that affects the work"
+        self.assertIn(trigger, alarms)
         self.assertIn("check the affected behavior without making a line-range inventory", alarms)
         self.assertIn("Stricter project or owner limits still apply (§61).", alarms)
+        for instruction in (
+            "Use the size after the change.",
+            "Check a new file once, when finished and before delivery.",
+            "Cover hand-written code, tests and stylesheets.",
+            "Exclude generated files, lockfiles, pure data files and documents such as Markdown and logs.",
+            "Use the project's accepted counting rule.",
+            "Otherwise count every physical line, including blanks and comments.",
+            "Generated code or data inside a hand-written file counts too.",
+            "An earlier review stands until a change adds a responsibility or exposes coupling that affects the work.",
+            "Growth within the same job leaves that review valid.",
+            "The first time the file passes 1,000, write the reason for keeping it whole even if the earlier review still stands.",
+            "After any split, run the program through its original entry point or public import "
+            "and run the existing tests before calling it done.",
+        ):
+            self.assertIn(instruction, alarms)
         # Once review is due, it covers a longer unreviewed file too.
         review = rows["400 to 500 lines"]
         for action in ("List the file's responsibilities with line ranges",
                        "then check the warning signs above",
                        "When the review is due, include a longer file that has not had it"):
             self.assertIn(action, review)
-        # 1,001 lines: reviewed, then whole only with a reason; no wording waives the reason.
+        # Missing paperwork alone never earns a split.
         reason = rows["Over 1,000 lines"]
-        for action in ("After the same review", "stays whole only with a written reason",
-                       "Otherwise split it by responsibility"):
+        for action in ("To keep the file whole, write why", "Split only where separate jobs need a boundary."):
             self.assertIn(action, reason)
-        self.assertIn("Over 1,000 lines, write that finding down; it is the written reason.", alarms)
-        self.assertIn("a file of exactly 1,000 lines needs no written reason, one of 1,001 does", alarms)
+        self.assertIn("Through exactly 1,000 lines, no record is needed.", alarms)
+        self.assertIn("At 1,001 or more, put the reason in a short comment at the top of the file.", alarms)
         self.assertNotRegex(alarms, r"(?i)\b(optional|may skip|can skip|not required)\b")
         self.assertEqual(rows["About 300 lines"], "| About 300 lines | Soft target | Nothing. |")
         # One home for the numbers: the other guides and trees cite §7 and do not restate them.
@@ -438,17 +453,25 @@ class SkillPackageTests(unittest.TestCase):
                     self.assertNotRegex(document.read_text(encoding="utf-8"),
                                         r"(?i)\b(300|400|500|1,?000)[ -]lines?\b")
         summary = (SKILL / "SKILL.md").read_text(encoding="utf-8")
-        self.assertIn("never split a cohesive file just to meet a line count.", summary)
-        self.assertIn("only start that review", summary)
+        readme = checked_local_path(REPO / "README.md", REPO).read_text(encoding="utf-8")
+        public_summary = next(line for line in readme.splitlines()
+                              if line.startswith("- **Give every job one home.**"))
+        self.assertIn(trigger, public_summary)
+        self.assertIn("A file that does one job is never cut to meet a number.", public_summary)
+        self.assertIn("A tiny fix in a long file gets a focused check.", public_summary)
+        bullet = next(line for line in summary.splitlines() if line.startswith("- **No God files (§7).**"))
+        self.assertIn(trigger, bullet)
+        self.assertIn("An isolated fix gets a focused behavior check.", bullet)
+        self.assertIn("never split a cohesive file just to meet a line count.", bullet)
+        self.assertIn("(references/architecture-and-boundaries.md#file-size-alarms)", bullet)
         # A reversal that keeps every phrase above still changes these bytes. After a deliberate,
         # reviewed change to §7 or its summary line, replace the fingerprint.
         self.assertIn("A review that finds one responsibility ends there: the file stays whole.", alarms)
         self.assertEqual(hashlib.sha256(section.encode("utf-8")).hexdigest(),
-                         "120ad99cf26e62407efa8b85c9cf06e3039befe75ab1053c35c42e76f32f7d41",
+                         "891fdac31a8ac992c30b3256c3cb57feee10b8aa74e8e6580da6efa220c91878",
                          "§7 wording changed: review it, then update this fingerprint")
-        bullet = next(line for line in summary.splitlines() if line.startswith("- **No God files (§7).**"))
         self.assertEqual(hashlib.sha256(bullet.encode("utf-8")).hexdigest(),
-                         "a5b53f8341aa907403551b02466791fa6f562c3a1ee23a04478d824945235055",
+                         "3189b1cebabe6d471b02839c968bbb95e033235ced1829118df0edd1285a3f60",
                          "the §7 summary changed: review it, then update this fingerprint")
 
     def rule_prose(self, path, heading):

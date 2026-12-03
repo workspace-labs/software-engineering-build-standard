@@ -4,6 +4,42 @@ The dated records below distinguish executed checks from behavioral exercises an
 Each record remains evidence for its original revision; earlier cross-platform results do not
 certify the current local release candidate.
 
+## 1.20.1 file-size alarm repairs — 2026-12-03
+
+Base `480ab19`. On arm64 macOS, the intact base and revised candidate each passed
+64/64 with zero skips on Python 3.9.6 and 3.15.2 using
+`python3 -B -m unittest discover -s tests -v` (the quiet form runs the same suite).
+With the candidate test copied onto the original base, 63/64 passed on Python 3.15.2:
+the file-size alarm test failed on the missing instruction to use the size after the change.
+
+On Python 3.15.2, ran the focused test and the full suite on an intact disposable copy,
+then on 18 separate copies. Each deletion removed one passage from one file with the
+assertions and fingerprints intact. The focused command added `-p test_skill_package.py
+-k test_file_size_alarms_start_a_review_and_never_decide` to unittest discovery.
+Intact results were 1/1 and 64/64. Every deletion returned exit 1 in both runs. Only
+the alarm test failed (0/1 and 63/64).
+
+| Independent runs | Passage removed, one per run |
+|---|---|
+| 1–3 | The original no-length-only split, isolated-fix action, and stricter-limit sentences in §7 |
+| 4–5 | Just the isolated-fix condition in §7, then just the no-length-only split clause in SKILL.md |
+| 6–7 | README's one-job sentence, then its tiny-fix sentence |
+| 8–9 | Accepted counting rule, then default physical-line count |
+| 10–12 | Covered kinds, excluded kinds, then embedded generated code or data |
+| 13–14 | Size after change, then the finished-new-file checkpoint |
+| 15–17 | What reopens review, same-job growth, then the first crossing above 1,000 |
+| 18 | The post-split check using the original entry or public import and existing tests |
+
+Refreshed only the two SHA-256 wording checks for the §7 body and its SKILL.md summary.
+On the audit's offline cl100k_base encoder, the revised SKILL.md body is 4,993 tokens
+(5,144 with frontmatter). All 106 rule IDs and 192 package heading anchors matched the
+base. The 24-file candidate package digest is
+`6c0fcd9f2de76a511fd1299a83248c4803a1e0fb2a52bc11275cfd742192b50b`.
+
+Read all 28 cases from the original file-size check against the revised instructions.
+Each had a clear answer under its stated facts. These were text readings. No model
+exercise, installation, or hosted cross-platform test ran for this repair.
+
 ## 1.20.1 local audit repairs — 2026-12-03
 
 Base `1e153b6`. Before any package edits, added five decision checks to the 58 existing

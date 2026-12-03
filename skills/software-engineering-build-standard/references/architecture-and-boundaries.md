@@ -62,22 +62,29 @@ Do not split a cohesive file merely to satisfy an arbitrary line-count target.
 
 ### File-size alarms
 
-Apply the table when a change adds a responsibility, materially grows the file, or exposes coupling that affects the work. For an isolated fix within the existing responsibility, check the affected behavior without making a line-range inventory. Stricter project or owner limits still apply (§61).
+Apply the table when a change adds a responsibility, materially grows the file, or exposes coupling that affects the work. Forty lines that add a second job are material. Forty lines of comments or more cases of the same job are not. For an isolated fix within the existing responsibility, check the affected behavior without making a line-range inventory.
+
+Use the size after the change. Check a new file once, when finished and before delivery. Cover hand-written code, tests and stylesheets. Exclude generated files, lockfiles, pure data files and documents such as Markdown and logs. Use the project's accepted counting rule. Otherwise count every physical line, including blanks and comments. Generated code or data inside a hand-written file counts too.
 
 These numbers only start a review of responsibilities; no number decides anything alone.
 
 | Size | What it means | What to do |
 |---|---|---|
 | About 300 lines | Soft target | Nothing. |
-| 400 to 500 lines | Review | List the file's responsibilities with line ranges, then check the warning signs above. When the review is due, include a longer file that has not had it (for example, one first met at 650 lines). |
-| Over 1,000 lines | Written reason | After the same review, the file stays whole only with a written reason: generated code, a pure data table, or proven cohesion. Otherwise split it by responsibility. |
+| 400 to 500 lines | Review | List the file's responsibilities with line ranges, then check the warning signs above. When the review is due, include a longer file that has not had it. |
+| Over 1,000 lines | Written reason | To keep the file whole, write why: generated code, a pure data table, or proven cohesion. Split only where separate jobs need a boundary. |
+
+An earlier review stands until a change adds a responsibility or exposes coupling that affects the work. Growth within the same job leaves that review valid. The first time the file passes 1,000, write the reason for keeping it whole even if the earlier review still stands.
+
+A review that finds one responsibility ends there: the file stays whole. Through exactly 1,000 lines, no record is needed. At 1,001 or more, put the reason in a short comment at the top of the file. If it cannot take a comment, use the existing plan, debt register or handoff. Never create a document just for this.
+
+After any split, run the program through its original entry point or public import and run the existing tests before calling it done. Take restructuring beyond the task through the Human Gate.
 
 - **Functions and hooks:** review any that pass about 40 to 50 lines.
 - **No minimum file size.** A small file is fine if it has one job.
-- A review that finds one responsibility ends there: the file stays whole. Over 1,000 lines, write that finding down; it is the written reason.
-- "Over" means more than: a file of exactly 1,000 lines needs no written reason, one of 1,001 does.
+- Stricter project or owner limits still apply (§61). An accepted rule that replaces these alarms takes precedence. A higher ceiling alone leaves the alarms in place.
 
-The numbers come from widely used defaults: ESLint `max-lines` 300; SwiftLint 400 warning and 1,000 error; Sonar and Pylint 1,000; the Google TypeScript guide, about 40 lines per function.
+The 400 to 500 review and the reason over 1,000 are this standard's choices. They draw on ESLint `max-lines` (300 when enabled), SwiftLint (400 warning and 1,000 error by default), Pylint (1,000 per module by default) and Sonar (when active, 1,000 for JavaScript/TypeScript and 750 for Java). Google's TypeScript guide advises considering a split at about 40 lines per function.
 
 ## §8 Domain logic must have a home
 

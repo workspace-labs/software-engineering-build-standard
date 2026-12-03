@@ -20,6 +20,13 @@
 - A15. Check the scheduler's guarantees and protect each occurrence from duplicate effects.
 - A16. Route a model-calling feature to the AI example inside any kind of product.
 
+- L01. Give readers the same three reasons to review a file, including a change that reveals jobs tied together. Keep isolated fixes focused.
+- L02. Use the finished size and explain when an earlier review still answers the question.
+- L03. Say which files and lines count, including comments and data inside hand-written code.
+- L04. Give a library folder a separate job and check the original way into the program after a split.
+- L05. Keep the reason for a file over 1,000 lines where the project can find it without adding a document.
+- L06. Distinguish the standard's thresholds from the tools and style advice that informed them.
+
 ## 1.20.0 — 2026-11-30
 
 - N1. Define what a calculated number counts when people use it to make a decision.
