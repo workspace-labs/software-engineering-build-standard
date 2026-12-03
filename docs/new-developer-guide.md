@@ -34,7 +34,8 @@ It keeps private settings out of shared history and explains where the key lives
 ### 2. Putting everything in one giant file
 
 What goes wrong: unrelated jobs become tangled, so changing one thing can break another.
-Instead: your agent gives different responsibilities clear homes; it does not split a file just to make it shorter. [§7]
+Instead: your agent gives different responsibilities clear homes; it does not split a file just to make it shorter.
+For example, the composition root is the place that connects the parts when the app starts. [§7]
 
 ### 3. Building without tests
 
@@ -82,8 +83,8 @@ New structure arrives when it solves a real problem. [§22]
 
 What goes wrong: a new person cannot find the code or learn which settings are needed without the original builder.
 Instead: your agent grows the README, the project's starting guide, with run steps, a map of the real code and a settings list.
-The list explains what each setting does and where to get its value. Environment variables use
-`.env.example` and file-based settings use an example in the project's own format. [§19, §85]
+The list explains what each setting does and where to get its value. Environment variables are named settings passed to a program when it runs.
+Document their names in `.env.example`. For file-based settings, use an example in the project's own format. [§19, §85]
 
 ### 11. Building only for the normal day
 

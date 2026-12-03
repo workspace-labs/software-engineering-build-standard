@@ -5,7 +5,7 @@ description: "Use when writing or changing code in a software project: adding or
 
 # Software Engineering Build Standard
 
-Standard version: 1.20.0
+Standard version: 1.20.1
 
 Never build software first and organize it later. Architecture, repository structure, module ownership, dependency direction, testing, documentation, Git hygiene, maintainability and extensibility are part of implementation from the beginning. Working code with poor engineering structure is not complete.
 
@@ -23,7 +23,7 @@ This standard is general. It does not replace, and it yields to:
 
 - explicit task scope and explicit owner decisions, including the owner's standing instructions that apply across projects;
 - repository-local instructions (for example AGENTS.md, CLAUDE.md, contributing, engineering, layout or design guides);
-- accepted ADRs and accepted project-specific architecture;
+- accepted ADRs (architecture decision records, short notes explaining important design choices) and accepted project-specific architecture;
 - security requirements.
 
 When a project has a more specific accepted rule — a mandated folder layout, file-size limit, finding format, approval step, commit policy or delivery format — follow the project rule. When a project rule appears unsafe or contradictory, report the conflict with evidence instead of silently overriding it. Commits, pushes and approvals follow the project's and owner's rules: where you may not commit yourself, ask for the baseline or rollback point rather than skipping it.
@@ -84,11 +84,15 @@ In a project shared with other people, such as a workplace or team repository, f
 
 <!-- defines §3 -->
 
+#### The three-step chain
+
+1. **Plan.** Before building a whole project, read [§87](references/coverage-and-evidence.md#87-project-coverage-and-approved-documents) and use the approved requirements and plan from project-docs or equivalent approved documents. An explicit owner-approved exception covers only its stated scope. If neither covers the work, ask the owner and wait.
+2. **Build.** Apply this standard within the approved scope. An ordinary feature in an existing project uses its accepted plan.
+3. **Check.** Before deployment or handover of the finished build, use checkflow and wait for a clean check. If unavailable, ask the owner how to continue.
+
 REQUIREMENTS → ARCHITECTURE → REPOSITORY FOUNDATION → DATA/STATE MODEL → TEST STRATEGY → IMPLEMENTATION
 
-Before substantial feature development, decide: repository boundary, source structure, application composition, domain strategy, feature strategy, persistence boundary, platform boundaries, state ownership, dependency direction, testing strategy, tooling location, documentation location, generated-artifact policy and Git baseline. Decide where responsibilities belong before the project grows, but create only the minimum foundation the product needs — never dozens of speculative feature files, and no architecture a tiny project does not need. [references/layout-map.md](references/layout-map.md) carries the full layout and the moment each piece becomes due: start from the six pieces named there, and create only what the product has already earned.
-
-For new projects, read [project coverage and approved documents (§87)](references/coverage-and-evidence.md#87-project-coverage-and-approved-documents) before feature implementation. Reuse approved planning instead of creating competing requirements.
+Before substantial feature development, decide the repository boundary, source structure, application composition, domain and feature strategy, persistence and platform boundaries, state ownership, dependency direction, testing strategy, locations for tools and docs, generated-artifact policy and Git baseline. Start with the six pieces in the [layout map](references/layout-map.md). Add each responsibility only when the product earns it.
 
 ### Engineering-quality audit or cleanup (§28)
 
@@ -192,39 +196,19 @@ Never "make it work" by destroying data or bypassing safeguards.
 
 <!-- defines §64 -->
 
-Working code alone is not done. Before declaring substantial work complete, explicitly verify the requested behavior, architectural placement, tests, build/type/lint status where relevant, Git state where relevant, documentation impact, known risks, and whether a Human Gate is required. Then apply the definition of done, the self-check and the handoff in [references/review-and-completion.md](references/review-and-completion.md), in proportion to the task. Report any concerning self-check answer with the smallest appropriate correction. Never claim completion for verification that was not performed — say what remains unverified.
+For substantial work, apply the [definition of done, self-check and handoff](references/review-and-completion.md) in proportion to the task. Verify requested behavior, architectural placement, tests, build/type/lint and Git status where applicable, documentation impact, known risks and whether a Human Gate is required. Report the smallest correction for each concerning answer. Claim only checks performed and say what remains unverified.
 
 Reconcile [project coverage and approved documents (§87)](references/coverage-and-evidence.md#87-project-coverage-and-approved-documents) against actual evidence before claiming substantial work complete. Preserve the project’s human-only approval and checked statuses.
 
 When code starts reading or changes a configuration setting, load [the handover settings requirements (§85)](references/team-and-lifecycle.md#85-the-ten-year-handover). Compare the settings read by the code with the README Settings section and the examples for the actual configuration sources. Each setting needs its name, purpose and where to obtain its value. Use `.env.example` for environment-backed settings.
 
-When you are the builder and the work changed code or other project files, load the `engineering-builder-handoff` skill, if it is installed, before your final message; it sets the handoff's format. Do not load it for review-only or explanation-only work.
+For meaningful builder work, including a small change to a contract, load `engineering-builder-handoff` before your final message if it is installed. It sets the handoff format. Skip it for tiny fixes unless the owner or project requires a handoff. Skip it for review or explanation alone.
 
 ### Closing an audit or a restructuring (§73)
 
 <!-- defines §73 -->
 
-When work that began from an engineering audit (§28), or any substantial or architectural restructuring (§33–§35) — whatever it is called, however it began and however many slices it has — finishes or is stopped, including by the owner partway, reconcile it against the ORIGINAL audit, or the problems the restructuring set out to fix, not only the approved slices, and record the result where the project keeps its plan or debt register (§59):
-
-    ENGINEERING CLOSURE
-    Approved scope:      <slices> — complete / not complete
-    Original findings:   <n> resolved · <n> partly resolved · <n> deferred · <n> accepted as debt · <n> rejected · <n> still open
-    Target architecture: approved / partly decided / not decided
-    Remaining debt:      each item that blocks or affects planned work — why it remains, impact, the
-                         work it blocks, what reopens it (§57); the rest counted, with a pointer to the register
-    Status:              STOPPED — APPROVED SCOPE INCOMPLETE — <what is unfinished>, or
-                         APPROVED SCOPE COMPLETE — <what is not complete>, or a broad status (below)
-
-- `APPROVED SCOPE COMPLETE` is allowed only when the approved scope's own completion criteria are met. When they are not — for example when the owner stops the work partway through what was approved — the status is `STOPPED — APPROVED SCOPE INCOMPLETE`, naming what is unfinished.
-- A status that names the work's goal — foundation, restructuring, reorganization or engineering "complete" or "healthy" — or says "no findings remain" is allowed only when nothing is partly resolved, deferred, accepted as debt or still open and the target architecture is approved. Narrowing or renaming the phase to match the approved slices does not change this.
-- A count of findings names its set: "no open findings in the approved slices" is not "no open findings in the audit".
-- Rejected means the finding itself was wrong or does not apply, with the reason. A real problem the owner accepts permanently is accepted as debt: it stays in the remaining debt and is never presented as solved (§57), and declining a proposed fix never rejects the problem it was meant to fix. Every later copy of the closure — handoff, plan, README, changelog or notes — carries the same status.
-
-## The three-step chain
-
-1. **Plan.** For a whole project, start with the approved requirements and plan from project-docs or equivalent approved documents. An explicit owner-approved exception also lets work proceed within its stated scope. If the planning step is missing and neither approved equivalents nor an exception cover the work, ask the owner and wait.
-2. **Build.** Use this standard for the approved work. An ordinary feature in an existing project uses its accepted plan without repeating the whole-project planning step.
-3. **Check.** When the whole build is finished, use checkflow before deployment or handover. Wait for a clean check. If checkflow is unavailable, ask the owner how to continue.
+When audit-led work or any substantial or architectural restructuring finishes or stops, [reconcile the original findings or problems](references/review-and-completion.md#audit-and-restructuring-closure-73), including when the owner stops work partway.
 
 ## References — load only what the task needs
 

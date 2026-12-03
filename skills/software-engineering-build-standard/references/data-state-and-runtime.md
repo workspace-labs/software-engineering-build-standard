@@ -89,9 +89,11 @@ messages, but two callers can both pass a check before either writes.
 - Before adding a rule to existing data, find rows that already break it and follow §43.
   Show what needs a decision. The owner decides before anyone changes or deletes those rows.
 - Where writes can compete, use a disposable copy with the product's store engine and
-  relevant settings. Pick writes that each pass alone but would break the rule together,
-  such as two bookings for the last slot. Make them overlap in time. Check that exactly one
-  succeeds, the others get the expected answer and the saved data obeys the rule.
+  relevant settings. Pick writes that each pass alone but would break the rule together.
+  Make them overlap in time. Derive the expected outcomes from the constraint. For two
+  bookings competing for the last slot, exactly one succeeds. With two free places
+  and three requests for one place each, two succeed and one is refused. Check each
+  caller's answer and that the saved data obeys the rule.
   A mock or two writes in sequence cannot show this. Where writes cannot compete, try
   one invalid write and check that the store or its fallback refuses it.
 

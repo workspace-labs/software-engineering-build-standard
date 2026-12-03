@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.20.1 — 2026-12-03
+
+- A01. Include the licence in a copied skill folder and check it against the original.
+- A02. Check that an existing caller still works before treating an API addition as compatible.
+- A03. Give a command a new layer only when it has a job for that layer.
+- A04. Explain when a project grows past the starter kit and when a one-page tool earns data safeguards.
+- A05. Test the decisions and exceptions for calculated numbers, independent AI checks,
+  safe HTTP reads, checks at write time and recovery proof.
+- A06. Load the builder handoff for meaningful work or when explicitly requested.
+- A07. Check competing writes against the actual number of places available.
+- A08. Add AI state or memory only for behaviour the project needs.
+- A09. Use the same performance-test trigger in the pipeline example and layout map.
+- A10. Point builders to the toolchain exception for editing a generated file by hand.
+- A11. Point outside-service integrations to the module boundary and reliability rules.
+- A12. Show the planning gate at new-project entry and load the audit closure form when needed.
+- A13. Add Settings to the example README when the project first uses a setting.
+- A14. Explain unfamiliar engineering terms where a beginner first meets them.
+- A15. Check the scheduler's guarantees and protect each occurrence from duplicate effects.
+- A16. Route a model-calling feature to the AI example inside any kind of product.
+
 ## 1.20.0 — 2026-11-30
 
 - N1. Define what a calculated number counts when people use it to make a decision.

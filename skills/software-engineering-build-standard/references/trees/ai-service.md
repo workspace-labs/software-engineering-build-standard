@@ -92,5 +92,6 @@ is authorized and they are protected.
 - Never let a model's output write to persistence, call tools or reach users without passing
   its contract check (§39, §42).
 - Never log prompts or completions that carry private user data (§27).
-- Never build agents, orchestration or memory for a product that makes one model call —
-  stage 1 is complete on its own (§22).
+- Add an agent, orchestration or memory only when approved behavior needs it (§22). If one
+  call must remember a preference, use its existing owner or give that state one home (§13).
+  A stateless feature making one independent call needs none of these extras.

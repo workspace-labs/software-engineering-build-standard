@@ -164,3 +164,51 @@ class DecisionWordingTests(unittest.TestCase):
         for instructions in (tools, words(allowed)):
             self.assertNotRegex(instructions, grant)
             self.assertNotRegex(instructions, summary_write)
+
+    def test_calculations_use_independent_answers_for_decision_numbers(self):
+        rules = words(section("references/architecture-and-boundaries.md", "## §105 "))
+        self.assertRegex(rules, r"(?:work out|derive|compute) the expected (?:answer|result) "
+                                r"(?:separately|independently)")
+        self.assertRegex(rules, r"(?:never|do not) (?:take|get|derive) it from the calculation under test")
+        self.assertRegex(rules, r"counts [^.]*only for information[^.]*"
+                                r"(?:need no|do not require) calculation checks")
+
+    def test_ai_final_examples_stay_independent_unless_reclassified(self):
+        checks = words(section("references/trees/ai-service.md", "## Stage 3"))
+        self.assertRegex(checks, r"(?:reserve|set aside) [^.]*examples for an independent final check")
+        self.assertRegex(checks, r"if an example or its result (?:guides|informs) a change, "
+                                 r"it becomes a working example\. (?:replace|substitute) it")
+        self.assertRegex(checks, r"if there are too few [^.]*examples, (?:report|state) "
+                                 r"that there was no independent final check")
+        self.assertRegex(checks, r"(?:failed required example|forbidden result)[^.]*"
+                                 r"(?:unacceptable|a failure) (?:however good|regardless of) the average")
+
+    def test_safe_http_reads_preserve_business_data_and_protocol_exceptions(self):
+        api = words(section("references/backend.md", "## §66 "))
+        self.assertRegex(api, r"get and head safe to open\. (?:neither method may|both must never) "
+                              r"create, edit or delete records")
+        self.assertRegex(api, r"(?:logging|counting requests)[^.]*filling a cache (?:are fine|are allowed)")
+        self.assertRegex(api, r"if [^.]*sign-in protocol requires a get callback[^.]*"
+                              r"(?:keep|allow) it with [^.]*state and nonce checks")
+        self.assertRegex(api, r"without (?:completing|performing) the action or "
+                              r"(?:spending|consuming) its one-time token")
+        self.assertRegex(api, r"(?:use|choose) a caller (?:allowed|authorized) to make the change")
+        self.assertRegex(api, r"compare the business data before and after\. it must (?:match|be unchanged)")
+
+    def test_data_rules_are_enforced_on_write_with_a_local_fallback(self):
+        data = words(section("references/data-state-and-runtime.md", "## §39 "))
+        self.assertRegex(data, r"enforce it (?:where the data is written|at write time)")
+        self.assertRegex(data, r"use the store's (?:own )?constraints (?:where|when) supported")
+        self.assertRegex(data, r"if the store cannot express a rule[^.]*use an atomic write")
+        self.assertRegex(data, r"(?:small )?local tool (?:does not need to|need not) "
+                               r"add a database just to enforce its data rules")
+        self.assertRegex(data, r"where writes cannot compete, (?:try|attempt) (?:one|an) invalid write "
+                               r"and (?:check|verify) that the store or its fallback (?:refuses|rejects) it")
+
+    def test_recovery_proof_matches_the_promised_loss(self):
+        recovery = words(section("references/coverage-and-evidence.md", "## §89 "))
+        self.assertRegex(recovery, r"for local rollback, a copy beside the data (?:can|may) be enough")
+        self.assertRegex(recovery, r"if the promise covers loss [^.]*keep a copy somewhere that survives that loss")
+        self.assertRegex(recovery, r"restore from the surviving copy (?:using|with) the usual runtime permissions")
+        self.assertRegex(recovery, r"(?:read|inspect) meaningful restored data or (?:perform|run) an application operation")
+        self.assertRegex(recovery, r"(?:try|run) a failure control so failed/unusable recovery cannot look successful")

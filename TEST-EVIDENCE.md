@@ -4,6 +4,44 @@ The dated records below distinguish executed checks from behavioral exercises an
 Each record remains evidence for its original revision; earlier cross-platform results do not
 certify the current local release candidate.
 
+## 1.20.1 local audit repairs — 2026-12-03
+
+Base `1e153b6`. Before any package edits, added five decision checks to the 58 existing
+tests. On arm64 macOS, Python 3.9.6 and 3.15.2 each passed all 63 on the intact base.
+Using `ENGINEERING_SKILL_ROOT`, ran the same 63 tests against each isolated base copy
+with only the indicated original lines removed. On both interpreters, each run exited 1
+and only the corresponding new test failed.
+
+| Original passage under references/ | Lines removed | Decision detected |
+|---|---|---|
+| architecture-and-boundaries.md | 193–214 | Calculate the expected answer independently |
+| trees/ai-service.md | 67–88 | Reserve independent examples and report an unavailable check |
+| backend.md | 25–39 | Safe HTTP reads, emailed links and protocol exceptions |
+| data-state-and-runtime.md | 75–96 | Enforce data rules at write time and check the fallback |
+| coverage-and-evidence.md | 105–114 | Recover from a surviving copy and detect a failed restore |
+
+A separate base copy with ten equivalent wording changes passed 63/63 on both interpreters.
+The final candidate passed 64/64 with zero skips on each, using
+`python3 -B -m unittest discover -s tests -v` with each interpreter.
+The sixth new test copies the skill folder and compares its licence with the repository
+original. The documented Bash block copied all 24 files into a temporary destination,
+byte-identical to source. Omitting the licence from a copy made its test fail.
+The PowerShell path and hosted CI were not run on this Mac.
+
+The 106 published IDs retained their original owners, anchors and within-file order.
+All shipped mentions resolved, all 21 references were reachable from the entry point,
+and the chooser linked each of its ten examples once. All repository-local Markdown
+links resolved. Anonymous checks of the audit's 23 public URLs returned 200 after redirects.
+The static skill scan exited 0 with the existing grouped depth advisory for ten examples.
+
+On the audit's offline cl100k_base encoder, the complete entry changed from 5,717 to
+5,144 tokens and the body after frontmatter from 5,566 to 4,993. The original closure
+instructions, form and status rules matched byte for byte at their new location.
+The 24-file candidate package path-and-content digest is
+`6ae2e0db8a7e1346142302228175b01e8242c763bd7af594d3723400f8772e6f`.
+The installed discovery paths kept their base digest. No installation or model exercise ran.
+The counterexamples in the builder delivery are readings of the instructions.
+
 ## 1.20.0 local candidate — 2026-11-30
 
 ### Original candidate at `4548740`

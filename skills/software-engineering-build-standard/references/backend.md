@@ -39,8 +39,10 @@ documentation and rate limits separately.
   It must match. A signed-out refusal cannot prove this.
 - **Pagination is due at the first endpoint that returns a list that can grow.** Bound
   the page size, including a maximum enforced by the server.
-- Additive changes keep existing callers compatible. Breaking a published API goes
-  through the Human Gate (§30, §44); do not silently change its contract.
+- Check an addition against a previously valid caller. Send its original request and
+  check that it can still use the response. An optional field the caller can omit or
+  ignore is compatible if existing callers still work. Requiring a new field breaks
+  callers that omit it. Breaking a published API goes through the Human Gate (§30, §44).
 - **An API description in `docs/api/` is due at the first endpoint something else calls.**
   Use the project's appropriate format, such as OpenAPI, and keep it true with a contract
   test (§39).

@@ -30,12 +30,12 @@ Nothing here is decided before the project is understood (§2, §3, §33–§35)
 3. **Which pieces does that earn today?** Only those are created.
 4. **Build.** Every later change adds the one folder it has just earned.
 
-A one-page tool earns the first section and nothing else. A system with a website, a server and a
-database earns `apps/`, `data/migrations/` and `tests/contract/` on the day each one exists.
+Page count does not decide what is due. Data, security and privacy duties follow their own
+triggers, even for a one-page tool. A system with a website, a server and a database earns `apps/`, `data/migrations/` and `tests/contract/` on the day each one exists.
 
 ## Day one
 
-A new project starts with six pieces, and only these:
+A new project starts with six pieces:
 
 ```
 project-name/
@@ -52,8 +52,9 @@ source location wins (§61); when the current approved scope already requires mu
 deployables, their source lives in `apps/<name>/src/` from day one. Do not add an empty root
 `src/` beside them. A throwaway prototype follows its declared minimal scope (§62).
 
-**Past the kit** means the project holds more than these six and one first file: a second source
-file, a dependency, or anything to install, run, build, test or ship.
+**Past the kit** begins with a second source file, a dependency, or a separate installation,
+run, build, test or release procedure. A dependency-free, single-file command you run and check
+directly is still at the kit. Moving its help text into a second source file puts it past the kit.
 
 ## The one rule that makes the map usable
 
@@ -126,7 +127,7 @@ each, named in that same file (§5, §6, §11).
 |---|---|
 | `server/` | day one of the server — where it starts and listens |
 | `api/routes/` | the first endpoint |
-| `api/controllers/` | when a route does more than a few lines |
+| `api/controllers/` | when translating requests into application calls and results into HTTP responses needs a separate owner |
 | `api/middleware/` | the first step that runs on every request |
 | `api/schemas/` | the first input from outside — the contract, defined once and checked at the edge (§39) |
 | `application/use-cases/` | the first operation with more than one step |
@@ -171,7 +172,8 @@ another wrapper directory on its own; accepted framework conventions still win (
 | desktop or mobile: `platform/` | the first thing only that operating system does (§14) |
 | mobile: `app/`, `screens/`, `features/`, `services/`, `state/`, `assets/` | each as its frontend twin above |
 | CLI: `commands/` | commands earn separate files when that separation helps; a one-file command stays one file |
-| CLI: `core/`, `application/`, `infrastructure/` | when a command stops being one file |
+| CLI: `core/` or `application/` | one command needs a separate owner for substantial product logic, or multiple commands share that logic (§8) |
+| CLI: `infrastructure/` | the first filesystem or network call with error handling |
 | CLI: `output/` | formatting earns its own module when it is shared or substantial; printing one value needs no folder |
 
 ## More than one app
@@ -263,7 +265,7 @@ A flat `tests/` is correct while it holds a handful of files.
 | `scripts/build/`, `test/`, `migration/`, `release/`, `maintenance/` | each: the first command a person runs for that job |
 | `tooling/lint/`, `tooling/formatting/` | existing lint or format tooling needs maintained configuration beyond the runtime's normal config file |
 | `tooling/architecture-checks/` | the first boundary worth guarding automatically |
-| `tooling/code-generation/` | the first generated file — generated files are never hand-edited (§48) |
+| `tooling/code-generation/` | the first generated file — follow §48 for the toolchain exception to the rule against hand edits |
 | `tooling/developer-tools/` | the first helper only a developer uses |
 | `public/` | the first file served exactly as it is |
 | the continuous-integration folder | the first check that should run without being asked — runs the same commands as local checks (§75) |

@@ -4,9 +4,9 @@
 
 **AI agents can build software that works today and is painful to change next month. A better prompt doesn't fix that. A standard the agent follows from the first file does.**
 
-This is that standard, packaged as an Agent Skill. It makes structure, clear ownership, tests, documentation and Git hygiene part of the build instead of a clean-up job for later — and it scales down, so a small project stays small.
+This is that standard, packaged as an Agent Skill. It makes structure, clear ownership, tests, documentation and Git hygiene (saving focused changes and keeping private files out of project history) part of the build instead of a clean-up job for later — and it scales down, so a small project stays small.
 
-It is tool-agnostic. Nothing here depends on a particular model, CLI, or framework.
+It is tool-agnostic. Nothing here depends on a particular model, CLI (a tool you use by typing commands), or framework.
 
 The skill is in this repo — [`skills/`](skills).
 

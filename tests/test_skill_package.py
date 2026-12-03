@@ -12,6 +12,8 @@ import os
 from pathlib import Path, PureWindowsPath
 import re
 import stat
+import subprocess
+import tempfile
 import unicodedata
 import unittest
 from urllib.parse import unquote, urlsplit
@@ -272,6 +274,22 @@ class SkillPackageTests(unittest.TestCase):
                 self.assertIn(path.suffix, {".md", ".yaml"})
                 text = path.read_text(encoding="utf-8")
                 self.assertNotIn("\x00", text)
+
+    def test_manual_folder_copy_includes_the_repository_license(self):
+        license_text = checked_local_path(REPO / "LICENSE", REPO).read_bytes()
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / SKILL.name
+            if os.name == "nt":
+                subprocess.run(
+                    ["powershell.exe", "-NoProfile", "-NonInteractive", "-Command",
+                     "Copy-Item -LiteralPath $env:SKILL_SOURCE -Destination $env:SKILL_TARGET "
+                     "-Recurse -ErrorAction Stop"],
+                    env={**os.environ, "SKILL_SOURCE": str(SKILL), "SKILL_TARGET": str(target)},
+                    check=True,
+                )
+            else:
+                subprocess.run(["cp", "-R", str(SKILL), str(target)], check=True)
+            self.assertEqual((target / "LICENSE.md").read_bytes(), license_text)
 
     def test_all_bundled_markdown_links_resolve_inside_the_skill(self):
         for document in self.bundle_files:

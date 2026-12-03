@@ -108,14 +108,13 @@ A local page for trying the booking interaction; it does not reserve real appoin
 - Checks: tests/; the whole-flow browser check is in tests/e2e/
 - Instructions and design notes: docs/
 
-## Settings
-No settings are read in this first slice. When the code first reads a setting, document it here
-with an example in the format the code uses. Use `.env.example` for environment variables.
-Keep private values out of these instructions.
-
 See CHANGELOG.md for changes; docs/design.md and docs/architecture/boundaries.md explain
 the current screen and code organization. Add docs/adr/ decision records when a major choice earns them.
 ```
+
+**Agent:** "This slice reads no settings. When the code first reads one, add a Settings
+section to the README with its name, purpose, source and an example in the format the
+code uses. For environment variables, use `.env.example`. Keep private values out."
 
 **Agent:** "I updated the run instructions, the limits in `docs/scope.md` and the change
 record. I checked the changed files for private details and unintended additions, ran the
