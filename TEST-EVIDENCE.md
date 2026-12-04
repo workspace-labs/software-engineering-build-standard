@@ -4,6 +4,16 @@ The dated records below distinguish executed checks from behavioral exercises an
 Each record remains evidence for its original revision; earlier cross-platform results do not
 certify the current local release candidate.
 
+## 1.22.0 — 2026-12-04
+
+On macOS, the clean 1.21.0 base `0521ef3` passed all 78 offline tests on Python
+3.9.6 and 3.15.2. With only the new referral test added, the focused run on
+3.15.2 failed once: the existing-project section contained zero assessment offers.
+After adding the rule and bumping the version, the full suite passed all 79 tests
+with zero skips on each interpreter. The new test checks the trigger, the three
+excluded situations, the assessment offer and the owner's decision if the skill
+is unavailable. These are local instruction and package checks.
+
 ## 1.21.0 Fix 1 — 2026-12-04
 
 The reviewed candidate `b93ffdb` passed 77/77 before edits. On arm64 macOS,

@@ -5,7 +5,7 @@ description: "Use when writing or changing code in a software project: adding or
 
 # Software Engineering Build Standard
 
-Standard version: 1.21.0
+Standard version: 1.22.0
 
 Never build software first and organize it later. Architecture, repository structure, module ownership, dependency direction, testing, documentation, Git hygiene, maintainability and extensibility are part of implementation from the beginning. Working code with poor engineering structure is not complete.
 
@@ -77,6 +77,8 @@ For architectural work, understand the whole project before editing. Never assum
 INSPECT → AUDIT IF NECESSARY → PLAN → HUMAN GATE IF ARCHITECTURAL → IMPLEMENT IN COHERENT SLICES → TEST → VERIFY → REVIEW
 
 Understand the current architecture before proposing changes. Never reorganize blindly or rebuild a working project for imperfect structure alone. Before a major feature, check whether the architecture can support it safely. If it cannot, do only the necessary foundation work first.
+
+If the layout makes the requested work unsafe and a local change cannot resolve it, show the owner the evidence, pause that work and offer a structural assessment with the separate vibe-to-engineering skill. A long file alone, a tree that only looks different from an example, or a tiny fix does not qualify. If the skill is unavailable, tell the owner and leave the work paused for their decision.
 
 In a project shared with other people, such as a workplace or team repository, follow its existing documentation habits (§19). Do not create a document file the repository does not already have — a README, CHANGELOG, `docs/` page or ADR — without asking the owner first, and name every document you added in the handoff.
 

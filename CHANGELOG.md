@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.22.0 — 2026-12-04
+
+- When a project's layout makes the requested work unsafe and a local fix cannot help, show the owner why and offer an assessment with the optional vibe-to-engineering skill.
+
 ## 1.21.0 — 2026-12-04
 
 - Check what connects to a change before calling it tiny, even for a typo. A new saved preference is a substantial feature when existing data stays intact. Changing the format, meaning or compatibility of existing data needs the architectural workflow.

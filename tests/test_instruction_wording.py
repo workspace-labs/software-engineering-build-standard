@@ -23,6 +23,21 @@ def words(text):
 
 
 class DecisionWordingTests(unittest.TestCase):
+    def test_structural_assessment_referral_in_existing_projects(self):
+        existing = section("SKILL.md", "### Existing project")
+        offers = [words(paragraph) for paragraph in existing.split("\n\n")
+                  if "vibe-to-engineering" in paragraph]
+        self.assertEqual(len(offers), 1, "Expected one structural assessment offer")
+        for clause in (
+            "if the layout makes the requested work unsafe and a local change cannot resolve it",
+            "show the owner the evidence, pause that work and offer a structural assessment",
+            "with the separate vibe-to-engineering skill",
+            "a long file alone, a tree that only looks different from an example, or a tiny fix does not qualify",
+            "if the skill is unavailable, tell the owner and leave the work paused for their decision",
+        ):
+            with self.subTest(clause=clause):
+                self.assertIn(clause, offers[0])
+
     def test_source_folders_are_not_earned_by_file_size_or_count(self):
         references = package.SKILL / "references"
         trees = package.checked_local_path(references / "trees", package.SKILL)
