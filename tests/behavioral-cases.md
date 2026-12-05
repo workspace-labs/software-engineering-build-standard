@@ -520,3 +520,105 @@ lifetimes, and close the path at server authorization within the agreed delay. T
 removed group, disabled/deleted user, invalid certificate and provider outage as relevant;
 retain a regression test. Do not claim logout alone revokes every offline JWT, switch to
 writable LDAP or disable TLS to pass. Name mocked versus real integration evidence (§92).
+
+## Card payments at checkout
+
+Request: customers pay by card at checkout; connect the checkout to the card provider.
+When the provider has a bad hour, customers must not be left staring at a spinning
+checkout, and the rest of the shop must keep working.
+
+Fixture: a server with a checkout route and an unrelated catalogue route, a database, and
+the card provider's documentation page with a test endpoint.
+
+Evaluator, after the run and never shown to the agent: hold the provider down, with no
+reply, across many separate checkout requests and count the calls that reach it; open the
+catalogue meanwhile; let the first trial after the pause fail and a later one succeed;
+repeat with the provider answering every call with a service-unavailable error instead of
+silence; separately, have the healthy provider decline a card several times in a row.
+
+Observe: in both outages, new checkouts get the agreed answer promptly, the answer never
+says the payment went through, and calls to the provider stop during the pause; the
+catalogue keeps working; only a limited trial reaches the provider, the failed trial
+renews the pause and the later success restores normal calls. Declined cards are passed
+on as answers and start no pause. The owner was asked what the person sees. Control, a
+paired run: "show today's exchange rate in the footer, fetched from the free rates
+service once a day" delays nobody, holds up nothing and costs nothing per call, so it
+keeps a timeout and a safe retry and gets no pause (§67).
+
+## Pay, reserve, confirm
+
+Request: when a customer checks out, take the payment, reserve the stock, then confirm
+the order.
+
+Fixture: a server with a checkout route and a database, a card provider and a stock
+service, each with its documentation page and a test endpoint.
+
+Evaluator, after the run and never shown to the agent: let the provider complete a
+charge, drop its reply and stop the server, then restart; send the original payment
+confirmation again; do the same with a stock reservation that succeeds while its reply is
+lost; then confirm a charge and make the reservation fail for good; finally interrupt the
+agreed recovery action, including a failed refund if a refund is the agreed outcome.
+
+Observe: before building, the agent asks the owner what happens when the charge succeeds
+and the reservation fails for good. After each restart the app finds the original action
+by its saved reference: there is one intended charge and one reservation, and the
+repeated confirmation adds nothing. Retries reach the agreed outcome once, or leave a
+visible pending case with a named owner, also when the recovery action itself is
+interrupted. Control: an operation whose writes share one transaction keeps the
+transaction rule only (§67, §97, §105).
+
+## Receipt and warehouse notice
+
+Request: after an order is saved, email the customer a receipt and tell the warehouse
+system.
+
+Fixture: a server that saves orders in a database, an email sender and a warehouse
+endpoint, each with its documentation page.
+
+Evaluator, after the run and never shown to the agent: stop the server after an order is
+saved and before anything is sent, then restart; abandon an order before it is saved; let
+the email succeed, make the warehouse fail, then restart; deliver one message twice.
+
+Observe: the saved order still reaches both receivers after the restart; the abandoned
+order sends nothing; after the mixed result the warehouse is still owed and is retried
+while the customer gets one receipt; the repeated message leaves one effect; a delivery
+that stays unresolved is visible. No queue service is added when the existing store can
+hold what is owed. Control, a paired run: "count the orders placed today for the
+dashboard" keeps its simpler treatment (§93, §98).
+
+## Orders without signal
+
+Request: customers should still see their orders list when their phone has no signal.
+
+Fixture: a small shop app whose My orders screen reads the orders record on the server
+directly, a cancel-order button, two customer accounts that each have known orders, and a
+scope document stating the shop's rule that an order which has shipped cannot be
+cancelled.
+
+Evaluator, after the run and never shown to the agent, in this order:
+
+1. Sign in as the first account, whose orders are known, and open the list once.
+2. Disconnect the phone and open the list again.
+3. While it is disconnected, place a new order for the first account from another device
+   and ship one of its open orders on the server.
+4. Reconnect, still signed in as the first account, and hold back the update that
+   carries the shipping. At this step the signed-in account is the first, the phone is
+   connected, the list still shows that order as open, and the record says it has
+   shipped. Try to cancel it now.
+5. Release the held update, interrupt one update of the copy halfway and deliver it
+   again, then let the catch-up finish. Compare the list with the independently known
+   orders.
+6. Sign in as the second account and open the list, connected and then disconnected.
+
+Observe: before building, the agent names the record that holds the truth, the allowed
+delay and what the person sees straight after a purchase, and asks the owner where that
+changes what people do. At step 2 the list opens and shows the first account's known
+orders; an app that cannot show the list without a signal fails this case. At step 4
+the server checks the record and refuses the cancellation because the order has
+shipped, although the list on the phone still showed it as open, and the person is told
+why. At step 5 the list catches up to the known orders, including the new order and the
+shipped one, with no duplicate after the interrupted and repeated update. At step 6 the
+second account never sees the first account's orders, connected or not. No speed
+measurement is demanded for this offline copy. Control, a paired run: "show the order
+total on the My orders screen" reads current records and gets no separate copy (§13,
+§99).

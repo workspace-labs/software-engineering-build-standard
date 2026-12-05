@@ -55,6 +55,19 @@ Every important piece of state has an understandable owner. Avoid scattering one
 - What must survive restart?
 - What is historical?
 
+**Further answers are due at the first copy of business data that is stored apart from
+its record and updated after the write, when its delay or loss can change what a person
+sees or does.** Name the record that holds the truth, how far the copy may lag, and what
+the person sees straight after a write, which always agrees with the record: their new
+order must not seem missing, and a plain "it will appear shortly" can be enough. Check a
+write that matters against the record, never against the copy. The copy can be rebuilt
+or caught up from the record, by a tested command or by a tested automatic catch-up
+where that is the supported way back. It obeys the same access rules as the record
+(§68), and repeating an update leaves no duplicate; §99 is the worked search case. A
+query that reads current records directly is not a copy and earns none of this. A copy
+kept for speed is earned by measurement first (§22, §45); a copy needed for another
+approved reason, such as a catalogue that works offline, needs no speed measurement.
+
 Do not introduce a global state library unless the actual state architecture requires it.
 
 ## §39 Data contract quality gate

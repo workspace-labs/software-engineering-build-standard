@@ -134,7 +134,7 @@ For a one-file tool with one feature, its existing scope sentence counts if it n
 | `api/middleware/` | the first step that runs on every request |
 | `api/schemas/` | the first input from outside — the contract, defined once and checked at the edge (§39) |
 | `application/use-cases/` | the first operation with more than one step |
-| `application/commands/`, `application/queries/` | when reads and writes stop looking alike |
+| `application/commands/`, `application/queries/` | when reads and writes stop looking alike; a separately stored read copy also answers §13 |
 | `application/services/` | the first job belonging to no single use case |
 | `domain/entities/` | the first thing the product has rules about |
 | `domain/rules/` | the first rule that must not live in a request handler |

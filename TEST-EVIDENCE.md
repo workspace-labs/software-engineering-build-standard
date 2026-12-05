@@ -4,6 +4,188 @@ The dated records below distinguish executed checks from behavioral exercises an
 Each record remains evidence for its original revision; earlier cross-platform results do not
 certify the current local release candidate.
 
+## 1.23.0 Fix 5 — 2026-12-05
+
+The candidate reviewed a fifth time (tracked diff hash beginning `fe53b6c3dc4622ae`,
+skill diff `97ff70c4e2ad257a`, case file `d081ab2d5b607d5b`) passed 85/85 before edits.
+The fifth review kept R05 open on four named harmful edits, raised R10 on one sentence
+of the Fix 4 record, and set a bounded closing check for R05: those four edits must
+fail, four named equivalent wordings must pass, and the existing checks must stay
+green. The instruction text was not changed in this round.
+
+With only the eight named edits added to the cases, the suite failed four times: each
+of the four harmful edits was accepted, and the four equivalent wordings already
+passed. Four checks were then corrected: a negation inside a list of conditions that
+must be affirmed; a named person or role who owns resolving the case, not one who is
+only informed; a limiting condition placed before the action in its sentence; and the
+duty to name what the person sees after a write. The Fix 4 record's sentence predicting
+an error share for unlisted wording was replaced.
+
+The case file now holds 199 single changes, 137 harmful and 62 that keep the meaning.
+On arm64 macOS the full suite passed all 85 tests with zero skips on Python 3.9.6 and
+3.15.2. Applied alone to the instruction files with the full suite run on Python 3.15.2
+and the file restored: 200 runs (the 199 cases and the approved receiver rewording
+alone), all with the required result, including the seven receiver variants. The
+scripts of the Fix 3 and Fix 2 records, rerun unchanged, gave 192 of 192 and 99 of 99.
+The skill diff hash was identical before and after.
+
+The reviewer's private cases were not supplied to the builder and were not rerun here.
+The error rate of these checks on wording nobody has listed is unknown. No fresh-agent
+exercise, outage simulation or example application was run, no raw exercise fixture was
+built, and no other platform was tested for this record. These are local instruction
+and package checks.
+
+## 1.23.0 Fix 4 — 2026-12-05
+
+The candidate reviewed a fourth time (tracked diff hash beginning `8b988e19e9d4c91f`,
+skill diff `97ff70c4e2ad257a`, new test file `e3d09ce7bd865377`) passed 84/84 before
+edits. The fourth review closed R09 and kept R05 open. The instruction text was not
+changed in this round; the skill diff hash is still `97ff70c4e2ad257a`.
+
+Changes to the wording checks. An action that must be affirmed is now also defeated by a
+weakening word ("may", "optionally") in it or just before it, and by a limiting
+condition ("only while", "unless") just after it. Conditions that must stay joined by
+"or" (any one is enough) or by "and" (all are needed) are checked in any order. Delivery
+must follow the commit and must not precede it. The acceptance cases are now applied to
+a fixed copy of the approved wording kept in `tests/wording_cases.py`, never to the live
+instructions, so no case is skipped after a rewording; an approved rewording can carry
+its own cases, and the reworded receiver sentence does.
+
+The file holds 191 single changes, 133 harmful and 58 that keep the meaning, including
+every case the reviewer named in all four reviews. On arm64 macOS the full suite passed
+all 85 tests with zero skips on Python 3.9.6 and 3.15.2. Each case was also applied
+alone to the instruction files, the full suite run on Python 3.15.2 and the file
+restored: 192 runs (the 191 cases and the approved receiver rewording alone), all with
+the required result. The scripts of the Fix 3 and Fix 2 records were rerun unchanged:
+184 of 184 and 99 of 99. The skill diff hash was identical before and after.
+
+A measure of what remains: before these runs the builder tried 32 fresh single changes
+of its own, 16 harmful and 16 harmless, on the checks as they then stood. Eight were
+misjudged: seven harmless rewordings were rejected and one harmful change (the allowed
+lag named for the record instead of the copy) was accepted. The checks were widened and
+all 32 were added to the cases. That is one observation on examples the builder chose,
+made on an earlier state of the checks and then used to adjust them; the current error
+rate on wording nobody has listed is unknown. The reviewer's private cases were not
+supplied to the builder and were not rerun here.
+
+No fresh-agent exercise, outage simulation or example application was run, no raw
+exercise fixture was built, and no other platform was tested for this record. These are
+local instruction and package checks.
+
+## 1.23.0 Fix 3 — 2026-12-05
+
+The candidate reviewed a third time (working-tree diff hash beginning `f057b591016cf30a`,
+skill diff `97ff70c4e2ad257a`) passed 83/83 before edits. The third review closed R01,
+kept R02, R03, R04, R06, R07 and R08 closed, and reopened R05 and R09. The instruction
+text was not changed in this round; the skill diff hash is still `97ff70c4e2ad257a`.
+
+The four wording tests were rebuilt again. Each outcome is now an ordered pattern with
+a small allowance of other words between its parts, so it may cross a sentence break,
+and it is one of three kinds: an action that must be affirmed (a "not", "never",
+"without", "skip" or similar inside it, or just before it in its sentence, defeats it),
+a wording that carries its own "no" or "never", or a wording that must not appear. The
+acceptance cases now live in the suite, in `tests/wording_cases.py`: 128 single
+changes, 94 harmful and 34 that keep the meaning, across the four families. They
+include every case the reviewer named in all three reviews, among them the eight of the
+third review and the punctuation-only change. A new test applies each case in memory
+and requires the checks to report a problem for the harmful ones and none for the
+others.
+
+On arm64 macOS the full suite passed all 84 tests with zero skips on Python 3.9.6 and
+3.15.2. Each of the 128 cases was also applied alone to the instruction files, the full
+suite run on Python 3.15.2 and the file restored: 94 of 94 harmful cases made the suite
+fail and 34 of 34 meaning-preserving cases left it passing. The 99 checks of the Fix 2
+record were rerun the same way with the same results as before (29, 49 and 21). The
+skill diff hash was identical before and after.
+
+During this work one outcome first failed on the delivered text because its allowance
+of words was too small; it was widened before the runs above. The reviewer's other
+private cases were not supplied to the builder and were not rerun here. The checks are
+bounded by their listed wordings: an unlisted harmless rewording can still fail them,
+and an unlisted harmful one can still pass.
+
+The offline exercise contract was reordered so the cancellation is tried by the first
+account, connected, while its list still shows the order as open and the record says it
+has shipped. No fresh-agent exercise, outage simulation or example application was run,
+no raw exercise fixture was built, and no other platform was tested for this record.
+These are local instruction and package checks.
+
+## 1.23.0 Fix 2 — 2026-12-05
+
+The re-reviewed candidate (working-tree diff hash beginning `ba537af8af8fdd32`) passed
+83/83 before edits. The second review closed R02, R03, R04, R06, R07 and R08, reopened
+R01 and R05 and raised R09. The four wording tests were rebuilt to require outcomes
+instead of whole sentences: each outcome is a set of ideas that one clause must carry,
+in any order and in more than one wording, with a few clauses and quoted examples
+forbidden. Run on the re-reviewed text, the rebuilt tests failed for exactly the six
+outcomes that text lacked. After the corrections, on arm64 macOS the full suite passed
+all 83 tests with zero skips on Python 3.9.6 and 3.15.2.
+
+On the corrected instruction text exactly as delivered (skill diff hash beginning
+`97ff70c4e2ad257a`, identical before and after), single wording changes were each
+applied, the full suite run on Python 3.15.2 and the text restored:
+
+- 29 deletions of one sentence or clause: all 29 made the suite fail.
+- 49 harmful rewordings: all 49 made the suite fail. They include the four the reviewer
+  named in the first review, the four named in the second (a fallback that says the
+  payment completed, unavailable-service replies dismissed, one weekday used as the
+  identifier for every reservation, a buyer told a delayed order was cancelled), and
+  every rewording from the Fix 1 record, updated to the current text.
+- 21 rewordings that keep the meaning, at least five in each of the four families: all
+  21 left the suite passing, including the two the reviewer named ("if the trial fails,
+  pause calls again"; "applying the same update twice leaves just one copy").
+
+During this work one harmful rewording (every copy must be measured) first passed the
+rebuilt tests; the check was tightened and the whole set rerun with the results above.
+The reviewer's remaining earlier harmful edits and same-meaning edits were not supplied
+to the builder and were not rerun here. These tests still cannot catch every negation or
+a contradicting sentence added elsewhere.
+
+The checkout and offline exercise contracts were corrected. No fresh-agent exercise,
+outage simulation or example application was run, no raw exercise fixture was built,
+and no other platform was tested for this record. These are local instruction and
+package checks.
+
+## 1.23.0 Fix 1 — 2026-12-05
+
+The reviewed candidate (base `9c9f107`, working-tree diff hash beginning `b02f27c7762371f9`)
+passed 83/83 before edits. The independent review required corrections R01 to R08. With
+only the four strengthened wording tests in place, the focused run failed four times on
+that candidate's text. After the corrections, on arm64 macOS the full suite passed all 83
+tests with zero skips on Python 3.9.6 and 3.15.2.
+
+On the corrected instruction text exactly as delivered for re-review, 56 single wording
+changes were each applied, the full suite run on Python 3.15.2 and the text restored: 27
+deletions of one sentence or clause across the four additions and their two pointers,
+and 29 harmful rewordings, among them the four the reviewer named in R05 (new callers
+wait without an answer; proof reduced to a restart; every recipient marked done after
+the first success; the no-duplicate requirement removed). All 56 made the suite fail.
+The instruction files had the same hash before and after these tries.
+
+These tests check that sentences are present with their triggers, outcomes and
+exceptions. They do not catch a contradicting sentence added elsewhere, and they hold
+the wording closely, so a harmless rewording can also fail them. The four exercise
+contracts in `tests/behavioral-cases.md` were rewritten to keep the user's request apart
+from the evaluator's steps. No fresh-agent exercise, outage simulation or example
+application was run, no raw exercise fixture was built, and no other platform was tested
+for this record. These are local instruction and package checks.
+
+## 1.23.0 — 2026-12-05
+
+On arm64 macOS, the clean 1.22.0 base `9c9f107` passed all 79 offline tests on Python
+3.15.2. With only the four new wording tests added, the focused run failed four times:
+none of the four instructions existed. After adding the instructions and bumping the
+version, the full suite passed all 83 tests with zero skips on Python 3.9.6 and 3.15.2.
+The new tests checked each trigger, its decision and its small-project exception in §13,
+§67 and §98, and the two pointers (§98 boundary line, layout-map row). Eleven one-clause
+removals or reversals were each tried and each made the suite fail; the text was
+restored after every try. Those eleven tries ran on the text as it stood before a final
+wording change to the opening sentence of the §13 paragraph. After that change the full
+suite was rerun and passed, and the eleven tries were not repeated on that candidate.
+Four exercise contracts were added to `tests/behavioral-cases.md`. No fresh-agent
+exercise, outage simulation or example application was run, and no other platform was
+tested for this record. These are local instruction and package checks.
+
 ## 1.22.0 — 2026-12-04
 
 On macOS, the clean 1.21.0 base `0521ef3` passed all 78 offline tests on Python

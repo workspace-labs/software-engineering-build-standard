@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.23.0 — 2026-12-05
+
+- When calling an outside service through an outage would hold up other work, multiply cost or keep delaying a person, pause new calls to it, give callers the agreed answer at once and test with one trial call before resuming. An error reply saying the service is unavailable counts as a failure; a valid business refusal such as a declined card does not. An occasional call that delays nobody, holds up no other work and multiplies no cost keeps the timeout and retry rule (§67, §98).
+- When one business action changes two places that save separately and a result on one side only would break a promise, save a reference before the outside step so the action can be found again after a crash, and agree with the owner how a halfway result is finished, undone or handed to a named person (§67).
+- When a saved change promises a later message or effect, what is owed survives exactly when the change does, and each required receiver is accounted for separately. A best-effort signal needs none of this (§98).
+- When a copy of business data is stored apart from its record and its delay or loss can change what a person sees or does, name the record, the allowed delay and what the person sees after a write, and be able to rebuild or catch up the copy. A copy kept for speed is measured first (§13).
+- These additions sit inside existing rules, each with its own trigger. No rule number, guide or tree was added.
+
 ## 1.22.0 — 2026-12-04
 
 - When a project's layout makes the requested work unsafe and a local fix cannot help, show the owner why and offer an assessment with the optional vibe-to-engineering skill.

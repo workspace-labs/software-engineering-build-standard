@@ -233,8 +233,19 @@ product sends to another system.
   event id is processed once, across restarts; senders retry and deliver out of order.
 - Outgoing webhooks are signed so receivers can verify them, retried with backoff and
   limits, and their payloads documented in `docs/api/` like any contract (§66).
+- When a saved change promises a later message or effect to another component, what is
+  owed must survive exactly when the change does (§67): after a commit it can still be
+  found following a stop, and after an abandoned change nothing is owed or sent. Saving a
+  row for what is owed in the same transaction as the change is the simple way, and the
+  existing store can hold it with no queue service (§22). A product that already keeps a
+  lasting list of its committed changes can deliver from that list and needs no second
+  one. A job delivers afterwards and retries safely (§93). When several receivers are
+  each owed the effect, account for each one separately: one receiver's success does not
+  settle another's. A best-effort signal that nobody was promised, such as a usage count,
+  needs none of this.
 - Each outside system sits behind one boundary (`infrastructure/external-services/`,
-  §38) with a timeout (§67); its sandbox credentials are separate from live ones (§69).
+  §38) with a timeout (§67). A pause when it stays down is due only where §67 says an
+  outage does harm. Its sandbox credentials are separate from live ones (§69).
   Never call a live third party from tests (§88).
 
 ## §99 Search

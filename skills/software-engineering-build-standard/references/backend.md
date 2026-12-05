@@ -59,8 +59,37 @@ controls become due at their own triggers below.
 - Every outside call has a timeout. Retry only operations that are safe to repeat, with
   backoff. A write that may be retried carries an idempotency key, enforced by the receiver
   so a repeated request cannot repeat the effect: retrying a payment must not charge twice.
+- **A pause is due at the first outside service where calling it through an outage can
+  hold up other work, multiply cost or keep delaying a person's action.** After repeated
+  failures, stop sending new calls to that service for a short time and give callers the
+  agreed answer at once; "temporarily unavailable, try again later" can be the whole
+  answer, and it never reports as done what the service has not confirmed (§42, §71). No
+  reply in time is a failure, and so is an error reply saying the service itself is
+  unavailable or broken. A valid business refusal, such as a declined card, is an answer
+  and never counts as the service being down. Then let one trial call through: success
+  restores normal calls, and a failed trial starts another pause. The owner decides the
+  answer when it changes money, access or data. An occasional call whose failure delays
+  nobody, holds up no other work and multiplies no cost needs only the timeout and retry
+  rule above. Test it with the service held down: new requests get the answer promptly,
+  calls to it stop, and an unrelated healthy action still works.
 - **A transaction is due at the first operation that writes more than one row or record
   that must succeed or fail together.** Test the failure path as well as success.
+- **A recovery path is due at the first business action that changes two places that
+  save separately** (the product's own store and an outside system, or two stores),
+  **when a result on one side only would break a promise.** Before the outside step
+  starts, save that it is being attempted, with a reference that belongs to this one
+  attempt and that the other side can be asked about later, such as the order number sent
+  with a stock reservation; a reference that can be rebuilt from what is already saved
+  serves too. The other side can succeed just before the app stops, so after a restart
+  the app uses that reference to find out what happened; it never guesses, and never
+  causes the effect a second time (§97 is the worked payment case). For each way it can
+  stop halfway (§42, §105), decide with the owner whether to finish it later, undo the
+  earlier step or hand it to a person. An undo such as a refund can fail too, so an
+  unfinished case stays visible, has a named person or role who owns resolving it, and is
+  never dropped silently. Writes that share one transaction need none of this. Test it:
+  let the outside step succeed and lose its reply, stop and restart, then make a later
+  step fail; show that the original action was found again, that there is one intended
+  effect, and either the agreed outcome or a visible pending case with its owner.
 - Once real data volume exists, inspect for N+1 queries and missing indexes. Measure the
   actual query behavior before optimizing (§45).
 - **A health check endpoint is due at the first deployment anywhere beyond the developer
