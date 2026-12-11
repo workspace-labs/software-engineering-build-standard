@@ -4,19 +4,19 @@ A project's own rules on layout, evidence locations, ADR format and commit permi
 
 ## Contents
 
-- §15 Test architecture
-- §16 Tooling is not testing
-- §17 Source is not evidence
-- §18 Git must tell the truth
-- §19 Documentation is part of engineering
-- §25 Dead code and dependency hygiene
-- §26 Build and release reproducibility
-- §27 Security and private data
-- §36 Architecture Decision Records
-- §37 Repository structure quality gate
-- §47 External dependencies
-- §48 Generated code and artifacts
-- §55 Commit hygiene
+- [§15 Test architecture](#15-test-architecture)
+- [§16 Tooling is not testing](#16-tooling-is-not-testing)
+- [§17 Source is not evidence](#17-source-is-not-evidence)
+- [§18 Git must tell the truth](#18-git-must-tell-the-truth)
+- [§19 Documentation is part of engineering](#19-documentation-is-part-of-engineering)
+- [§25 Dead code and dependency hygiene](#25-dead-code-and-dependency-hygiene)
+- [§26 Build and release reproducibility](#26-build-and-release-reproducibility)
+- [§27 Security and private data](#27-security-and-private-data)
+- [§36 Architecture Decision Records](#36-architecture-decision-records)
+- [§37 Repository structure quality gate](#37-repository-structure-quality-gate)
+- [§47 External dependencies](#47-external-dependencies)
+- [§48 Generated code and artifacts](#48-generated-code-and-artifacts)
+- [§55 Commit hygiene](#55-commit-hygiene)
 
 ## §15 Test architecture
 

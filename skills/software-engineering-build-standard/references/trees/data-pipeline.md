@@ -2,7 +2,7 @@
 
 Scheduled or streaming jobs that move and transform data: ingestion, ETL, reports, syncs. The
 defining risks here are ordering, idempotence, malformed input and re-runs — so the data
-model and failure ownership come before volume (§12, §42, §43). Snapshots of growth, never a
+model and failure ownership come before volume (§12, §42, §93). Snapshots of growth, never a
 template (§22).
 
 ## Stage 1 — day one
@@ -36,8 +36,9 @@ mypipeline/
                           every stage, defined once
 ```
 
-Re-run safety is a stage-2 property, not a later hardening: running the same job twice must
-not duplicate or corrupt (§43).
+From the first flow, running the same job twice must neither duplicate its effect nor corrupt
+the data. For a scheduled job, follow [§93 on repeated starts of the same occurrence](../platform-services.md#93-background-jobs-queues-and-scheduled-tasks).
+For harmless repeats, the platform scheduler alone can suffice.
 
 ## Stage 3 — operated and trusted
 

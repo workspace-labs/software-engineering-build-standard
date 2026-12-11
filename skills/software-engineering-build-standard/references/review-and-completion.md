@@ -4,14 +4,14 @@ Where a project prescribes its own finding format, severity scale or delivery no
 
 ## Contents
 
-- §29 Engineering findings
-- §52 Review standard
-- §54 Zero-behavior-change refactor rule
-- §57 Engineering debt policy
-- §31 Definition of done
-- §32 Engineering self-check
-- §60 Handoff quality
-- Audit and restructuring closure (§73)
+- [§29 Engineering findings](#29-engineering-findings)
+- [§52 Review standard](#52-review-standard)
+- [§54 Zero-behavior-change refactor rule](#54-zero-behavior-change-refactor-rule)
+- [§57 Engineering debt policy](#57-engineering-debt-policy)
+- [§31 Definition of done](#31-definition-of-done)
+- [§32 Engineering self-check](#32-engineering-self-check)
+- [§60 Handoff quality](#60-handoff-quality)
+- [Audit and restructuring closure (§73)](#audit-and-restructuring-closure-73)
 
 ## §29 Engineering findings
 
@@ -38,23 +38,24 @@ Do not call every imperfection a defect, and do not inflate severity to justify 
 
 ## §52 Review standard
 
-Review is not only "do the tests pass?". It also asks:
+Builders and independent reviewers use these criteria at their respective checks. An independent reviewer examines the change and the evidence for themselves.
 
-- Is the behavior correct?
-- Is the implementation in the correct architectural location?
-- Did dependency direction worsen?
-- Was duplicated logic introduced?
-- Did state ownership become less clear?
-- Did persistence or platform concerns leak?
-- Do the tests prove the contract rather than merely the implementation?
-- Did the change introduce hidden technical debt?
-- Did scope expand without approval?
+- Does the behavior satisfy the contract, and do tests at the appropriate level demonstrate it?
+- Does each responsibility belong where it was placed? Are state owners clear?
+- Do dependencies still point the right way? Check for unnecessary coupling, duplicated logic or rules, domain logic hidden in the UI, and storage or platform details leaking across boundaries.
+- What hidden debt did the change introduce, including shortcuts taken to finish faster?
+- Did the change expand the approved scope without permission?
 
 ## §54 Zero-behavior-change refactor rule
 
 When a task is explicitly structural, the expected product behavior change is NONE.
 
 - **Before refactoring:** establish a baseline, capture tests, identify the protected behavior.
+- When the affected behavior has no tests, use the original entrypoint before the first
+  move. Run it with safe representative input and record a meaningful result, such as
+  the rows a report returns. A small tool can use one repeatable command. After the move,
+  repeat the check with the same input and compare the result with the original.
+  If you cannot capture that baseline, name the move that lacks proof and pause it.
 - **After refactoring:** run the same verification, compare outputs where practical, and review independently.
 
 Never hide feature changes inside structural commits.
@@ -71,16 +72,9 @@ For substantial work, reconcile the [project coverage record (§87)](coverage-an
 
 Working code alone is not done. For substantial work, done means the relevant combination of:
 
-- behavior is correct;
-- responsibility has the correct architectural home;
-- state ownership is understandable;
-- tests exist at the appropriate level;
-- unnecessary coupling was not introduced;
-- accidental duplication was not introduced;
-- the repository remains understandable;
+- the work meets the applicable criteria in the [builder’s self-check (§32)](#32-engineering-self-check);
 - documentation is updated where necessary;
 - settings added or changed in code have names, purposes and value sources in README Settings and applicable examples in their actual configuration format, following [§85](team-and-lifecycle.md#85-the-ten-year-handover);
-- Git state is intentional;
 - the build and release path remains valid;
 - review is complete;
 - the Human Gate is satisfied where required.
@@ -89,21 +83,11 @@ The exact checklist is proportional to the task.
 
 ## §32 Engineering self-check
 
-Before finishing substantial software work, answer:
+Before finishing substantial work, the builder applies the [shared review criteria (§52)](#52-review-standard) to the implementation and its tests. Then check:
 
-1. Did I put this code where its responsibility belongs?
-2. Did I increase coupling unnecessarily?
-3. Did I duplicate an existing rule?
-4. Did I hide product or domain logic inside UI code?
-5. Did I leak storage or platform concerns?
-6. Is state ownership understandable?
-7. Can another engineer find this feature?
-8. Can they find its tests?
-9. Is the repository still understandable?
-10. Is Git a truthful representation of the product?
-11. Did I create technical debt merely to finish faster?
-12. Did I over-engineer something simple?
-13. Would I be comfortable maintaining this structure one year from now?
+- Can another engineer understand the repository and find the feature and its tests?
+- Does Git truthfully represent the intended product?
+- Has a simple change been over-engineered? Would this structure still be reasonable to maintain a year from now?
 
 If a significant answer is concerning, do not silently ignore it: report it and propose the smallest appropriate engineering correction.
 

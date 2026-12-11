@@ -1,7 +1,5 @@
 """Static checks on the decisions a reader encounters in each layout guide."""
 
-import unittest
-
 import test_skill_package as package
 from test_instruction_wording import section, words
 
@@ -9,7 +7,7 @@ from test_instruction_wording import section, words
 LAYOUT = "references/layout-map.md"
 
 
-class LayoutDecisionTests(unittest.TestCase):
+class LayoutDecisionTests(package.CandidateTestCase):
     def test_handful_is_an_example_in_both_test_folder_instructions(self):
         checks = section(LAYOUT, "## Tests")
         for prefix, decision in (

@@ -4,6 +4,51 @@ The dated records below distinguish executed checks from behavioral exercises an
 Each record remains evidence for its original revision; earlier cross-platform results do not
 certify the current local release candidate.
 
+## 1.24.0 — 2026-12-11
+
+The clean 1.23.0 baseline at `50236c2620175785449bc1e34d37a66b7ae81d02`
+passed 85/85 on Python 3.9.6 and 3.15.2. On arm64 macOS, both interpreters ran
+`-B -m unittest discover -s tests -v` on 1.24.0 and passed 107/107 with zero skips.
+The 16 new checks on the instructions, exercise and navigation also failed when
+pointed at the corresponding unmodified 1.23.0 material.
+
+On Python 3.15.2, disposable copies ran the full suite with each wording change
+applied to the actual file, one at a time. All 137 harmful edits from 1.23.0
+failed their named test. All 62 equivalent edits and the separate approved
+receiver rewording passed. For the new guidance, all 51 harmful edits failed
+their named check and all 23 equivalent edits passed. The permanent cases also
+run on fixed excerpts in discovery, so rephrasing the live guidance cannot skip a case.
+
+During development the new checks accepted an unapproved CLI plan, an offline
+model forbidden to run locally and unsafe input for a refactoring baseline.
+They rejected an equivalent instruction to omit the excluded provider field.
+Those four changes became regression cases. An early navigation check also
+required a contents list in a short extra guide. The final full suite passed
+with an ordinary linked guide added to the disposable package.
+
+Two separate edits removed the inventory before the wording checks or before
+the recursive fixture copy. Each failed the instrumented check on an unrelated
+synthetic directory link. The unmodified suite also tested an explicitly
+selected root alias. Adding an installed `tests/test-run.md` failed the
+resource-role check. The fixture initially errored if its empty test directory
+already existed. It now accepts that setup, and the full suite passed after the
+generated note was removed. Replacing the Stage 2 library root with `library/`
+and separately with `moved/src/` failed the source-root check. In an additional
+focused check, renaming each of the 26 displayed source-root rows in turn across
+the eight standalone examples failed that check in every case.
+
+These are checks of the instructions, exercise inputs and package. No fresh-agent
+build, live provider or payment workflow, hosted CI or other operating system was
+exercised for this record.
+
+Fix round 1 (R1 and R2). Python 3.9.6 and 3.15.2 each passed 108/108 with zero skips.
+On 3.15.2 the new routing test failed on the reviewed entrypoint and on each separate
+removal of a trigger term (20 trials) or the due-at guard. On both interpreters, full-suite
+runs on disposable copies of the guides rejected 11 harmful wordings across ten scenarios,
+including both excluded-field variants. All five equivalent sentences passed. The separate
+passive “may be sent” wording still failed. The reviewed candidate had rejected all five
+equivalents on 3.15.2.
+
 ## 1.23.0 Fix 5 — 2026-12-05
 
 The candidate reviewed a fifth time (tracked diff hash beginning `fe53b6c3dc4622ae`,

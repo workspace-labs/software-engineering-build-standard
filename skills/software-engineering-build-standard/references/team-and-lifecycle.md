@@ -6,16 +6,16 @@ CONTRIBUTING, branch policy, ADR format and release process — take precedence 
 
 ## Contents
 
-- §74 Test levels
-- §75 CI quality gates
-- §76 Branches, pull requests and code review
-- §77 ADR format and lifecycle
-- §78 Releasing a project
-- §79 Environments and feature flags
-- §80 Privacy and the data lifecycle
-- §81 Dependency health over time
-- §82 Incidents
-- §83 Code ownership
+- [§74 Test levels](#74-test-levels)
+- [§75 CI quality gates](#75-ci-quality-gates)
+- [§76 Branches, pull requests and code review](#76-branches-pull-requests-and-code-review)
+- [§77 ADR format and lifecycle](#77-adr-format-and-lifecycle)
+- [§78 Releasing a project](#78-releasing-a-project)
+- [§79 Environments and feature flags](#79-environments-and-feature-flags)
+- [§80 Privacy and the data lifecycle](#80-privacy-and-the-data-lifecycle)
+- [§81 Dependency health over time](#81-dependency-health-over-time)
+- [§82 Incidents](#82-incidents)
+- [§83 Code ownership](#83-code-ownership)
 - [§84 Teach while building](#84-teach-while-building)
 - [§85 The ten-year handover](#85-the-ten-year-handover)
 - [§86 Taking over a project](#86-taking-over-a-project)

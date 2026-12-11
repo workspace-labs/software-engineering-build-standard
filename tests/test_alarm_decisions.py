@@ -1,6 +1,6 @@
 """Offline checks for file-splitting decisions and the evidence behind the alarms."""
 
-import unittest
+import test_skill_package as package
 
 from test_instruction_wording import section
 
@@ -9,7 +9,7 @@ def alarm_guidance():
     return section("references/architecture-and-boundaries.md", "### File-size alarms")
 
 
-class AlarmDecisionTests(unittest.TestCase):
+class AlarmDecisionTests(package.CandidateTestCase):
     def test_file_count_conflict_goes_to_the_owner_before_editing(self):
         alarms = alarm_guidance()
         split_check = alarms.index("After any split, run the program")

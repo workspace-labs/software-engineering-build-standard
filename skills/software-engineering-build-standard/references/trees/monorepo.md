@@ -57,8 +57,7 @@ two apps import it today, not because something *might* be shared someday.
     logging/                  lives in each app's own infrastructure/ (§67)
     authentication/
     telemetry/
-  apps/worker/              earned by: the first background work that cannot run inside the
-                            server's own process (§93)
+  apps/worker/              separate background process, only at the §93 trigger below
   infra/                    earned by: the first cloud resource someone would have to
                             recreate by hand — per environment that exists (§102)
   scripts/build/, release/    earned by: the first command a person runs per job
@@ -69,6 +68,9 @@ two apps import it today, not because something *might* be shared someday.
   docs/operations/          earned by: the first build, sign, ship, release, backup or restore
   docs/risks-and-debt.md    earned by: the first known problem or deliberate shortcut (§57)
 ```
+
+Use a separate worker when the job cannot run in the server process or must scale independently
+(§93). Otherwise keep the job in the server process.
 
 In this example, shared product rules live in a package. `platform/` is
 the machinery beneath them.

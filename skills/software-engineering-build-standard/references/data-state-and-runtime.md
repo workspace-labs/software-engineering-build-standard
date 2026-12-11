@@ -2,17 +2,17 @@
 
 ## Contents
 
-- §11 Persistence is a boundary
-- §12 Data model before high-frequency or historical features
-- §13 State ownership
-- §39 Data contract quality gate
-- §40 Units and representation
-- §41 Time model
-- §42 Error and failure ownership
-- §43 Migration safety
-- §44 Backward compatibility
-- §45 Performance without premature optimization
-- §46 Concurrency and async boundaries
+- [§11 Persistence is a boundary](#11-persistence-is-a-boundary)
+- [§12 Data model before high-frequency or historical features](#12-data-model-before-high-frequency-or-historical-features)
+- [§13 State ownership](#13-state-ownership)
+- [§39 Data contract quality gate](#39-data-contract-quality-gate)
+- [§40 Units and representation](#40-units-and-representation)
+- [§41 Time model](#41-time-model)
+- [§42 Error and failure ownership](#42-error-and-failure-ownership)
+- [§43 Migration safety](#43-migration-safety)
+- [§44 Backward compatibility](#44-backward-compatibility)
+- [§45 Performance without premature optimization](#45-performance-without-premature-optimization)
+- [§46 Concurrency and async boundaries](#46-concurrency-and-async-boundaries)
 
 ## §11 Persistence is a boundary
 

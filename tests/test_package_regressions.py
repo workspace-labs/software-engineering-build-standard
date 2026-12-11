@@ -6,6 +6,7 @@ import re
 import shutil
 import stat
 import subprocess
+import sys
 import tempfile
 from types import SimpleNamespace
 import unittest
@@ -411,6 +412,42 @@ class ResourceBoundaryRegressions(unittest.TestCase):
             finally:
                 remove_directory_link(linked_entry)
 
+    def test_each_candidate_test_class_refuses_unsafe_tree_before_read_or_copy(self):
+        from test_alarm_decisions import AlarmDecisionTests
+        from test_instruction_wording import DecisionWordingTests
+        from test_layout_decisions import LayoutDecisionTests
+        from test_size_and_refactoring import SizingAndRefactoringTests
+
+        consumers = (
+            (package.SkillPackageTests, "test_frontmatter_identity_and_description"),
+            (AlarmDecisionTests, "test_alarm_table_has_one_set_of_file_sizes"),
+            (DecisionWordingTests, "test_source_folders_are_not_earned_by_file_size_or_count"),
+            (LayoutDecisionTests, "test_handful_is_an_example_in_both_test_folder_instructions"),
+            (SizingAndRefactoringTests, "test_tiny_requires_a_dependency_search_and_two_findings"),
+            (SkillContractRegressions, "test_citation_to_deleted_rule_fails"),
+        )
+        with tempfile.TemporaryDirectory(prefix="engineering-inventory-") as temporary:
+            root = Path(temporary)
+            bundle = root / "candidate"
+            bundle.mkdir()
+            outside = root / "outside"
+            outside.mkdir()
+            link = bundle / "unrelated-directory"
+            directory_link(link, outside)
+            try:
+                for case, method in consumers:
+                    with self.subTest(consumer=case.__name__), mock.patch.object(package, "SKILL", bundle), \
+                            mock.patch.object(Path, "open") as opened, mock.patch.object(shutil, "copytree") as copied:
+                        result = unittest.TestResult()
+                        case(method).run(result)
+                        opened.assert_not_called()
+                        copied.assert_not_called()
+                        self.assertFalse(result.errors, result.errors)
+                        self.assertEqual(len(result.failures), 1)
+                        self.assertRegex(result.failures[0][1], r"(?i)(symlink|reparse point): [^\n]*unrelated-directory")
+            finally:
+                remove_directory_link(link)
+
     def test_native_directory_link_is_refused_and_target_preserved(self):
         with tempfile.TemporaryDirectory(prefix="engineering-resource-") as temporary:
             root = Path(temporary)
@@ -431,8 +468,9 @@ class ResourceBoundaryRegressions(unittest.TestCase):
                 remove_directory_link(link)
 
 
-class SkillContractRegressions(unittest.TestCase):
+class SkillContractRegressions(package.CandidateTestCase):
     def setUp(self):
+        super().setUp()
         temporary = tempfile.TemporaryDirectory(prefix="engineering-skill-contract-")
         self.addCleanup(temporary.cleanup)
         self.bundle = Path(temporary.name) / package.SKILL.name
@@ -444,6 +482,60 @@ class SkillContractRegressions(unittest.TestCase):
             package.SkillPackageTests(method).run(result)
         self.assertEqual(result.errors, [])
         return result
+
+    def test_explicit_root_alias_is_accepted(self):
+        alias = self.bundle.parent / "installation-alias"
+        directory_link(alias, self.bundle)
+        try:
+            result = subprocess.run(
+                [sys.executable, "-B", "-m", "unittest",
+                 "test_skill_package.SkillPackageTests.test_frontmatter_identity_and_description"],
+                cwd=str(Path(__file__).resolve().parent),
+                env={**os.environ, "ENGINEERING_SKILL_ROOT": str(alias)},
+                capture_output=True, text=True,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+        finally:
+            remove_directory_link(alias)
+
+    def test_regular_guide_passes_but_installed_test_note_fails(self):
+        guide = self.bundle / "references" / "ordinary-guide.md"
+        guide.write_text("# A bundled guide\n", encoding="utf-8")
+        method = "test_bundle_contains_only_readable_instruction_resources"
+        self.assertTrue(self.check_fixture(method).wasSuccessful())
+        note = self.bundle / "tests" / "test-run.md"
+        note.parent.mkdir(exist_ok=True)
+        note.write_text("# Local result\n", encoding="utf-8")
+        result = self.check_fixture(method)
+        self.assertEqual(len(result.failures), 1)
+        self.assertIn("test-run.md", result.failures[0][1])
+
+    def test_library_stage_two_refuses_renamed_or_nested_source_root(self):
+        library = self.bundle / "references" / "trees" / "library.md"
+        original = library.read_text(encoding="utf-8")
+        before, heading, later = original.partition("## Stage 2 ")
+        self.assertTrue(heading)
+        self.assertEqual(later.count("\n  src/\n"), 1)
+        for path in ("library/", "moved/src/"):
+            with self.subTest(path=path):
+                library.write_text(before + heading + later.replace("\n  src/\n", f"\n  {path}\n"), encoding="utf-8")
+                result = self.check_fixture("test_single_app_snapshots_keep_a_consistent_source_root")
+                self.assertTrue(result.failures)
+                self.assertIn("Moved single-app source root", result.failures[0][1])
+
+    def test_partial_trees_code_examples_and_multiple_apps_keep_their_layout(self):
+        library = self.bundle / "references" / "trees" / "library.md"
+        with library.open("a", encoding="utf-8") as stream:
+            stream.write("\n```text\n  docs/api/\n  tests/contract/\n```\n"
+                         "\n```python\nexample = '''\n  library/\n    index.*\n'''\n```\n"
+                         "\n```\n  apps/\n    first/src/\n    second/src/\n```\n")
+        result = self.check_fixture("test_single_app_snapshots_keep_a_consistent_source_root")
+        self.assertTrue(result.wasSuccessful(), result.failures)
+        with library.open("a", encoding="utf-8") as stream:
+            stream.write("\n```tree\n  wrong/\n    index.*\n```\n")
+        result = self.check_fixture("test_single_app_snapshots_keep_a_consistent_source_root")
+        self.assertTrue(result.failures)
+        self.assertIn("wrong/index.*", result.failures[0][1])
 
     def test_description_must_be_a_yaml_string(self):
         entrypoint = self.bundle / "SKILL.md"

@@ -56,6 +56,21 @@ def regular_files(root, skip_names=frozenset()):
         raise AssertionError("Source tree contains a nonregular node: {}".format(root))
 
 
+def snapshot_paths(block):
+    """Read top-level rows and their direct children; ignore explanatory wraps."""
+    parent = None
+    for line in block.splitlines():
+        row = re.match(r"^(  |    )(\S+)", line)
+        if row:
+            indent, entry = row.groups()
+            path = entry.rstrip(",/")
+            if indent == "  ":
+                parent = path if entry.endswith("/") else None
+                yield path
+            elif parent is not None:
+                yield f"{parent}/{path}"
+
+
 def markdown_lines(text):
     """Instruction prose outside YAML frontmatter and fenced code examples."""
     fence = None
@@ -230,13 +245,14 @@ def simple_string(value):
     return value
 
 
-class SkillPackageTests(unittest.TestCase):
+class CandidateTestCase(unittest.TestCase):
+    """Finish checking the selected tree before a test can read or copy any of it."""
+
     def setUp(self):
-        # Every check, including direct entrypoint and metadata reads, starts
-        # behind this guard; one failed resource test must not leave the other
-        # independent unittest cases free to read linked external content.
         self.bundle_files = list(regular_files(SKILL))
 
+
+class SkillPackageTests(CandidateTestCase):
     def test_frontmatter_identity_and_description(self):
         text = (SKILL / "SKILL.md").read_text(encoding="utf-8")
         header = re.match(r"\A---\r?\n(.*?)\r?\n---(?:\r?\n|\Z)", text, re.S)
@@ -270,8 +286,15 @@ class SkillPackageTests(unittest.TestCase):
         paths = self.bundle_files
         self.assertTrue(paths)
         for path in paths:
-            with self.subTest(path=path.relative_to(SKILL)):
-                self.assertIn(path.suffix, {".md", ".yaml"})
+            relative = path.relative_to(SKILL)
+            with self.subTest(path=relative):
+                # The installed bundle has an entrypoint, licence, display metadata and guides.
+                guide = relative.parts[0] == "references" and relative.suffix == ".md"
+                self.assertTrue(guide or relative.as_posix() in {"SKILL.md", "LICENSE.md", "agents/openai.yaml"},
+                                f"Outside the shipped resource roles: {relative}")
+                reserved = {"tests", "test-evidence.md", "generated", "evidence", "__pycache__"}
+                self.assertFalse(reserved.intersection(part.casefold() for part in relative.parts),
+                                 f"Test or generated evidence in shipped resources: {relative}")
                 text = path.read_text(encoding="utf-8")
                 self.assertNotIn("\x00", text)
 
@@ -324,17 +347,50 @@ class SkillPackageTests(unittest.TestCase):
         self.assertEqual(len(examples), len(set(examples)))
 
     def test_single_app_snapshots_keep_a_consistent_source_root(self):
+        # These source entries identify the home of the code even if its folder
+        # changes name. None is required in a partial snapshot. The checks
+        # describe standalone example trees, never a framework's own layout.
+        source_members = {
+            "api-backend": {"server", "application/use-cases", "jobs", "api/webhooks",
+                            "infrastructure/messaging", "infrastructure/storage", "infrastructure/cache"},
+            "cli-tool": {"commands", "core"},
+            "data-pipeline": {"ingestion"},
+            "desktop-app": {"main", "application"},
+            "library": {"index.*"},
+            "mobile-app": {"app", "services"},
+            "webapp": {"app/bootstrap", "server", "services"},
+            "website": {"index.html", "content"},
+        }
         for document in self.bundle_files:
             if document.parent != SKILL / "references" / "trees" or document.suffix != ".md":
                 continue
             if document.name in {"README.md", "ai-service.md", "monorepo.md"}:
                 continue
             text = document.read_text(encoding="utf-8")
-            blocks = re.findall(r"(?ms)^```[^\n]*\n(.*?)^```\s*$", text)
-            single_app_blocks = [block for block in blocks if not re.search(r"(?m)^  apps/", block)]
-            roots = set(re.findall(r"(?m)^  ((?:[^/\s]+/)*src)/(?=\s|$)", "\n".join(single_app_blocks)))
-            with self.subTest(example=document.name):
-                self.assertEqual(roots, {"src"}, "A single-app example must not move its source root between stages")
+            blocks = re.findall(r"(?ms)^(`{3,}|~{3,})([^\n]*)\n(.*?)^\1[ \t]*$", text)
+            deployables = set()
+            saw_single_root = False
+            members = source_members.get(document.stem, ())
+            for number, (_, language, block) in enumerate(blocks, 1):
+                if language.strip() not in {"", "text", "tree", "plaintext"}:
+                    continue
+                paths = list(snapshot_paths(block))
+                deployables.update(p.split("/")[1] for p in paths if p.startswith("apps/"))
+                with self.subTest(example=document.name, snapshot=number):
+                    if {"README.md", "docs/scope.md", "tests"}.issubset(paths):
+                        self.assertIn("src", paths, "Missing source root in the starter kit")
+                for path in paths:
+                    parts = path.split("/")
+                    member = any(path == item or path.endswith("/" + item) for item in members)
+                    if not member and "src" not in parts:
+                        continue
+                    with self.subTest(example=document.name, snapshot=number, path=path):
+                        if len(deployables) > 1 and parts[0] == "apps" and parts[2:3] == ["src"]:
+                            continue
+                        self.assertEqual(parts[0], "src", f"Moved single-app source root: {path}")
+                        self.assertNotIn("src", parts[1:], f"Moved single-app source root: {path}")
+                        saw_single_root = True
+            self.assertTrue(saw_single_root, f"No single-app source root in {document.name}")
 
     def test_single_app_day_one_examples_include_the_starter_kit(self):
         required = {"README.md", "CHANGELOG.md", ".gitignore", "docs/scope.md", "src/", "tests/"}

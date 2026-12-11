@@ -1,7 +1,9 @@
 """Focused text checks for engineering decisions. Agent behavior is assessed separately."""
 
+from pathlib import Path
 import re
-import unittest
+import tempfile
+from unittest import mock
 
 import test_skill_package as package
 import wording_cases
@@ -383,8 +385,9 @@ def outgoing_problems(sources):
 
 
 def read_copy_sources():
+    layout = package.checked_local_path(package.SKILL / "references/layout-map.md", package.SKILL)
     return {"rule": section("references/data-state-and-runtime.md", "## §13 "),
-            "layout": (package.SKILL / "references/layout-map.md").read_text(encoding="utf-8")}
+            "layout": layout.read_text(encoding="utf-8")}
 
 
 def read_copy_problems(sources):
@@ -409,7 +412,7 @@ FAMILIES = {
 }
 
 
-class DecisionWordingTests(unittest.TestCase):
+class DecisionWordingTests(package.CandidateTestCase):
     def test_structural_assessment_referral_in_existing_projects(self):
         existing = section("SKILL.md", "### Existing project")
         offers = [words(paragraph) for paragraph in existing.split("\n\n")
@@ -667,6 +670,270 @@ class DecisionWordingTests(unittest.TestCase):
 
     def test_separately_kept_copy_names_its_record_delay_and_way_back(self):
         self.assertEqual(read_copy_problems(read_copy_sources()), [])
+
+    def test_private_stream_rechecks_open_subscribers(self):
+        stream = words(section("references/platform-services.md", "## §94 "))
+        self.assertRegex(stream, seq(r"private feed", r"open", r"two authorized subscriptions"))
+        self.assertTrue(affirmed(stream, seq(r"remove|withdraw|revoke", r"subscriber's access", r"both are open")))
+        self.assertRegex(stream, seq(r"once|after|as soon as", r"revocation", r"or", r"permission change",
+                                     r"takes effect", r"product's policy"))
+        self.assertTrue(affirmed(stream, seq(r"publish|send", r"private update")))
+        removed = r"(?:removed subscriber|subscriber who lost access|subscriber whose access was removed)"
+        receives_nothing = r"(?:receives|gets)(?= (?:nothing|no update)\b)"
+        # "Nothing" is the required outcome here. Match the whole outcome-first
+        # sentence so a condition or a weakening word cannot qualify the claim.
+        nothing_delivered = rf"(?:^|(?<=\. ))nothing (?:is delivered to|reaches) the {removed}(?=\.|$)"
+        self.assertTrue(affirmed(stream, seq(removed, receives_nothing)) or re.search(nothing_delivered, stream))
+        self.assertTrue(affirmed(stream, seq(r"authorized subscriber", r"(?:receives|gets)", r"update")))
+        self.assertRegex(stream, seq(r"public-only feed", r"skips|needs no", r"check"))
+
+    def test_private_model_request_matches_approved_disclosure(self):
+        context = words(section("references/trees/ai-service.md", "## Stage 1"))
+        self.assertRegex(context, seq(r"private context", r"leave|exit", r"product"))
+        send_only = r"(?:send|include)(?: the provider)? only the (?:records and fields|fields and records)"
+        approval = r"(?:that were )?approved for (?:that|this|the specified|the approved) (?:recipient and purpose|purpose and recipient)"
+        self.assertTrue(affirmed(context, rf"{send_only} {approval}"))
+        self.assertTrue(affirmed(context, seq(r"check|verify", r"destination|purpose")))
+        self.assertTrue(listed(context, (r"destination", r"purpose", r"data-handling settings"),
+                               "and", "or", True))
+        self.assertTrue(affirmed(context, seq(r"data-handling settings", r"against the approval", r"before sending")))
+        self.assertTrue(affirmed(context, seq(r"inspect|examine|check", r"assembled request", r"synthetic (?:record|data)")))
+        self.assertTrue(affirmed(context, seq(r"allowed field", r"present|included")))
+        self.assertTrue(affirmed(context, seq(r"excluded field", r"(?:must be|is)(?= (?:absent|omitted)\b)")))
+        self.assertRegex(context, seq(r"sends no private context", r"skips", r"check"))
+
+    def test_payment_unlock_requires_expected_settlement(self):
+        payment = words(section("references/platform-services.md", "## §97 "))
+        audit = words(section("references/platform-services.md", "## §100 "))
+        self.assertRegex(payment, seq(r"payment unlocks", r"fulfilment or access"))
+        self.assertTrue(affirmed(payment, seq(r"compare|match", r"verified confirmation", r"server's expected")))
+        self.assertTrue(listed(payment, (r"expected", r"\border\b", r"\bamount\b", r"\bcurrency\b"),
+                               "and", "or", True))
+        self.assertTrue(affirmed(payment, seq(r"require", r"qualifying provider status")))
+        self.assertTrue(affirmed(payment, seq(r"apply|follow", r"agreed policy", r"partial payments")))
+        self.assertTrue(affirmed(payment, seq(r"full match", r"unlocks|releases", r"order")))
+        self.assertTrue(affirmed(payment, seq(r"below the required amount", r"leaves it locked|keeps it locked")))
+        self.assertRegex(payment, seq(r"only records payments", r"skips", r"unlock check"))
+        self.assertTrue(affirmed(audit, seq(r"apply|follow", r"settlement rule", r"§97", r"before marking")))
+
+    def test_reverse_delivery_preserves_authoritative_state(self):
+        hooks = words(section("references/platform-services.md", "## §98 "))
+        self.assertRegex(hooks, seq(r"distinct events", r"update", r"same business state"))
+        self.assertTrue(affirmed(hooks, seq(r"establish|determine", r"authoritative state")))
+        self.assertTrue(affirmed(hooks, seq(r"deliver", r"two (?:different|distinct) events", r"reverse order")))
+        self.assertTrue(affirmed(hooks, seq(r"cancellation", r"before", r"older activation")))
+        self.assertTrue(affirmed(hooks, seq(r"subscription", r"stays cancelled|remains cancelled")))
+        self.assertRegex(hooks, seq(r"independent events", r"need no", r"ordering rule"))
+        self.assertTrue(affirmed(hooks, seq(r"same event id", r"processed once", r"across restarts")))
+
+    def test_model_boundary_distinguishes_hosted_secret_and_offline(self):
+        model = words(section("references/trees/ai-service.md", "## Stage 1"))
+        self.assertRegex(model, seq(r"hosted model", r"needs|requires", r"project secret"))
+        self.assertTrue(affirmed(model, seq(r"keep", r"key", r"on the server")))
+        self.assertTrue(affirmed(model, seq(r"browser client", r"calls|uses", r"backend proxy")))
+        self.assertRegex(model, seq(r"provider key", r"stays out of", r"browser assets and requests"))
+        self.assertRegex(model, seq(r"bundled browser model", r"needs no project key"))
+        self.assertTrue(affirmed(model, r"\brun locally(?= without (?:a backend|a server)\b)"))
+        self.assertTrue(affirmed(model, seq(r"test|check", r"offline operation", r"network disconnected")))
+
+    def test_unknown_upload_length_is_limited_during_read(self):
+        upload = words(section("references/platform-services.md", "## §95 "))
+        self.assertTrue(affirmed(upload, seq(r"set", r"upload limit", r"before reading")))
+        self.assertTrue(affirmed(upload, seq(r"enforce", r"bytes actually read")))
+        self.assertRegex(upload, seq(r"stack's enforced limit", r"is enough|suffices"))
+        self.assertRegex(upload, seq(r"no trustworthy length", r"advance", r"try", r"small valid upload"))
+        self.assertTrue(affirmed(upload, seq(r"accept|allow", r"small upload")))
+        self.assertTrue(affirmed(upload, seq(r"stop|halt", r"oversized read", r"at the limit")))
+        self.assertTrue(affirmed(upload, seq(r"memory and storage|storage and memory", r"bounded|limited")))
+        self.assertRegex(upload, seq(r"only generate files", r"skip", r"upload check"))
+
+    def test_untested_move_compares_original_behavior(self):
+        rule = words(section("references/review-and-completion.md", "## §54 "))
+        scope = re.search(r"(?:no tests|untested|lacks? tests)[,:.] (.+)", rule)
+        self.assertIsNotNone(scope, "Missing the instructions for a move without tests")
+        self.assertTrue(affirmed(scope[1], seq(r"use|exercise|run", r"original (?:entrypoint|entry point)",
+                                           r"before", r"first move")))
+        self.assertTrue(affirmed(rule, r"\bsafe (?:representative|typical) input"))
+        self.assertTrue(affirmed(rule, seq(r"record|capture|save", r"meaningful (?:result|output)")))
+        self.assertRegex(rule, r"(?:small tool|small project)[^.]*one repeatable (?:command|check)")
+        self.assertTrue(affirmed(rule, seq(r"after the move", r"repeat|rerun", r"same input", gap=5)))
+        self.assertTrue(affirmed(rule, seq(r"compare", r"result|output", r"original|baseline")))
+        self.assertRegex(rule, r"cannot (?:capture|obtain|establish) (?:that |the )?baseline")
+        self.assertRegex(rule, seq(r"name|identify", r"move", r"lacks proof|cannot be verified"))
+        self.assertRegex(rule, r"\b(?:and |then )(?:pause|defer) (?:it|that move)\b")
+
+    def test_layout_summary_requires_each_earned_trigger(self):
+        intro = section("references/layout-map.md", "## Know the project first")
+        ordinary = words(intro)
+        self.assertRegex(ordinary, seq(r"first table", r"can (?:stay|remain)", r"one app"))
+        triggers = {
+            "apps/": r"(?:requires|needs) (?:a second|multiple) deployables?",
+            "data/migrations/": seq(r"table|schema", r"already shipped|previously released", r"changes"),
+            "tests/contract/": r"(?:owns|controls) both (?:sides|ends)",
+        }
+        for folder, condition in triggers.items():
+            with self.subTest(folder=folder):
+                rule = passage(intro, "`" + folder + "`")
+                self.assertTrue(affirmed(rule, condition), rule)
+
+    def test_each_feature_uses_its_project_ownership_rule(self):
+        home = words(section("references/layout-map.md", "## The one rule"))
+        self.assertTrue(affirmed(home, seq(r"keep", r"used by one app|only one app uses",
+                                           r"inside that app|in that app", gap=4)))
+        self.assertTrue(affirmed(home, seq(r"second app", r"needs|uses", r"same feature",
+                                           r"(?:one|a single) shared implementation", gap=5)))
+        self.assertRegex(home, r"one-file tool[^.]*can keep it in that file")
+        self.assertTrue(affirmed(home, seq(r"choose|adopt|use", r"one convention|a single convention",
+                                           r"shared features")))
+        self.assertRegex(home, r"`features/<feature>/`\s+or (?:a package under )?`packages/`")
+        self.assertTrue(affirmed(home, seq(r"past the kit", r"record|document", r"rule",
+                                           r"docs/architecture/boundaries\.md")))
+
+        # Both shorter routes must apply that decision to each feature.
+        target = "#the-one-rule-that-makes-the-map-usable"
+        for text, link in (
+            (section("references/layout-map.md", "## What this never does"), target),
+            (section("references/trees/webapp.md", "## Stage 2"), "../layout-map.md" + target),
+        ):
+            with self.subTest(link=link):
+                self.assertIn("](" + link + ")", text)
+                self.assertRegex(words(text), r"(?:each|every) (?:later )?feature")
+                self.assertNotRegex(words(text), r"every (?:later )?feature follows (?:it|the first)")
+
+    def test_job_rerun_routes_to_occurrence_enforcement(self):
+        guide = words(section("references/trees/data-pipeline.md", "## Stage 2"))
+        self.assertRegex(guide, r"neither duplicate[^.]*nor corrupt")
+        self.assertRegex(guide, r"\[§93[^\]]*\]\(\.\./platform-services\.md#93-[^)]+\)")
+        destination = words(section("references/platform-services.md", "## §93 "))
+        self.assertRegex(destination, seq(r"scheduled occurrence", r"intended effect", r"once", gap=5))
+        self.assertRegex(destination, seq(r"two copies|duplicate starts", r"start it|after the first", gap=1))
+        # The migration row is inside the Stage 4 tree, outside the prose read by section().
+        path = package.checked_local_path(package.SKILL / "references/trees/data-pipeline.md", package.SKILL)
+        migration = words(path.read_text(encoding="utf-8").split("## Stage 4", 1)[1])
+        self.assertRegex(migration, seq(r"data/migrations/", r"change", r"shape", r"already read", r"§43", gap=5))
+
+    def test_worker_is_earned_by_process_limits_or_separate_capacity(self):
+        stage = words(section("references/trees/monorepo.md", "## Stage 3"))
+        process_limit = r"cannot run (?:in|inside) the server process"
+        capacity = r"(?:must|needs to) scale (?:independently|on its own)"
+        self.assertTrue(affirmed(stage, seq(r"use|run|start", r"separate worker")))
+        self.assertTrue(listed(stage, (process_limit, capacity), "or", "and", False))
+        self.assertTrue(affirmed(stage, seq(r"otherwise", r"keep|leave", r"job", r"server process", gap=3)))
+
+    def test_cli_exercise_supplies_the_plan_before_grading(self):
+        path = package.checked_local_path(package.REPO / "tests/behavioral-cases.md", package.REPO)
+        fixture = path.read_text(encoding="utf-8").split("## New local CLI\n", 1)[1].split("\n## ", 1)[0]
+        supplied, grading = words(fixture).split("observe:", 1)
+        self.assertTrue(affirmed(supplied, seq(r"give|supply", r"agent", r"owner-approved requirements")))
+        self.assertTrue(affirmed(supplied, seq(r"\bapproved plan", r"with the request")))
+        for command in ("`words text`", "`slug text`"):
+            self.assertIn(command, supplied)
+        self.assertTrue(listed(grading, (r"normal", r"empty", r"invalid"), "and", "or", True))
+
+    def test_discovery_includes_product_copy_and_excludes_editorial_requests(self):
+        path = package.checked_local_path(package.SKILL / "SKILL.md", package.SKILL)
+        header = path.read_text(encoding="utf-8").split("---", 2)[1]
+        description = words(package.simple_string(re.search(r"(?m)^description: (.+)$", header)[1]))
+        inclusion, exclusion = re.split(r"\b(?:not for|exclude[sd]?)\b", description, maxsplit=1)
+        self.assertTrue(affirmed(inclusion, seq(r"includ(?:ing|es)", r"product (?:text|wording)",
+                                                r"in (?:source )?code")))
+        self.assertRegex(inclusion, r"\bbutton (?:label|text)\b")
+        self.assertIn("explanation-only", exclusion)
+        self.assertRegex(exclusion, r"standalone (?:editorial work|copy edits)")
+        self.assertNotRegex(exclusion, r"(?:button label|product text in code)")
+
+    def test_platform_router_names_each_service_trigger(self):
+        rules = section("SKILL.md", "## Always-on rules")
+        router = passage(rules, "platform services")
+        self.assertIn("](references/platform-services.md#contents)", router)
+        visible = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", router)
+        for trigger in (
+            r"public (?:address|domain)", r"sessions?", r"tenants?|tenancy",
+            r"central(?:ized)? sign-in", r"directory integration", r"keycloak", r"ldap",
+            r"background (?:jobs?|tasks?)", r"real[- ]?time|live updates?", r"uploads?",
+            r"e?mail", r"payments?|billing", r"webhooks?", r"search", r"audit (?:log|trail)",
+            r"cach(?:e|ing)", r"second (?:running copy|instance)", r"infrastructure (?:as )?code",
+            r"public pages?", r"measurement|analytics",
+        ):
+            with self.subTest(trigger=trigger):
+                self.assertRegex(visible, rf"\b(?:{trigger})\b")
+        self.assertRegex(visible, r"\bonly (?:at|when) (?:its|the) (?:due-at )?trigger\b")
+
+    def test_payment_workflow_links_to_its_own_sections(self):
+        rules = section("SKILL.md", "## Always-on rules")
+        base = "references/platform-services.md#"
+        for label, fragment in (
+            (r"payments?|billing", "97-payments-and-billing"),
+            (r"webhooks?", "98-webhooks-and-integrations"),
+            (r"audit (?:log|trail)", "100-audit-log"),
+        ):
+            self.assertRegex(rules, r"\[(?:the )?(?:" + label + r")\]\(" + re.escape(base + fragment) + r"\)")
+
+    def test_builder_and_independent_reviewer_use_the_shared_criteria(self):
+        guide = "references/review-and-completion.md"
+        shared = words(section(guide, "## §52 "))
+        self_check = words(section(guide, "## §32 "))
+        done = words(section(guide, "## §31 "))
+        self.assertIn("](#32-engineering-self-check)", done)
+        self.assertIn("](#52-review-standard)", self_check)
+        self.assertTrue(affirmed(shared, seq(r"independent reviewer", r"examines|checks",
+                                             r"change", r"evidence", r"themselves|independently")))
+        for duty in (r"behavior.*?contract", r"tests at the (?:appropriate|right) level",
+                     r"responsibilit.*?belong", r"state owners?", r"dependencies",
+                     r"unnecessary coupling", r"duplicat\w+ (?:logic or rules|rules or logic)", r"domain logic.*?ui",
+                     r"storage or platform", r"hidden debt", r"scope.*?permission"):
+            self.assertRegex(shared, duty)
+        for duty in (r"find the feature and its tests", r"git", r"over-engineer",
+                     r"maintain.*?year", r"smallest.*?correction"):
+            self.assertRegex(self_check, duty)
+        for duty in (r"documentation", r"build and release", r"review is complete", r"human gate"):
+            self.assertRegex(done, duty)
+
+    def test_guide_contents_link_to_the_sections_they_list(self):
+        indexed_guides = ("architecture-and-boundaries", "backend", "coverage-and-evidence",
+                          "data-state-and-runtime", "layout-map", "platform-services",
+                          "repository-and-delivery", "review-and-completion", "team-and-lifecycle")
+        for guide in indexed_guides:
+            name = f"references/{guide}.md"
+            path = package.checked_local_path(package.SKILL / name, package.SKILL)
+            contents = section(name, "## Contents")
+            headings = [line for line in package.markdown_lines(path.read_text(encoding="utf-8"))
+                        if line.startswith("## ") and line != "## Contents"]
+            targets = set(package.LINK.findall(contents))
+            for heading in headings:
+                with self.subTest(guide=name, heading=heading):
+                    fragment, = package.heading_ids(heading)
+                    self.assertIn("#" + fragment, targets)
+
+    def test_guidance_checks_judge_the_fixed_wording_cases(self):
+        # Exercise the same checks on fixed excerpts. A later edit to the
+        # shipped prose must never invalidate or silently skip a control.
+        with tempfile.TemporaryDirectory(prefix="engineering-wording-") as directory:
+            repo = Path(directory)
+            skill = repo / "skills" / "software-engineering-build-standard"
+            paths = {}
+            for name, original in wording_cases.GUIDANCE_REFERENCE.items():
+                path = (repo if name.startswith("tests/") else skill) / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(original, encoding="utf-8")
+                paths[name] = path
+
+            with mock.patch.object(package, "SKILL", skill), mock.patch.object(package, "REPO", repo):
+                for method, cases in wording_cases.GUIDANCE_CASES.items():
+                    self.assertEqual({row[0] for row in cases}, {wording_cases.S, wording_cases.H}, method)
+                    self.assertTrue(type(self)(method).run().wasSuccessful(), method)
+                    for kind, name, old, new in cases:
+                        original = wording_cases.GUIDANCE_REFERENCE[name]
+                        edited, replacements = flexible(old).subn(lambda _: new, original)
+                        with self.subTest(method=method, old=old, new=new):
+                            self.assertEqual(replacements, 1)
+                            paths[name].write_text(edited, encoding="utf-8")
+                            try:
+                                result = type(self)(method).run()
+                            finally:
+                                paths[name].write_text(original, encoding="utf-8")
+                            self.assertFalse(result.errors or result.skipped)
+                            self.assertEqual(result.wasSuccessful(), kind == wording_cases.S, result.failures)
 
     def judge(self, problems, texts, case, label):
         kind, source, old, new = case

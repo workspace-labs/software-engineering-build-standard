@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.24.0 — 2026-12-11
+
+- On an open private feed, check that a subscriber who loses access stops receiving updates. Before sending private context to a model provider, check who may receive it, for what purpose and which fields actually leave the product. A model bundled in the browser can work offline.
+- Before releasing an order, match the provider’s confirmation to what the server expected. For webhooks that change the same record, test two different events arriving in reverse order. For uploads of unknown length, enforce the limit as bytes arrive.
+- Before moving code in a project without tests, record a result through the original entrypoint and compare it after the move. Give private and shared features one owner each. Clarify when a project earns another deployable, a migration, a contract test or a separate worker.
+- Route a scheduled rerun to the job rule and product-label edits to the sizing check. Link directly to guide sections and use the same engineering criteria for the builder’s self-check and independent review.
+- Supply planning approval in the CLI exercise. The package checks now cover validation before reading or copying a candidate, generated notes in the installed tree and source folders renamed between example stages.
+
 ## 1.23.0 — 2026-12-05
 
 - When calling an outside service through an outage would hold up other work, multiply cost or keep delaying a person, pause new calls to it, give callers the agreed answer at once and test with one trial call before resuming. An error reply saying the service is unavailable counts as a failure; a valid business refusal such as a declined card does not. An occasional call that delays nobody, holds up no other work and multiplies no cost keeps the timeout and retry rule (§67, §98).

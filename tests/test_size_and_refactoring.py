@@ -1,7 +1,5 @@
 """Check the sizing decision and the two individually citable refactoring rules."""
 
-import unittest
-
 import test_skill_package as package
 from test_instruction_wording import section, words
 
@@ -14,7 +12,7 @@ def sizing_row(size):
     return words(matches[0])
 
 
-class SizingAndRefactoringTests(unittest.TestCase):
+class SizingAndRefactoringTests(package.CandidateTestCase):
     def test_tiny_requires_a_dependency_search_and_two_findings(self):
         tiny = sizing_row("Tiny")
         for condition in ("search this and other files for uses and dependencies",
@@ -44,7 +42,7 @@ class SizingAndRefactoringTests(unittest.TestCase):
         readme = package.checked_local_path(package.REPO / "README.md", package.REPO)
         sizing = next(line for line in readme.read_text(encoding="utf-8").splitlines()
                       if line.startswith("- **Size the work first.**"))
-        self.assertIn("A typo gets the smallest safe change.", sizing)
+        self.assertRegex(words(sizing), r"typo[^.]*button label[^.]*(?:smallest|minimal) safe change")
 
     def test_connected_fix_is_resized_and_checked(self):
         existing = words(section("SKILL.md", "### Existing project"))

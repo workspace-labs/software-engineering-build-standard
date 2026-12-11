@@ -4,20 +4,20 @@ Structure is derived from the product, never from a template. The shapes below a
 
 ## Contents
 
-- §5 The repository communicates the architecture
-- §6 Separation of concerns
-- §7 Prevent God files
-- §8 Domain logic must have a home
-- §9 Dependency direction
-- §10 Feature ownership
-- §14 Platform boundaries
-- §23 Future change test
-- §24 Change coupling check
-- §38 Module boundary quality gate
-- §49 Configuration ownership
-- §50 Naming
-- §51 Comments and code clarity
-- §105 Business rules and edge cases
+- [§5 The repository communicates the architecture](#5-the-repository-communicates-the-architecture)
+- [§6 Separation of concerns](#6-separation-of-concerns)
+- [§7 Prevent God files](#7-prevent-god-files)
+- [§8 Domain logic must have a home](#8-domain-logic-must-have-a-home)
+- [§9 Dependency direction](#9-dependency-direction)
+- [§10 Feature ownership](#10-feature-ownership)
+- [§14 Platform boundaries](#14-platform-boundaries)
+- [§23 Future change test](#23-future-change-test)
+- [§24 Change coupling check](#24-change-coupling-check)
+- [§38 Module boundary quality gate](#38-module-boundary-quality-gate)
+- [§49 Configuration ownership](#49-configuration-ownership)
+- [§50 Naming](#50-naming)
+- [§51 Comments and code clarity](#51-comments-and-code-clarity)
+- [§105 Business rules and edge cases](#105-business-rules-and-edge-cases)
 
 ## §5 The repository communicates the architecture
 

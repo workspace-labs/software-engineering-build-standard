@@ -10,20 +10,20 @@ already owns it; the [layout map](layout-map.md) names the home when one is earn
 
 ## Contents
 
-- §91 HTTPS, domains and certificates
-- §92 Sessions and multi-tenancy
-- §93 Background jobs, queues and scheduled tasks
-- §94 Realtime connections
-- §95 Files, uploads and object storage
-- §96 Email and notifications
-- §97 Payments and billing
-- §98 Webhooks and integrations
-- §99 Search
-- §100 Audit log
-- §101 Caching, CDN and running more than one copy
-- §102 Infrastructure as code
-- §103 Public pages and SEO
-- §104 Product analytics and error tracking
+- [§91 HTTPS, domains and certificates](#91-https-domains-and-certificates)
+- [§92 Sessions and multi-tenancy](#92-sessions-and-multi-tenancy)
+- [§93 Background jobs, queues and scheduled tasks](#93-background-jobs-queues-and-scheduled-tasks)
+- [§94 Realtime connections](#94-realtime-connections)
+- [§95 Files, uploads and object storage](#95-files-uploads-and-object-storage)
+- [§96 Email and notifications](#96-email-and-notifications)
+- [§97 Payments and billing](#97-payments-and-billing)
+- [§98 Webhooks and integrations](#98-webhooks-and-integrations)
+- [§99 Search](#99-search)
+- [§100 Audit log](#100-audit-log)
+- [§101 Caching, CDN and running more than one copy](#101-caching-cdn-and-running-more-than-one-copy)
+- [§102 Infrastructure as code](#102-infrastructure-as-code)
+- [§103 Public pages and SEO](#103-public-pages-and-seo)
+- [§104 Product analytics and error tracking](#104-product-analytics-and-error-tracking)
 
 ## §91 HTTPS, domains and certificates
 
@@ -149,6 +149,10 @@ polling at a sensible interval is measured to be insufficient (§45).
 
 - The connection is authenticated like any request, and authorization is checked for each
   subscription, not once at connect.
+- For a private feed, open two authorized subscriptions. Remove one subscriber's access
+  while both are open. Once revocation or a permission change takes effect under the
+  product's policy, publish a private update. The removed subscriber receives nothing.
+  The authorized subscriber still receives that update. A public-only feed skips this check.
 - The stream is a notification, not the source of truth. On reconnect the client re-reads
   the current state from the server; a client that only replays events will drift.
 - Every connection has a reconnect strategy with backoff, and a limit on connections and
@@ -165,10 +169,14 @@ keeps.
 - Files live outside the application folder and outside version control: on object
   storage, or a dedicated directory the deployment backs up (§89). Backups include the
   files and the database together; one without the other does not restore (§89).
-- Validate every upload: an enforced size limit before the body is read, the real content
-  type checked from the bytes and not the extension or the browser's claim, and a name
-  the server chooses. Never execute or include an uploaded file, and never serve uploads
-  from a path that can run code.
+- Set the upload limit before reading the body and enforce it on the bytes actually read.
+  The existing stack's enforced limit is enough. With no trustworthy length in advance,
+  try a small valid upload and an oversized one. Accept the small upload and stop the
+  oversized read at the limit, keeping memory and storage bounded. Products that only
+  generate files skip the upload check.
+- Check the real content type from the bytes regardless of the extension or browser's claim.
+  Give the file a server-chosen name.
+  Never execute or include an uploaded file, and never serve uploads from a path that can run code.
 - Private files are reached through the application's authorization (§68), for example
   short-lived signed links, never by a public guessable address. Public files may use a
   CDN (§101).
@@ -211,6 +219,11 @@ keeps.
   Before requesting a charge, save a pending payment with a reference the provider can
   match. If confirmation is missing after a restart, look up that payment with the
   provider. Recovery checks the original charge without starting another (§100).
+- When payment unlocks fulfilment or access, compare the verified confirmation with the
+  server's expected order, amount and currency, and require a qualifying provider status.
+  Apply the agreed policy for partial payments. Try a full match that unlocks the order
+  and a genuine confirmation below the required amount that leaves it locked. A product
+  that only records payments skips this unlock check.
 - Test and live provider keys are different keys, held as any secret (§69); development
   uses the provider's test mode only. Keep a record that lets the owner reconcile the
   provider's statement with the product's own records, and write refunds and failed
@@ -231,6 +244,10 @@ product sends to another system.
   with its id (or enqueue it) and only then return success; if that write fails, return
   a failure so the sender retries. Processing happens afterwards as a job (§93). The same
   event id is processed once, across restarts; senders retry and deliver out of order.
+- When distinct events update the same business state, decide how to establish the
+  authoritative state when delivery order disagrees with the source. Deliver two different
+  events in reverse order. For example, deliver cancellation before an older activation and check that the
+  subscription stays cancelled. Independent events need no ordering rule.
 - Outgoing webhooks are signed so receivers can verify them, retried with backoff and
   limits, and their payloads documented in `docs/api/` like any contract (§66).
 - When a saved change promises a later message or effect to another component, what is
@@ -278,8 +295,9 @@ sign-ins, permission changes, money, deletion, access to sensitive records.
   engineers; the audit log is for the owner, the customer and the investigator.
 - When an outside provider owns the outcome, match its verified confirmation to the
   pending action. For a payment (§97), a webhook and a recovery lookup can report the
-  same success. In one local transaction, mark the original payment paid and append its
-  audit record with the provider reference. Enforce one success per payment even if
+  same success. Apply the settlement rule in §97 before marking the order paid. On a qualifying
+  result, mark the original payment paid and append its audit record with the provider
+  reference in one local transaction. Enforce one success per payment even if
   both confirmations arrive together. A repeat leaves the existing result in place.
 
 ## §101 Caching, CDN and running more than one copy

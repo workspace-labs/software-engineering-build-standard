@@ -7,12 +7,12 @@ the existing structure already owns them.
 
 ## Contents
 
-- §66 API contract and errors
-- §67 Reliability and operations
-- §68 Backend security
-- §69 Secrets and API keys
-- §70 Containers (Docker)
-- §106 Overload and traffic spikes
+- [§66 API contract and errors](#66-api-contract-and-errors)
+- [§67 Reliability and operations](#67-reliability-and-operations)
+- [§68 Backend security](#68-backend-security)
+- [§69 Secrets and API keys](#69-secrets-and-api-keys)
+- [§70 Containers (Docker)](#70-containers-docker)
+- [§106 Overload and traffic spikes](#106-overload-and-traffic-spikes)
 
 ## §66 API contract and errors
 

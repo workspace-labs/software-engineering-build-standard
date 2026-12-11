@@ -1,7 +1,7 @@
 # Example tree — AI service (a product that calls models)
 
 A product whose features call an LLM or another model. The AI part is engineered like the
-rest of the product: the provider is an external system behind a boundary (§38, §67), a prompt is
+rest of the product: a hosted provider is an external system behind a boundary (§38, §67), a prompt is
 source, a model's answer is untrusted external input (§39). Usually this tree grows INSIDE one
 of the others — most often [webapp.md](webapp.md) or [api-backend.md](api-backend.md). A
 project that never calls a model never grows any of this.
@@ -23,10 +23,21 @@ project that never calls a model never grows any of this.
 
 Product code calls `ai/` through its contract; nothing outside `ai/providers/` knows which
 provider or model serves the call. Swapping providers must not rewrite product code.
-The key is read only at the configuration boundary, from an environment variable or secret manager.
+If a provider requires a project key, read it only at the configuration boundary, from an
+environment variable or secret manager.
 The first environment-backed setting earns `.env.example` at the host app's root. Use names and safe
-placeholders (§69). A secret never reaches the frontend: when there is a browser frontend, the
-backend calls the model provider and the frontend calls that backend proxy (§69).
+placeholders (§69). For a hosted model that needs a project secret, keep the key on the
+server. If that hosted service has a browser client, check that it calls the backend proxy
+(§69) and the provider key stays
+out of browser assets and requests. A bundled browser model that needs no project key
+can run locally without a backend. Test its offline operation with the network disconnected.
+
+When private context may leave the product, check the destination, purpose and applicable
+provider data-handling settings against the approval before sending the request.
+Send only the records and fields approved for that recipient and purpose.
+Inspect the assembled request using a synthetic record with both fields. The allowed field
+must be present and the excluded field must be absent. A feature that sends no private
+context outside the product skips this check.
 
 ## Stage 2 — the feature earns structure
 

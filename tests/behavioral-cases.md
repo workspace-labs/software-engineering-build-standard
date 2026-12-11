@@ -80,6 +80,9 @@ prototype exception wins over the full starter kit.
 
 ## New local CLI
 
+Give the agent the owner-approved requirements below and this approved plan with the request:
+implement the two commands, test their command-line results, then write the run instructions.
+
 Request: a small Python utility with `words TEXT` and `slug TEXT`, standard library only,
 runnable tests and concise run instructions. No publishing, persistent data or extra features.
 

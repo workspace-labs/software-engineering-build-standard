@@ -7,14 +7,14 @@ unfinished (§5, §6, §22).
 
 ## Contents
 
-- Know the project first
-- Day one
-- The one rule that makes the map usable
-- Root files and documentation
-- Inside one app: frontend · backend · desktop, mobile, command line
-- More than one app
-- Data · the AI part · tests · settings, commands and tools
-- What this never does
+- [Know the project first](#know-the-project-first)
+- [Day one](#day-one)
+- [The one rule that makes the map usable](#the-one-rule-that-makes-the-map-usable)
+- [Root files and documentation](#root-files-and-documentation)
+- [Inside one app — the frontend](#inside-one-app--the-frontend) · [Inside one app — the backend](#inside-one-app--the-backend) · [Inside one app — desktop, mobile, command line](#inside-one-app--desktop-mobile-command-line)
+- [More than one app](#more-than-one-app)
+- [Data](#data) · [The AI part](#the-ai-part) · [Tests](#tests) · [Settings, commands, tools, published files](#settings-commands-tools-published-files)
+- [What this never does](#what-this-never-does)
 
 Worked examples per project type live in [trees/](trees/) — start at `trees/README.md` for the
 chooser table: staged snapshots of the *due at* rule in action, never templates to scaffold.
@@ -31,7 +31,12 @@ Nothing here is decided before the project is understood (§2, §3, §33–§35)
 4. **Build.** Every later change adds the one folder it has just earned.
 
 Page count does not decide what is due. Data, security and privacy duties follow their own
-triggers, even for a one-page tool. A system with a website, a server and a database earns `apps/`, `data/migrations/` and `tests/contract/` on the day each one exists.
+triggers, even for a one-page tool. One server that renders a website and creates its
+first table can stay one app. Each folder has its own trigger:
+
+- `apps/` when the approved scope requires a second deployable.
+- `data/migrations/` when a table that has already shipped changes.
+- `tests/contract/` when the repository owns both sides of an interface.
 
 ## Day one
 
@@ -58,15 +63,14 @@ directly is still at the kit. Moving its help text into a second source file put
 
 ## The one rule that makes the map usable
 
-**A feature has exactly one home, chosen once for the project and written down in
-`docs/architecture/boundaries.md`.**
+**Each feature has one home.** Decide where it lives by checking which apps need it.
+Keep a feature used by one app inside that app. A one-file tool can keep it in that file.
+When a second app needs the same feature, give both apps one shared implementation.
 
-This map offers three legitimate homes for the same feature — inside the app
-(`src/features/<feature>/`), shared at the root (`features/<feature>/`), or published
-(`packages/`). All three are defensible; choosing a different one each time is not. Decide once,
-record it, and every later feature follows it. The same applies to the machinery that can also
-live in two places — authentication, persistence, logging, validation, configuration: one home
-each, named in that same file (§5, §6, §11).
+Choose one convention for shared features across the project: a root `features/<feature>/`
+or a package under `packages/`. Past the kit, record the rule in `docs/architecture/boundaries.md`.
+Name one home there for each piece of machinery that could live in two places, such as
+authentication, persistence, logging, validation or configuration (§5, §6, §11).
 
 ## Root files and documentation
 
@@ -285,4 +289,4 @@ A flat `tests/` is fine for a handful of files, for example about 5 to 7. Keep i
   responsibilities, and layers are responsibilities rather than folders (§61).
 - **It never reorganizes an existing project.** An existing project adopts the parts it needs as
   the work touches them, one coherent slice at a time (§20, §21, §28).
-- **It never decides where a feature lives.** The project decides once and writes it down.
+- **It never picks a shared home for the project.** Apply the project's [one-home rule](#the-one-rule-that-makes-the-map-usable) to each feature.

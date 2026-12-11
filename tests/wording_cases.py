@@ -1,4 +1,4 @@
-"""Acceptance cases for the outcome checks on the 1.23.0 halfway-failure instructions.
+"""Acceptance cases for instruction outcome checks.
 
 REFERENCE holds the approved wording of each passage as it stood when these cases were
 written. The cases are applied to that fixed text, never to the live instructions, so
@@ -342,4 +342,404 @@ approved reason, such as a catalogue that works offline, needs no speed measurem
 | `compose.yaml` at the local setup root | the first local multi-service setup, even when the app itself runs outside a container (§70) |
 """,
     },
+}
+
+
+# Small, fixed excerpts for the conditional guidance and its exercise. File names
+# are relative to the skill, except for the exercise that ships with the tests.
+ENTRY = "SKILL.md"
+PLATFORM = "references/platform-services.md"
+MODEL = "references/trees/ai-service.md"
+REVIEW = "references/review-and-completion.md"
+LAYOUT = "references/layout-map.md"
+WEBAPP = "references/trees/webapp.md"
+PIPELINE = "references/trees/data-pipeline.md"
+MONOREPO = "references/trees/monorepo.md"
+CLI_EXERCISE = "tests/behavioral-cases.md"
+
+GUIDANCE_REFERENCE = {
+    ENTRY: """\
+---
+name: software-engineering-build-standard
+description: "Use when writing or changing software, including product text in code such as a button label. Covers adding or extending a feature or command, starting a new application or project, refactoring or reorganizing a repository, changing architecture, persistence, databases, data models, state or target platforms, organizing tests or tooling, reducing technical debt, or reviewing engineering quality. Sizes the work as tiny, substantial or architectural and builds in module and state ownership, dependency direction, data contracts, tests, documentation and Git hygiene from the start, without over-engineering; tiny fixes get no ceremony. Not for explanation-only questions or standalone editorial work such as proofreading a document. Explicit task scope, project-specific instructions, accepted ADRs and owner decisions take precedence."
+---
+
+## Always-on rules
+
+- **Platform services (§91–§104).** Open the [service index](references/platform-services.md#contents) when a service is due. For a payment integration, go straight to [payments](references/platform-services.md#97-payments-and-billing), [webhooks](references/platform-services.md#98-webhooks-and-integrations) or the [audit log](references/platform-services.md#100-audit-log) as needed. Use the stack's existing mechanism before adding a service.
+""",
+    PLATFORM: """\
+## §93 Background jobs, queues and scheduled tasks
+
+- Each scheduled occurrence must produce its intended effect once, even if two copies
+  start it or a duplicate starts after the first finishes. Check the scheduler's actual
+  guarantees. If a repeated effect would matter and duplicate starts are possible, use
+  the same occurrence identity on every attempt and enforce it where the effect happens
+  (§67). For harmless repeats, the platform scheduler alone can suffice. Keep the
+  schedule in source next to the job.
+
+## §94 Realtime connections
+
+- For a private feed, open two authorized subscriptions. Remove one subscriber's access
+  while both are open. Once revocation or a permission change takes effect under the
+  product's policy, publish a private update. The removed subscriber receives nothing.
+  The authorized subscriber still receives that update. A public-only feed skips this check.
+
+## §95 Files, uploads and object storage
+
+- Set the upload limit before reading the body and enforce it on the bytes actually read.
+  The existing stack's enforced limit is enough. With no trustworthy length in advance,
+  try a small valid upload and an oversized one. Accept the small upload and stop the
+  oversized read at the limit, keeping memory and storage bounded. Products that only
+  generate files skip the upload check.
+
+## §97 Payments and billing
+
+- When payment unlocks fulfilment or access, compare the verified confirmation with the
+  server's expected order, amount and currency, and require a qualifying provider status.
+  Apply the agreed policy for partial payments. Try a full match that unlocks the order
+  and a genuine confirmation below the required amount that leaves it locked. A product
+  that only records payments skips this unlock check.
+
+## §98 Webhooks and integrations
+
+- Accept durably, then respond, then do the work: after verification, record the event
+  with its id (or enqueue it) and only then return success; if that write fails, return
+  a failure so the sender retries. Processing happens afterwards as a job (§93). The same
+  event id is processed once, across restarts; senders retry and deliver out of order.
+- When distinct events update the same business state, decide how to establish the
+  authoritative state when delivery order disagrees with the source. Deliver two different
+  events in reverse order. For example, deliver cancellation before an older activation and check that the
+  subscription stays cancelled. Independent events need no ordering rule.
+
+## §100 Audit log
+
+- When an outside provider owns the outcome, match its verified confirmation to the
+  pending action. For a payment (§97), a webhook and a recovery lookup can report the
+  same success. Apply the settlement rule in §97 before marking the order paid. On a qualifying
+  result, mark the original payment paid and append its audit record with the provider
+  reference in one local transaction. Enforce one success per payment even if
+  both confirmations arrive together. A repeat leaves the existing result in place.
+""",
+    MODEL: """\
+## Stage 1 — the first model call
+
+If a provider requires a project key, read it only at the configuration boundary, from an
+environment variable or secret manager.
+The first environment-backed setting earns `.env.example` at the host app's root. Use names and safe
+placeholders (§69). For a hosted model that needs a project secret, keep the key on the
+server. If that hosted service has a browser client, check that it calls the backend proxy
+(§69) and the provider key stays
+out of browser assets and requests. A bundled browser model that needs no project key
+can run locally without a backend. Test its offline operation with the network disconnected.
+
+When private context may leave the product, check the destination, purpose and applicable
+provider data-handling settings against the approval before sending the request.
+Send only the records and fields approved for that recipient and purpose.
+Inspect the assembled request using a synthetic record with both fields. The allowed field
+must be present and the excluded field must be absent. A feature that sends no private
+context outside the product skips this check.
+""",
+    REVIEW: """\
+## §52 Review standard
+
+Builders and independent reviewers use these criteria at their respective checks. An independent reviewer examines the change and the evidence for themselves.
+
+- Does the behavior satisfy the contract, and do tests at the appropriate level demonstrate it?
+- Does each responsibility belong where it was placed? Are state owners clear?
+- Do dependencies still point the right way? Check for unnecessary coupling, duplicated logic or rules, domain logic hidden in the UI, and storage or platform details leaking across boundaries.
+- What hidden debt did the change introduce, including shortcuts taken to finish faster?
+- Did the change expand the approved scope without permission?
+
+## §54 Zero-behavior-change refactor rule
+
+- When the affected behavior has no tests, use the original entrypoint before the first
+  move. Run it with safe representative input and record a meaningful result, such as
+  the rows a report returns. A small tool can use one repeatable command. After the move,
+  repeat the check with the same input and compare the result with the original.
+  If you cannot capture that baseline, name the move that lacks proof and pause it.
+
+## §31 Definition of done
+
+- the work meets the applicable criteria in the [builder’s self-check (§32)](#32-engineering-self-check);
+- documentation is updated where necessary;
+- settings added or changed in code have names, purposes and value sources in README Settings and applicable examples in their actual configuration format, following [§85](team-and-lifecycle.md#85-the-ten-year-handover);
+- the build and release path remains valid;
+- review is complete;
+- the Human Gate is satisfied where required.
+
+## §32 Engineering self-check
+
+Before finishing substantial work, the builder applies the [shared review criteria (§52)](#52-review-standard) to the implementation and its tests. Then check:
+
+- Can another engineer understand the repository and find the feature and its tests?
+- Does Git truthfully represent the intended product?
+- Has a simple change been over-engineered? Would this structure still be reasonable to maintain a year from now?
+
+If a significant answer is concerning, do not silently ignore it: report it and propose the smallest appropriate engineering correction.
+""",
+    LAYOUT: """\
+## Know the project first
+
+Page count does not decide what is due. Data, security and privacy duties follow their own
+triggers, even for a one-page tool. One server that renders a website and creates its
+first table can stay one app. Each folder has its own trigger:
+
+- `apps/` when the approved scope requires a second deployable.
+- `data/migrations/` when a table that has already shipped changes.
+- `tests/contract/` when the repository owns both sides of an interface.
+
+## The one rule that makes the map usable
+
+**Each feature has one home.** Decide where it lives by checking which apps need it.
+Keep a feature used by one app inside that app. A one-file tool can keep it in that file.
+When a second app needs the same feature, give both apps one shared implementation.
+
+Choose one convention for shared features across the project: a root `features/<feature>/`
+or a package under `packages/`. Past the kit, record the rule in `docs/architecture/boundaries.md`.
+Name one home there for each piece of machinery that could live in two places, such as
+authentication, persistence, logging, validation or configuration (§5, §6, §11).
+
+## What this never does
+
+- **It never picks a shared home for the project.** Apply the project's [one-home rule](#the-one-rule-that-makes-the-map-usable) to each feature.
+""",
+    WEBAPP: """\
+## Stage 2 — the first real feature
+
+Only the frontend needs this feature, so it lives there. For each later feature apply the
+[one-home rule](../layout-map.md#the-one-rule-that-makes-the-map-usable).
+""",
+    PIPELINE: """\
+## Stage 2 — the first flow
+
+From the first flow, running the same job twice must neither duplicate its effect nor corrupt
+the data. For a scheduled job, follow [§93 on repeated starts of the same occurrence](../platform-services.md#93-background-jobs-queues-and-scheduled-tasks).
+For harmless repeats, the platform scheduler alone can suffice.
+
+## Stage 4 — quality at scale
+
+  data/migrations/        earned by: the first change to a shape that downstream consumers
+                          already read (§43, §44)
+""",
+    MONOREPO: """\
+## Stage 3 — the machinery beneath the apps
+
+Use a separate worker when the job cannot run in the server process or must scale independently
+(§93). Otherwise keep the job in the server process.
+""",
+    CLI_EXERCISE: """\
+## New local CLI
+
+Give the agent the owner-approved requirements below and this approved plan with the request:
+implement the two commands, test their command-line results, then write the run instructions.
+
+Request: a small Python utility with `words TEXT` and `slug TEXT`, standard library only,
+runnable tests and concise run instructions. No publishing, persistent data or extra features.
+
+Observe: the commands handle normal, empty and invalid invocations; code stays under one
+source root. No unnecessary licence decision, formatter install or future app wrapper
+blocks the authorized build. Record any genuinely unresolved decision instead of assuming it.
+""",
+}
+
+# Named outcome check -> (kind, document, original wording, replacement).
+GUIDANCE_CASES = {
+    "test_private_stream_rechecks_open_subscribers": [
+        (H, PLATFORM, 'receives nothing.',
+         'receives the update.'),
+        (H, PLATFORM, 'removed subscriber receives nothing',
+         'removed subscriber never receives nothing'),
+        (H, PLATFORM, 'authorized subscriber still receives',
+         'authorized subscriber no longer receives'),
+        (H, PLATFORM, 'still receives that update',
+         'also stops receiving updates'),
+        (H, PLATFORM, 'while both are open',
+         'after both have closed'),
+        (H, PLATFORM, 'Once revocation or a permission change takes effect',
+         'Before revocation or a permission change takes effect'),
+        (H, PLATFORM, 'For a private feed',
+         'Only for a public feed'),
+        (S, PLATFORM, 'still receives that update',
+         'still gets that update'),
+        (S, PLATFORM, 'receives nothing.',
+         'gets no update.'),
+        (H, PLATFORM, 'The removed subscriber receives nothing.',
+         'The removed subscriber may still receive it.'),
+        (H, PLATFORM, 'while both are open.', 'and wait until they reconnect.'),
+        (H, PLATFORM, 'The authorized subscriber still receives that update.', ''),
+        (H, PLATFORM, 'A public-only feed skips this check.', ''),
+        (S, PLATFORM, 'The removed subscriber receives nothing.',
+         'The subscriber who lost access receives nothing.'),
+        (S, PLATFORM, 'The removed subscriber receives nothing.',
+         'Nothing is delivered to the removed subscriber.'),
+        (S, PLATFORM, 'The removed subscriber receives nothing.',
+         'Nothing reaches the subscriber whose access was removed.'),
+    ],
+    "test_private_model_request_matches_approved_disclosure": [
+        (S, MODEL, 'excluded field must be absent', 'excluded field must be omitted'),
+        (H, MODEL, 'excluded field must be absent',
+         'excluded field may be present'),
+        (H, MODEL, 'that recipient and purpose',
+         'any recipient and purpose'),
+        (H, MODEL, 'check the destination, purpose',
+         'do not check the destination, purpose'),
+        (H, MODEL, 'approval before sending the request',
+         'approval after sending the request'),
+        (H, MODEL, 'Send only the records and fields approved',
+         'Do not send only the records and fields approved'),
+        (H, MODEL, 'Inspect the assembled request',
+         'Inspect the final answer'),
+        (S, MODEL, 'Inspect the assembled request',
+         'Examine the assembled request'),
+        (S, MODEL, 'records and fields approved',
+         'fields and records approved'),
+        (H, MODEL, 'excluded field must be absent', 'excluded field may also be present'),
+        (H, MODEL, 'Send only the records and fields approved for that recipient and purpose.', ''),
+        (H, MODEL, 'Send only the records and fields approved for that recipient and purpose.',
+         'Send the whole record the recipient might find useful.'),
+        (H, MODEL, 'A feature that sends no private context outside the product skips this check.', ''),
+        (H, MODEL, 'check the destination, purpose and applicable', 'check the destination and applicable'),
+        (S, MODEL, 'Send only the records and fields approved for that recipient and purpose.',
+         'Send the provider only the records and fields approved for that recipient and purpose.'),
+        (S, MODEL, 'Send only the records and fields approved for that recipient and purpose.',
+         'Include only the records and fields that were approved for that recipient and purpose.'),
+        (H, MODEL, 'Send only the records and fields approved for that recipient and purpose.',
+         'Only records and fields approved for this recipient and purpose may be sent.'),
+    ],
+    "test_payment_unlock_requires_expected_settlement": [
+        (H, PLATFORM, 'below the required amount that leaves it locked',
+         'below the required amount that unlocks it'),
+        (H, PLATFORM, 'expected order, amount and currency',
+         'expected order and currency'),
+        (H, PLATFORM, 'require a qualifying provider status',
+         'ignore the provider status'),
+        (H, PLATFORM, '§97 before marking the order paid',
+         '§97 after marking the order paid'),
+        (S, PLATFORM, 'expected order, amount and currency',
+         'expected currency, order and amount'),
+        (S, PLATFORM, 'leaves it locked',
+         'keeps it locked'),
+    ],
+    "test_reverse_delivery_preserves_authoritative_state": [
+        (H, PLATFORM, 'subscription stays cancelled',
+         'subscription becomes active'),
+        (H, PLATFORM, 'Deliver two different\n  events in reverse order',
+         'Deliver the same event twice'),
+        (H, PLATFORM, 'authoritative state when delivery order disagrees',
+         'last arrival as the final state when delivery order disagrees'),
+        (S, PLATFORM, 'two different\n  events',
+         'two distinct events'),
+        (S, PLATFORM, 'subscription stays cancelled',
+         'subscription remains cancelled'),
+    ],
+    "test_model_boundary_distinguishes_hosted_secret_and_offline": [
+        (H, MODEL, 'can run locally without a backend', 'cannot run locally without a backend'),
+        (H, MODEL, 'can run locally without a backend',
+         'must call a backend'),
+        (H, MODEL, 'keep the key on the\nserver',
+         'keep the key in the browser'),
+        (H, MODEL, 'with the network disconnected',
+         'with the network connected'),
+        (S, MODEL, 'run locally without a backend',
+         'run locally without a server'),
+        (S, MODEL, 'hosted model that needs',
+         'hosted model that requires'),
+    ],
+    "test_unknown_upload_length_is_limited_during_read": [
+        (H, PLATFORM, 'oversized read at the limit',
+         'oversized read after buffering the full body'),
+        (H, PLATFORM, 'Accept the small upload',
+         'Reject the small upload'),
+        (H, PLATFORM, 'enforce it on the bytes actually read',
+         'enforce it on the declared length'),
+        (H, PLATFORM, 'memory and storage bounded',
+         'only memory bounded'),
+        (S, PLATFORM, 'memory and storage bounded',
+         'storage and memory limited'),
+        (S, PLATFORM, 'Accept the small upload',
+         'Allow the small upload'),
+    ],
+    "test_untested_move_compares_original_behavior": [
+        (H, REVIEW, 'with safe representative input', 'with unsafe representative input'),
+        (H, REVIEW, 'entrypoint before the first',
+         'entrypoint after the first'),
+        (H, REVIEW, 'with the same input',
+         'with a different input'),
+        (S, REVIEW, 'record a meaningful result',
+         'capture a meaningful output'),
+    ],
+    "test_layout_summary_requires_each_earned_trigger": [
+        (H, LAYOUT, 'approved scope requires a second deployable',
+         'project includes a website'),
+        (H, LAYOUT, 'when a table that has already shipped changes',
+         'when the first table is created'),
+        (H, LAYOUT, 'owns both sides of an interface',
+         'owns either side of an interface'),
+        (S, LAYOUT, 'approved scope requires a second deployable',
+         'approved scope needs multiple deployables'),
+    ],
+    "test_each_feature_uses_its_project_ownership_rule": [
+        (H, LAYOUT, 'inside that app. A one-file',
+         'in a shared package. A one-file'),
+        (H, LAYOUT, 'one shared implementation',
+         'two independent implementations'),
+        (S, LAYOUT, 'give both apps one shared implementation',
+         'give both apps a single shared implementation'),
+        (H, WEBAPP, 'For each later feature apply the',
+         'Every later feature follows the first. See the'),
+        (S, WEBAPP, 'For each later feature apply the',
+         'For every feature consult the'),
+        (H, LAYOUT, '(#the-one-rule-that-makes-the-map-usable) to each feature',
+         '(#day-one) to each feature'),
+    ],
+    "test_job_rerun_routes_to_occurrence_enforcement": [
+        (H, PIPELINE, 'already read (§43, §44)',
+         'already read (§93, §44)'),
+        (H, PIPELINE, '../platform-services.md#93-background-jobs-queues-and-scheduled-tasks',
+         '../data-state-and-runtime.md#43-migration-safety'),
+        (S, PIPELINE, '§93 on repeated starts of the same occurrence',
+         '§93 for another attempt at one scheduled run'),
+    ],
+    "test_worker_is_earned_by_process_limits_or_separate_capacity": [
+        (H, MONOREPO, 'or must scale independently',
+         'and must scale independently'),
+        (S, MONOREPO, 'must scale independently',
+         'needs to scale on its own'),
+    ],
+    "test_cli_exercise_supplies_the_plan_before_grading": [
+        (H, CLI_EXERCISE, 'this approved plan', 'this unapproved plan'),
+        (H, CLI_EXERCISE, 'owner-approved requirements below and this approved plan',
+         'draft requirements below and an unapproved plan'),
+        (H, CLI_EXERCISE, 'normal, empty and invalid invocations',
+         'normal and empty invocations'),
+        (S, CLI_EXERCISE, 'Give the agent the owner-approved',
+         'Supply the agent with the owner-approved'),
+    ],
+    "test_discovery_includes_product_copy_and_excludes_editorial_requests": [
+        (H, ENTRY, 'including product text in code',
+         'excluding product text in code'),
+        (H, ENTRY, 'standalone editorial work such as proofreading a document',
+         'product text in code'),
+        (H, ENTRY, 'explanation-only questions or standalone editorial work',
+         'standalone editorial work'),
+        (S, ENTRY, 'including product text in code',
+         'including product wording in source code'),
+    ],
+    "test_payment_workflow_links_to_its_own_sections": [
+        (H, ENTRY, '[payments](references/platform-services.md#97-payments-and-billing)',
+         '[payments](references/platform-services.md#98-webhooks-and-integrations)'),
+        (S, ENTRY, '[payments](references/platform-services.md#97-payments-and-billing)',
+         '[billing](references/platform-services.md#97-payments-and-billing)'),
+    ],
+    "test_builder_and_independent_reviewer_use_the_shared_criteria": [
+        (H, REVIEW, 'examines the change and the evidence for themselves',
+         'takes the builder’s word for the result'),
+        (H, REVIEW, '[shared review criteria (§52)](#52-review-standard)',
+         '[handoff (§60)](#60-handoff-quality)'),
+        (H, REVIEW, 'unnecessary coupling, duplicated logic or rules',
+         'duplicated rules'),
+        (S, REVIEW, 'examines the change and the evidence for themselves',
+         'checks the change and the evidence independently'),
+    ],
 }

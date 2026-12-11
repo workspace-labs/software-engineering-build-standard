@@ -30,8 +30,8 @@ myapp/
                                resolution per dependency graph, not per entire repository
 ```
 
-The feature's home is chosen once and written down in `boundaries.md` — every later feature
-follows it.
+Only the frontend needs this feature, so it lives there. For each later feature apply the
+[one-home rule](../layout-map.md#the-one-rule-that-makes-the-map-usable).
 
 ## Stage 3 — a server appears (the second deployable thing)
 
