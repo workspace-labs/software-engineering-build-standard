@@ -8,6 +8,7 @@ neither another document set nor every example folder.
 ## Contents
 
 - [§87 Project coverage and approved documents](#87-project-coverage-and-approved-documents)
+  - [Read first and ask before building](#read-first-and-ask-before-building)
 - [§88 Threat assessment and security failure evidence](#88-threat-assessment-and-security-failure-evidence)
 - [§89 Recovery and compatible data changes](#89-recovery-and-compatible-data-changes)
 - [§90 Distribution and assurance claims](#90-distribution-and-assurance-claims)
@@ -62,6 +63,55 @@ an already approved TRD choice instead of asking again. A locked choice changes 
 its existing approval/history process. Where the Plan reserves checked status for the
 owner, the builder records its actual run and waits for that check; tests alone never
 authorize the owner's status.
+
+### Read first and ask before building
+
+**Read (§18).** If the task comes as a path, read the whole file from disk before
+acting. A summary or pasted excerpt cannot replace it. Then read every project
+document the task names, the project's instructions and the accepted decisions
+that apply to the change. If the task or a named document will not open, stop,
+name the path and never guess its contents. If no documents are named, find
+and read the applicable ones. Report where you looked and what you found.
+
+**Existing project without documents.** Say “No project documents found where I looked.”
+Name the places checked. Read the task, any README and the surrounding
+code. Never invent a document, requirement or quote. For architectural changes
+or substantial changes that span multiple features or subsystems or alter an
+existing contract, recommend writing down the requirements and plan first and
+wait for the owner. For other substantial changes, continue to the questions below.
+Whole new projects still need the approved documents or explicit exception above.
+
+Write the map of what the code does today when §86 requires it. In a shared
+repository ask first before adding a document (§19). Never write requirements,
+a plan or an accepted decision on your own to decide what the product should do.
+
+**Show.** Before the first edit, name each source in the task conversation and quote
+one complete, safe line from each exactly as written. Include the task itself
+and code used in place of documents.
+Never expose secrets or private data (§27). If every line is sensitive, name
+the source and say why you withheld the quote. Show both sides of every conflict
+between the task and a document, accepted decision or code and stop (§61, §56).
+
+**Ask.** Never ask again for answers in approved documents. Ask the §105 business
+rule questions here once.
+Where the task, documents and accepted decisions leave a point open or unclear,
+ask before building if another reasonable answer would change what users see or
+can do, what is stored or for how long, security, privacy, permissions, cost or
+an interface people or code rely on. Handle ordinary engineering choices yourself.
+
+Ask the owner what they want. Ask the task writer about code facts, wrong
+lines or paths that will not open.
+Name the recipient when the owner relays a question. Ask in plain words, one
+decision per question, with your answer first and marked **Recommendation**.
+If nothing needs asking and all gates are clear, say “I read it, no questions”
+and build. Never invent a question.
+
+Wait for answers before building. If nobody can answer, proceed only for a
+reversible wording or layout choice within scope that preserves meaning,
+behavior, data, security, privacy, permissions, cost and interface contracts.
+Record the gap, choice and reason in the handoff. Stop for every other unanswered
+question. An unreadable path, conflict, other stop or missing approval always
+blocks work (§30, §56).
 
 ## §88 Threat assessment and security failure evidence
 

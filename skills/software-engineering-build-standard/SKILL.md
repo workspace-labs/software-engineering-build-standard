@@ -1,11 +1,11 @@
 ---
 name: software-engineering-build-standard
-description: "Use when writing or changing software, including product text in code such as a button label. Covers adding or extending a feature or command, starting a new application or project, refactoring or reorganizing a repository, changing architecture, persistence, databases, data models, state or target platforms, organizing tests or tooling, reducing technical debt, or reviewing engineering quality. Sizes the work as tiny, substantial or architectural and builds in module and state ownership, dependency direction, data contracts, tests, documentation and Git hygiene from the start, without over-engineering; tiny fixes get no ceremony. Not for explanation-only questions or standalone editorial work such as proofreading a document. Explicit task scope, project-specific instructions, accepted ADRs and owner decisions take precedence."
+description: "Use when writing or changing software, including product text in code such as a button label. Also use when writing a software task for another builder. Covers adding or extending a feature or command, starting a new application or project, refactoring or reorganizing a repository, changing architecture, persistence, databases, data models, state or target platforms, organizing tests or tooling, reducing technical debt, or reviewing engineering quality. Sizes the work as tiny, substantial or architectural and builds in module and state ownership, dependency direction, data contracts, tests, documentation and Git hygiene from the start, without over-engineering; tiny fixes get no ceremony. Not for explanation-only questions or standalone editorial work such as proofreading a document. Explicit task scope, project-specific instructions, accepted ADRs and owner decisions take precedence."
 ---
 
 # Software Engineering Build Standard
 
-Standard version: 1.24.0
+Standard version: 1.25.0
 
 Never build software first and organize it later. Architecture, repository structure, module ownership, dependency direction, testing, documentation, Git hygiene, maintainability and extensibility are part of implementation from the beginning. Working code with poor engineering structure is not complete.
 
@@ -59,6 +59,10 @@ UNDERSTAND → DESIGN BOUNDARIES → DEFINE STRUCTURE → PLAN → REQUIRED DECI
 Pass any required architecture decision gate before implementation. A later delivery or acceptance gate follows the project's workflow; it does not substitute for approval of the design.
 
 ### Before the first edit (§18)
+
+For substantial and architectural work, [read the task first, show what you read and ask before building](references/coverage-and-evidence.md#read-first-and-ask-before-building) as part of the inspection below (§2, §3, §87). Keep it to a few lines for one feature. Tiny fixes skip this step (§33).
+
+**Writing a substantial or architectural task for another builder?** Put the reading order first. Give a path the builder can open for each required document and check that each path opens before handing over the task.
 
 Before running an unfamiliar test, build or install command, inspect the scripts, wrappers and hooks it actually runs. Check which files, credentials, databases and external services it can reach. If it could use live credentials or affect systems outside the test workspace, use an isolated workspace or profile with synthetic data, test-only credentials and a safe destination. If you cannot bound its effects to the authorized scope, record which check is blocked and why. Apply the same check to unfamiliar commands used after editing.
 
@@ -206,6 +210,8 @@ When code starts reading or changes a setting, run the [handover check](referenc
 
 For meaningful builder work, including a small change to a contract, load `engineering-builder-handoff` before your final message if it is installed. It sets the handoff format. Skip it for tiny fixes unless the owner or project requires a handoff. Skip it for review or explanation alone.
 
+At handoff, distinguish an owner's answer before building (owner decision), a task writer's correction (factual clarification) and a permitted choice first faced while building (builder choice, with its reason), keeping all required approvals (§30).
+
 ### Closing an audit or a restructuring (§73)
 
 <!-- defines §73 -->
@@ -216,7 +222,7 @@ When audit-led work or any substantial or architectural restructuring finishes o
 
 | File | Load when the work involves |
 |---|---|
-| [references/coverage-and-evidence.md](references/coverage-and-evidence.md) | new/substantial project coverage, approved-document handoff, changed trust/data boundaries, recovery, release channels and stronger assurance claims |
+| [references/coverage-and-evidence.md](references/coverage-and-evidence.md) | reading and questions before substantial or architectural work, new/substantial project coverage, approved-document handoff, changed trust/data boundaries, recovery, release channels and stronger assurance claims |
 | [references/layout-map.md](references/layout-map.md) | creating a project or adding a part to one, and deciding where a folder or a file belongs: the full layout, and when each piece becomes due |
 | [references/trees/README.md](references/trees/README.md) | starting a project of any known type: the chooser table and staged example trees (website, webapp, API backend, desktop, mobile, CLI, library, AI service, data pipeline, monorepo) showing what each type earns, stage by stage — examples, never templates. In a new or existing project, use the chooser’s AI service example when adding or improving a product feature that itself calls a model. Keep the project’s established structure. |
 | [references/architecture-and-boundaries.md](references/architecture-and-boundaries.md) | where code lives, feature or module boundaries, God-file risk, dependency direction, platform wrappers, change coupling, configuration, naming, comments, business rules and edge cases |

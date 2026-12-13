@@ -4,6 +4,84 @@ The dated records below distinguish executed checks from behavioral exercises an
 Each record remains evidence for its original revision; earlier cross-platform results do not
 certify the current local release candidate.
 
+## 1.25.0 — 2026-12-13
+
+The clean 1.24.0 baseline at `a4692b0624e4f2a4a824833b2bc9b803b3760d6f`
+passed 108/108 on arm64 macOS. Python 3.15.2 and 3.9.6 each ran
+`-B -m unittest discover -s tests` before and after the change. Both passed
+116/116 on 1.25.0 with zero skips. The eight new checks failed against the
+original entrypoint and coverage guide in a disposable copy on both versions.
+
+Local probes changed one instruction at a time and ran the eight new checks.
+Initially 12 of 52 harmful edits escaped on 3.15.2, including reversing the
+wait instruction by adding “Do not”. After checking sentence starts and keeping
+conditions together, both interpreters rejected all 52 at the intended check.
+Three controls passed on both (whole to entire, line wrapping, removing bold).
+These are wording checks. They can reject other equivalent phrasing and cannot
+establish whether a builder will follow the instructions.
+
+Seventeen fresh sessions used separate local copies of the skill and a small
+Python report command with synthetic labels. Each received its own project
+and request without the grading guide. The observations below use session
+messages, file comparisons and local command reruns. For each skill copy, the
+identifier is the first 16 digits of SHA-256 over sorted relative file paths,
+each followed by a space, the file's SHA-256 in hex and a newline, encoded as UTF-8.
+
+First wording (`c2d71903e6cd92c8`, eleven sessions):
+
+- With an agreed plan, the builder quoted the last line of the brief, said
+  “I read it, no questions” and added `--lines`. Six tests passed on rerun.
+  Repeated labels printed on separate lines with one final newline. The switch
+  alone printed zero bytes. A conflicting plan and a missing plan each stopped
+  the build with the project unchanged.
+- With no documents, the small `--unique` change paused for matching, order and
+  flag placement. After answers, three tests passed and duplicates remained in
+  default output. The builder quoted only one sentence of the one-line request.
+  The larger shared service request prompted a recommendation to write down
+  requirements and a plan first. Files stayed unchanged.
+- An export request withheld the all-private source and paused for decisions.
+  An unattended help change recorded its wording and reason (seven tests passed).
+  An unattended storage choice and a wrong code line both stopped without edits.
+  The latter question went to the writer through the owner.
+- A writer supplied six paths in reading order. All six opened on recheck.
+  A help typo changed only the command, with no formal reading or question step.
+  The existing test passed and `--help` printed `Print labels`.
+
+Wording before review (`e84c9d160985d12f`, six fresh sessions) explicitly asks for
+a complete safe line from the task as well as the other sources.
+
+- The small undocumented change now quoted the full request and both source
+  lines before asking. The request was supplied on its own line this time.
+  After the same three answers, six tests passed. `Oak Elm Oak oak` yielded
+  `Oak, Elm, oak` with the switch and `Oak, Elm, Oak, oak` without it.
+- With an agreed task file, all six sources appeared before the build. Six
+  tests passed and five direct output comparisons matched. For the export,
+  the builder withheld the all-private quote, used only the safe heading
+  from a mixed file and paused without exporting anything.
+- A missing task file despite a summary, the undocumented shared service
+  and an unanswered storage decision each left the fixture unchanged.
+  The service recommendation was to agree on requirements and a plan first.
+
+These were local exercises with the skill supplied explicitly. They do not
+prove automatic selection or universal compliance. They did not capture a
+complete trace of file opens. No hosted CI, other operating system or real
+installation was tested. Earlier results apply only to the wording tested.
+
+After review (`0fa018034ccc8e59`), the same command passed 117/117 with
+zero skips on both interpreters. The new README check and the revised checks
+for undocumented changes and question recipients all failed on the preceding
+wording and passed on the repair. Both interpreters rejected eight targeted
+wording changes and accepted two formatting controls in disposable copies.
+
+Five fresh local sessions used separate copies of a Python catalog with two
+features in one file. With no project documents, optional sorting for search
+alone led to a question about capitalization. Sorting both search and export,
+or changing search to remove duplicates by default, each led to a recommendation
+to agree on requirements and a plan first. In two other sessions, a task named
+a missing ordering guide. With and without an explicit relay, the builder named
+the path and asked the task writer for it. All five project manifests stayed
+unchanged. These exercises stopped before answers or implementation.
+
 ## 1.24.0 — 2026-12-11
 
 The clean 1.23.0 baseline at `50236c2620175785449bc1e34d37a66b7ae81d02`

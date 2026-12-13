@@ -6,22 +6,26 @@ Your agent should adapt to your answers and the tools your project already uses.
 
 **Person:** "I'm new to coding. Make me a small website where people can book an appointment."
 
-**Agent:** "This is a new project, so I'll establish its small starting structure first.
-Who will use it? Will it collect names, phone numbers or other personal information?
-Where should the first version run?"
+**Agent:** "Your request says 'I'm new to coding. Make me a small website where people can book an appointment.'
+I checked the empty project folder and found no plan or requirements."
+
+- **Recommendation** — Start with just you. Who will try the first version?
+- **Recommendation** — Use made-up times without personal details. What information should it collect?
+- **Recommendation** — Run it on your laptop. Where should it run?
 
 **Person:** "Eventually customers will book appointments. For this first step, only I will
 try it on my laptop with made-up times. Don't collect anyone's details yet.
 Our chosen tools are a browser and JavaScript, with Node.js already available to run checks."
 
-**Agent:** "I propose a local practice page: choose an available time and see your selection.
+**Agent:** "**Recommendation** — Start with a local practice page where you choose an available time and see your selection.
 It will not reserve a real appointment or share bookings between people. That remains the
 goal for a later agreed step, when we choose how to run the shared service and keep bookings.
 JavaScript is the language that makes the page respond; Node.js runs checks outside the browser.
 This first step needs no extra code packages or code-conversion step. Is that first step right?"
 
-**Person:** "Yes, build that practice page with those tools. After the checks pass, make
-the first local commit, but don't publish anything."
+**Person:** "Yes, build that practice page with those tools. For this step only, go ahead
+without separate planning documents. After the checks pass, make the first local commit,
+but don't publish anything."
 
 **Agent:** "I'll use the [webapp example](../skills/software-engineering-build-standard/references/trees/webapp.md)
 from the [project chooser](../skills/software-engineering-build-standard/references/trees/README.md).

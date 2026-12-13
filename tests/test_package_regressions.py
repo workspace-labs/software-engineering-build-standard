@@ -416,6 +416,7 @@ class ResourceBoundaryRegressions(unittest.TestCase):
         from test_alarm_decisions import AlarmDecisionTests
         from test_instruction_wording import DecisionWordingTests
         from test_layout_decisions import LayoutDecisionTests
+        from test_read_first import ReadFirstTests
         from test_size_and_refactoring import SizingAndRefactoringTests
 
         consumers = (
@@ -423,6 +424,7 @@ class ResourceBoundaryRegressions(unittest.TestCase):
             (AlarmDecisionTests, "test_alarm_table_has_one_set_of_file_sizes"),
             (DecisionWordingTests, "test_source_folders_are_not_earned_by_file_size_or_count"),
             (LayoutDecisionTests, "test_handful_is_an_example_in_both_test_folder_instructions"),
+            (ReadFirstTests, "test_size_and_first_edit_route"),
             (SizingAndRefactoringTests, "test_tiny_requires_a_dependency_search_and_two_findings"),
             (SkillContractRegressions, "test_citation_to_deleted_rule_fails"),
         )

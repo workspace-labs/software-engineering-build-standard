@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.25.0 — 2026-12-13
+
+- Before substantial or architectural work, read the full task and the project documents, show a safe line from each source and flag disagreements. Stop if a named file cannot be opened.
+- Ask about decisions that matter before building. Reuse approved answers and keep tiny fixes small. When writing a task for another builder, give the reading order and check the paths.
+
 ## 1.24.0 — 2026-12-11
 
 - On an open private feed, check that a subscriber who loses access stops receiving updates. Before sending private context to a model provider, check who may receive it, for what purpose and which fields actually leave the product. A model bundled in the browser can work offline.
