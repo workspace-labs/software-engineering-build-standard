@@ -3,6 +3,7 @@
 # These checks share one prose reader and run the same checks on shipped and frozen
 # passages. Keep that comparison together. The example data lives in wording_cases.
 
+from itertools import permutations
 from pathlib import Path
 import re
 import tempfile
@@ -486,7 +487,46 @@ def it_document_problems(sources):
     return problems
 
 
+def version_in_use_sources():
+    return {"rule": section("references/repository-and-delivery.md", "## §47 ")}
+
+
+def version_in_use_problems(sources):
+    # Order within a list is immaterial. Keep the joiner and the order of the
+    # source groups, so maintainer guidance cannot replace the project check.
+    rule = words(sources["rule"]).replace("lock file", "lockfile")
+    rule = re.sub(r", (and|or) ", r" \1 ", rule)
+    for joiner, items in (
+        ("or", ("library", "framework", "outside api", "command-line tool", "service")),
+        ("or", ("the lockfile", "the installed package", "the api version the project calls")),
+        ("and", ("code", "tests", "documents")),
+        ("or", ("documentation", "changelog", "release notes")),
+        ("or", ("documentation", "types", "source")),
+        ("or", ("network access", "a tool", "a dependency")),
+        ("and", ("documentation", "package readmes", "issue threads", "web pages")),
+    ):
+        canonical = ", ".join(items[:-1]) + f" {joiner} {items[-1]}"
+        for order in permutations(items):
+            variant = ", ".join(order[:-1]) + f" {joiner} {order[-1]}"
+            if variant in rule:
+                rule = rule.replace(variant, canonical)
+                break
+
+    # A conflicting instruction can also precede the original questions.
+    expected = words(wording_cases.REFERENCE["version in use"]["rule"])
+    if rule == expected:
+        return []
+    if "check how a library" not in rule:
+        return ["§47 needs guidance on checking the version in use"]
+    sentences = rule.split(". ")
+    for sentence in expected.split(". "):
+        if sentence not in sentences:
+            return ["§47 missing or changed: " + sentence]
+    return ["§47 check for additional or reordered instructions about the version in use"]
+
+
 FAMILIES = {
+    "version in use": (version_in_use_sources, version_in_use_problems),
     "gate proof": (gate_proof_sources, gate_proof_problems),
     "IT document": (it_document_sources, it_document_problems),
     "outage": (outage_sources, outage_problems),
@@ -754,6 +794,9 @@ class DecisionWordingTests(package.CandidateTestCase):
 
     def test_separately_kept_copy_names_its_record_delay_and_way_back(self):
         self.assertEqual(read_copy_problems(read_copy_sources()), [])
+
+    def test_check_the_version_in_use(self):
+        self.assertEqual(version_in_use_problems(version_in_use_sources()), [])
 
     def test_proof_for_new_or_materially_changed_blocking_checks(self):
         self.assertEqual(gate_proof_problems(gate_proof_sources()), [])

@@ -4,6 +4,33 @@ The dated records below distinguish executed checks from behavioral exercises an
 Each record remains evidence for its original revision; earlier cross-platform results do not
 certify the current local release candidate.
 
+## 1.27.0 — 2026-12-20
+
+On arm64 macOS, Python 3.15.2 and 3.9.6 each ran
+`-B -m unittest discover -s tests -v`. Both passed 119/119 on clean 1.26.0
+(`911592a96def07be88f391e5a856c49ee1db149e`) and 120/120 on the
+1.27.0 candidate, with zero skips. On both interpreters the new
+`test_check_the_version_in_use` failed against the original package with
+“§47 needs guidance on checking the version in use” and passed on the revised
+package. The final test reproduced that failure on a copy from the base commit.
+
+The first check missed two conflicting instructions placed earlier in §47 and
+rejected four equivalent list changes. The revised check compares the whole
+section with a frozen copy, allowing rewrapping, “lock file” and changes to
+list order and punctuation within source groups. On each interpreter it
+rejected 34 harmful edits and accepted 11 equivalent edits, both on frozen
+text and when replayed in a disposable package. Missing, empty and invalid
+UTF-8 input could not pass.
+
+A separate local check combined all six orders and both final comma styles
+in each of the project, maintainer and offline lists with both spellings of
+“lockfile”. On each interpreter all 3,456 combinations passed and all 3,456
+reversals putting maintainer guidance before project sources failed.
+
+These wording checks can reject other equivalent phrasing. They cannot prove
+that a builder will follow the rule. No agent exercises, hosted CI or
+installation checks were run.
+
 ## 1.26.0 — 2026-12-19
 
 On arm64 macOS, Python 3.15.2 and 3.9.6 each ran `-B -m unittest discover -s tests -v`.
