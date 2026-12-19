@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.26.0 — 2026-12-19
+
+- When adding or materially changing a blocking check, show once that it works. A custom or tuned check must catch a planted violation for the right reason and accept good code. It must never report a pass if it cannot run or finds nothing to check.
+- For a standard tool on normal settings, show only that it ran on the project's real files.
+
 ## 1.25.1 — 2026-12-19
 
 - When a project has an approved IT document, read it after the PRD so the build follows the client's IT rules from the start.

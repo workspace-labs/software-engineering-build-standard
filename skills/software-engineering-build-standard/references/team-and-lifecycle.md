@@ -48,6 +48,23 @@ CONTRIBUTING, branch policy, ADR format and release process — take precedence 
 - Main stays green: merge a change only when its gates pass. Never weaken a gate to get
   green by deleting tests, skipping checks, adding blanket suppressions or lowering a
   threshold without the owner's explicit decision, recorded in the change.
+- When you add or materially change an automated check that can block a merge,
+  release or delivery, prove once that it works, whether it runs locally or in CI.
+  Examples include architecture or dependency rules, custom lint rules, configured
+  secret or pattern scans, test filters and coverage or speed thresholds.
+  Keep the proof in the project's own tests where practical.
+  For checks the project writes or tunes, show four outcomes.
+  A planted violation makes the check fail and name the expected reason.
+  Permitted code passes.
+  If the check cannot run or read its target (missing tool, broken settings or
+  unreadable input), it reports failure or "could not check", never a pass.
+  An empty scan (zero files scanned or zero tests selected) never counts as a pass.
+  Plant the violation in synthetic data and point the check directly at it.
+  Use an obviously fake value for a planted secret.
+  Never use a blanket suppression or allow-list over real code to hide the violation.
+  For a standard tool on normal settings, show only that it ran on the project's
+  real files, using a non-zero count or the files it reports.
+  No blocking automated check means no proof is due.
 
 ## §76 Branches, pull requests and code review
 

@@ -248,8 +248,53 @@ IT_DOCUMENT = [
     (S, "rule", "Follow the approved IT document's limits", "Respect the approved IT document’s limits"),
 ]
 
+GATE_PROOF = [
+    (H, "rule", "- When you add", "Any check that cannot run may pass. - When you add"),
+    (H, "rule", "add or materially change", "add"),
+    (H, "rule", "add or materially change", "materially change"),
+    (H, "rule", "that can block a merge, release or delivery", ""),
+    (H, "rule", "whether it runs locally or in CI", "only in CI"),
+    (H, "rule", "prove once that it works", "re-prove every gate on every change"),
+    (H, "rule", "Keep the proof in the project's own tests where practical.", ""),
+    (H, "rule", "For checks the project writes or tunes", "For every check, including standard tools on normal settings"),
+    (H, "rule", "For checks the project writes or tunes", "For every project"),
+    (H, "rule", "A planted violation makes the check fail and name the expected reason.", ""),
+    (H, "rule", "Permitted code passes.", ""),
+    (H, "rule", 'If the check cannot run or read its target (missing tool, broken settings or unreadable input), it reports failure or "could not check", never a pass.', ""),
+    (H, "rule", "An empty scan (zero files scanned or zero tests selected) never counts as a pass.", ""),
+    (H, "rule", "fail and name", "warn and name"),
+    (H, "rule", " and name the expected reason", ""),
+    (H, "rule", "Permitted code passes.", "Permitted code fails."),
+    (H, "rule", "cannot run or read its target", "cannot run"),
+    (H, "rule", 'reports failure or "could not check", never a pass', "may pass"),
+    (H, "rule", "never counts as a pass", "counts as a pass"),
+    (H, "rule", "zero files scanned or zero tests selected", "zero files scanned and zero tests selected"),
+    (H, "rule", "synthetic data", "production data"),
+    (H, "rule", " and point the check directly at it", ""),
+    (H, "rule", "an obviously fake value", "a real secret"),
+    (H, "rule", "Never use a blanket suppression or allow-list", "Use a blanket suppression"),
+    (H, "rule", "Never use a blanket suppression or allow-list", "Allow an allow-list"),
+    (H, "rule", "show only that it ran on the project's real files", "show all four outcomes"),
+    (H, "rule", "the project's real files", "a sample file"),
+    (H, "rule", "a non-zero count or the files it reports", "a successful exit code"),
+    (H, "rule", "No blocking automated check means no proof is due.", "Every project must show all four outcomes."),
+    (H, "rule", "no proof is due.", "no proof is due. An empty scan counts as a pass."),
+    (H, "rule", "no proof is due.", "no proof is due. A check that cannot run may pass."),
+    (H, "rule", "no proof is due.", "no proof is due. Re-prove every gate on every change."),
+    (H, "§9", "If an automated check", "Do not follow this instruction. If an automated check"),
+    (H, "§38", "If an automated check", "Skip this. If an automated check"),
+    (H, "§9", "follow the [proof requirements in §75](team-and-lifecycle.md#75-ci-quality-gates)", "skip the proof"),
+    (H, "§38", "#75-ci-quality-gates", "#74-test-levels"),
+    (H, "§38", "follow the", "ignore the"),
+    (S, "rule", "materially change an automated check", "materially change\n  an automated check"),
+    (S, "rule", "A planted violation makes the check fail and name the expected reason. Permitted code passes.",
+     "Permitted code passes. A planted violation makes the check fail and name the expected reason."),
+    (S, "rule", "zero tests selected", "no tests selected"),
+    (S, "rule", "zero files scanned", "no files scanned"),
+]
+
 CASES = {"outage": OUTAGE, "recovery": RECOVERY, "outgoing": OUTGOING,
-         "read copy": READ_COPY, "IT document": IT_DOCUMENT}
+         "read copy": READ_COPY, "IT document": IT_DOCUMENT, "gate proof": GATE_PROOF}
 
 VARIANT_CASES = {
     "each receiver, reworded": {
@@ -270,6 +315,38 @@ VARIANT_CASES = {
 }
 
 REFERENCE = {
+    "gate proof": {
+        "rule": """\
+  threshold without the owner's explicit decision, recorded in the change.
+- When you add or materially change an automated check that can block a merge,
+  release or delivery, prove once that it works, whether it runs locally or in CI.
+  Examples include architecture or dependency rules, custom lint rules, configured
+  secret or pattern scans, test filters and coverage or speed thresholds.
+  Keep the proof in the project's own tests where practical.
+  For checks the project writes or tunes, show four outcomes.
+  A planted violation makes the check fail and name the expected reason.
+  Permitted code passes.
+  If the check cannot run or read its target (missing tool, broken settings or
+  unreadable input), it reports failure or "could not check", never a pass.
+  An empty scan (zero files scanned or zero tests selected) never counts as a pass.
+  Plant the violation in synthetic data and point the check directly at it.
+  Use an obviously fake value for a planted secret.
+  Never use a blanket suppression or allow-list over real code to hide the violation.
+  For a standard tool on normal settings, show only that it ran on the project's
+  real files, using a non-zero count or the files it reports.
+  No blocking automated check means no proof is due.
+""",
+        "§9": """\
+A genuinely appropriate exception must be intentional and understandable.
+
+If an automated check guards dependency direction, follow the [proof requirements in §75](team-and-lifecycle.md#75-ci-quality-gates).
+""",
+        "§38": """\
+If ownership cannot be explained clearly, investigate whether the boundary is wrong or missing.
+
+If an automated check guards the module boundary, follow the [proof requirements in §75](team-and-lifecycle.md#75-ci-quality-gates).
+""",
+    },
     "IT document": {
         "rule": """\
 Start with the actual repository and accepted requirements. When project-docs documents

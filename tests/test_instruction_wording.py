@@ -407,6 +407,58 @@ def read_copy_problems(sources):
     return problems
 
 
+def gate_proof_sources():
+    architecture = "references/architecture-and-boundaries.md"
+    return {"rule": section("references/team-and-lifecycle.md", "## §75 "),
+            "§9": section(architecture, "## §9 "), "§38": section(architecture, "## §38 ")}
+
+
+def gate_proof_problems(sources):
+    rule = words(sources["rule"])
+    problems = []
+    # Start at the end of the preceding instruction in each section. A conflicting
+    # addition just before the new wording must not disappear from the check.
+    _, marker, proof = rule.partition("recorded in the change. - when you add or materially change an automated check ")
+    if not marker:
+        problems.append("§75 needs proof when adding or materially changing an automated check")
+    else:
+        # Match whole sentences once each, allowing the four outcomes in any order.
+        sentences = re.sub(r"\bno (files scanned|tests selected)", r"zero \1", proof).split(". ")
+        for duty in (
+            "that can block a merge, release or delivery, prove once that it works, whether it runs locally or in ci",
+            "examples include architecture or dependency rules, custom lint rules, configured "
+            "secret or pattern scans, test filters and coverage or speed thresholds",
+            "keep the proof in the project's own tests where practical",
+            "for checks the project writes or tunes, show four outcomes",
+            "a planted violation makes the check fail and name the expected reason",
+            "permitted code passes",
+            "if the check cannot run or read its target (missing tool, broken settings or "
+            'unreadable input), it reports failure or "could not check", never a pass',
+            "an empty scan (zero files scanned or zero tests selected) never counts as a pass",
+            "plant the violation in synthetic data and point the check directly at it",
+            "use an obviously fake value for a planted secret",
+            "never use a blanket suppression or allow-list over real code to hide the violation",
+            "for a standard tool on normal settings, show only that it ran on the project's "
+            "real files, using a non-zero count or the files it reports",
+            "no blocking automated check means no proof is due.",
+        ):
+            if duty in sentences:
+                sentences.remove(duty)
+            else:
+                problems.append("§75 missing: " + duty)
+        if sentences:
+            problems.append("check additional gate instructions for conflicts")
+    for rule_id, anchor, boundary in (
+        ("§9", "intentional and understandable. ", "dependency direction"),
+        ("§38", "the boundary is wrong or missing. ", "the module boundary"),
+    ):
+        pointer = (f"if an automated check guards {boundary}, follow the "
+                   "[proof requirements in §75](team-and-lifecycle.md#75-ci-quality-gates).")
+        if words(sources[rule_id]).partition(anchor)[2] != pointer:
+            problems.append(f"{rule_id} needs the conditional proof link to §75")
+    return problems
+
+
 def it_document_sources():
     return {"rule": section("references/coverage-and-evidence.md", "## §87 ")}
 
@@ -435,6 +487,7 @@ def it_document_problems(sources):
 
 
 FAMILIES = {
+    "gate proof": (gate_proof_sources, gate_proof_problems),
     "IT document": (it_document_sources, it_document_problems),
     "outage": (outage_sources, outage_problems),
     "recovery": (recovery_sources, recovery_problems),
@@ -701,6 +754,9 @@ class DecisionWordingTests(package.CandidateTestCase):
 
     def test_separately_kept_copy_names_its_record_delay_and_way_back(self):
         self.assertEqual(read_copy_problems(read_copy_sources()), [])
+
+    def test_proof_for_new_or_materially_changed_blocking_checks(self):
+        self.assertEqual(gate_proof_problems(gate_proof_sources()), [])
 
     def test_read_the_it_document_when_present(self):
         self.assertEqual(it_document_problems(it_document_sources()), [])

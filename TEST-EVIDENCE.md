@@ -4,6 +4,32 @@ The dated records below distinguish executed checks from behavioral exercises an
 Each record remains evidence for its original revision; earlier cross-platform results do not
 certify the current local release candidate.
 
+## 1.26.0 — 2026-12-19
+
+On arm64 macOS, Python 3.15.2 and 3.9.6 each ran `-B -m unittest discover -s tests -v`.
+Both passed 118/118 on clean 1.25.1 (`d982c8cd5667655fa539cd33a21dd4037efa37ac`)
+and 119/119 on 1.26.0 with zero skips. On each interpreter the new
+`test_proof_for_new_or_materially_changed_blocking_checks` failed on the base
+instructions, identifying the missing §75 proof and both missing links in §9
+and §38. It passed on the revised instructions.
+
+The first wording check missed three conflicting additions immediately before
+the new instructions. It now checks from the preceding sentence in each section.
+On both interpreters it rejected 37 harmful edits and accepted four equivalent
+edits to frozen excerpts. Replaying them in disposable copies gave the same results.
+
+The original whole-section fingerprint flagged the added bullet. The revised
+§75 fingerprint retains the whole section and normalizes the order of the four
+outcomes and “no” versus “zero” for file and test counts. On each interpreter,
+both checks accepted all 96 combinations of order and count wording. The
+fingerprint rejected separate changes to the original trigger and each of the
+three original bullets. The new test also failed on missing or empty input and
+reported an error on invalid UTF-8.
+
+These wording checks may reject other equivalent phrasing. They cannot prove
+that a builder will follow the rule. No agent exercises, hosted CI or installation
+checks were run.
+
 ## 1.25.1 — 2026-12-19
 
 On arm64 macOS, Python 3.15.2 and 3.9.6 each ran `-B -m unittest discover -s tests`.

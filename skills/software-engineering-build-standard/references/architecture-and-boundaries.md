@@ -107,6 +107,8 @@ Dependencies generally point toward stable product logic rather than outward inf
 
 The exact structure depends on the product. Avoid accidental directions: domain → UI, domain → platform, domain → database implementation, shared logic → desktop wrapper, shared logic → mobile wrapper. A genuinely appropriate exception must be intentional and understandable.
 
+If an automated check guards dependency direction, follow the [proof requirements in §75](team-and-lifecycle.md#75-ci-quality-gates).
+
 ## §10 Feature ownership
 
 A substantial feature has an obvious architectural home. Feature-specific elements may live together: components, interaction logic, local state, feature-specific hooks, field definitions, feature tests.
@@ -156,6 +158,8 @@ For each major module or subsystem, ask:
 - Can it change without causing unrelated changes?
 
 If ownership cannot be explained clearly, investigate whether the boundary is wrong or missing.
+
+If an automated check guards the module boundary, follow the [proof requirements in §75](team-and-lifecycle.md#75-ci-quality-gates).
 
 ## §49 Configuration ownership
 

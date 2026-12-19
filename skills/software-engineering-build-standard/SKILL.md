@@ -5,7 +5,7 @@ description: "Use when writing or changing software, including product text in c
 
 # Software Engineering Build Standard
 
-Standard version: 1.25.1
+Standard version: 1.26.0
 
 Never build software first and organize it later. Architecture, repository structure, module ownership, dependency direction, testing, documentation, Git hygiene, maintainability and extensibility are part of implementation from the beginning. Working code with poor engineering structure is not complete.
 

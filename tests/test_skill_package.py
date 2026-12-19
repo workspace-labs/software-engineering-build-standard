@@ -630,7 +630,13 @@ class SkillPackageTests(CandidateTestCase):
         self.assertIn("| `tests/performance/` | the first agreed speed target that needs a repeatable check (§45) |",
                       layout)
         self.assert_reviewed_wording("§45", rule, "fcc3feb4ea596e357b1c1fda4db8825da9a17cb3459ecc3a56a606da52a3f7c3")
-        self.assert_reviewed_wording("§75", ci, "4821a39a53df0e29e48812b8de0dded55c7a607c8cdf6594fee7dbd070651741")
+        # Keep the whole §75 guard, allowing only equivalent counts and order
+        # within the four new outcomes. Leave all surrounding prose in the hash.
+        before, start, rest = ci.partition("show four outcomes. ")
+        outcomes, end, after = rest.partition(". Plant the violation ")
+        outcomes = re.sub(r"\bno (files scanned|tests selected)", r"zero \1", outcomes)
+        reviewed = before + start + ". ".join(sorted(outcomes.split(". "))) + end + after
+        self.assert_reviewed_wording("§75", reviewed, "29468196cce28df60ad950ff202ee13d943b196257de1ec4036b0cf23ff66faa")
 
     def test_paid_action_estimate_includes_the_whole_workflow(self):
         rule = self.rule_prose("SKILL.md", "## Human Gate (§30, §44)")
