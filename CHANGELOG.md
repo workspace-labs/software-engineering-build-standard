@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.25.1 — 2026-12-19
+
+- When a project has an approved IT document, read it after the PRD so the build follows the client's IT rules from the start.
+
 ## 1.25.0 — 2026-12-13
 
 - Before substantial or architectural work, read the full task and the project documents, show a safe line from each source and flag disagreements. Stop if a named file cannot be opened.

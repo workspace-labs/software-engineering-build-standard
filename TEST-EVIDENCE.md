@@ -4,6 +4,25 @@ The dated records below distinguish executed checks from behavioral exercises an
 Each record remains evidence for its original revision; earlier cross-platform results do not
 certify the current local release candidate.
 
+## 1.25.1 — 2026-12-19
+
+On arm64 macOS, Python 3.15.2 and 3.9.6 each ran `-B -m unittest discover -s tests`.
+Both passed 117/117 on clean 1.25.0 (`ea373895bc35f0f88e45015349579af37e88a627`)
+and 118/118 on 1.25.1, with zero skips. On both versions the new
+`test_read_the_it_document_when_present` failed against the original §87 and
+passed after the edit. The original guide omitted the IT document from the
+list and gave no explicit guidance on its limits, absence or pending requests.
+
+In an early probe the checker missed five of eight conflicting additions and
+rejected one of two equivalent edits. It now flags extra references to the
+same decisions for review. On the frozen passage the existing wording test
+rejected 20 harmful edits and accepted six equivalent ones on each interpreter.
+A separate local replay through disposable copies of the guide gave the same
+results on both.
+
+The checks can flag other valid phrasing and cannot prove a builder will follow
+the instruction. No agent exercises, hosted CI or installation checks were run.
+
 ## 1.25.0 — 2026-12-13
 
 The clean 1.24.0 baseline at `a4692b0624e4f2a4a824833b2bc9b803b3760d6f`

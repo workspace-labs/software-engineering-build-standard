@@ -18,10 +18,13 @@ neither another document set nor every example folder.
 **Due at:** a new project or substantial change; revisit when scope or risk changes.
 
 Start with the actual repository and accepted requirements. When project-docs documents
-exist, read the relevant approved PRD, TRD, DESIGN.md, Data, Security and Plan. Use current
-choices and requirement IDs such as M1. Follow their approval, TBD and progress rules:
-a draft or unresolved decision is not approval; historical text is not a second current
-choice. Reuse prior approval of the same concrete decision (§30).
+exist, read the relevant approved PRD, IT document, TRD, DESIGN.md, Data, Security and Plan.
+Follow the approved IT document's limits, including those on tools, browsers, hosting
+and deployment. A project without an IT document needs none.
+Use current choices and requirement IDs such as M1. Follow their approval, TBD and
+progress rules: a draft, an unresolved decision or a request IT has yet to deliver is
+not approval; historical text is not a second current choice. Reuse prior approval of
+the same concrete decision (§30).
 
 For a whole project, follow the [three-step order](../SKILL.md#the-three-step-chain).
 Start from approved project-docs requirements and a plan, or their approved equivalents.

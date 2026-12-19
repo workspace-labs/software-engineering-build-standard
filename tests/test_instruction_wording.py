@@ -1,5 +1,8 @@
 """Focused text checks for engineering decisions. Agent behavior is assessed separately."""
 
+# These checks share one prose reader and run the same checks on shipped and frozen
+# passages. Keep that comparison together. The example data lives in wording_cases.
+
 from pathlib import Path
 import re
 import tempfile
@@ -404,7 +407,35 @@ def read_copy_problems(sources):
     return problems
 
 
+def it_document_sources():
+    return {"rule": section("references/coverage-and-evidence.md", "## §87 ")}
+
+
+def it_document_problems(sources):
+    rule = words(sources["rule"])
+    problems = []
+    for duty, pattern in (
+        ("read the IT document between PRD and TRD", r"when project-docs documents exist, read the "
+         r"relevant approved prd, (?:approved )?it document, trd, design\.md, data, security and plan\."),
+        ("follow approved IT limits", r"(?:follow|respect) the approved it document['’]s limits, "
+         r"including those on tools, browsers, hosting and deployment\."),
+        ("no IT document needed when absent", r"(?:a project (?:without an|with no) it document "
+         r"needs none|no it document is required)\."),
+        ("TBDs and pending IT requests give no approval", r"follow their approval, tbd and progress "
+         r"rules: a draft, an unresolved decision or a request it has yet to deliver is not approval;"),
+    ):
+        rule, count = re.subn(r"(?:^|(?<=\. ))" + pattern, ".", rule)
+        if count != 1:
+            problems.append(duty)
+    # A second instruction can reverse a duty even if the original sentence survives.
+    extra = r"\b(?:it documents?|tbds?|(?:pending|waiting|outstanding|it) requests?|request it)\b"
+    if not problems and re.search(extra, rule):
+        problems.append("check additional IT instructions for conflicts")
+    return problems
+
+
 FAMILIES = {
+    "IT document": (it_document_sources, it_document_problems),
     "outage": (outage_sources, outage_problems),
     "recovery": (recovery_sources, recovery_problems),
     "outgoing": (outgoing_sources, outgoing_problems),
@@ -670,6 +701,9 @@ class DecisionWordingTests(package.CandidateTestCase):
 
     def test_separately_kept_copy_names_its_record_delay_and_way_back(self):
         self.assertEqual(read_copy_problems(read_copy_sources()), [])
+
+    def test_read_the_it_document_when_present(self):
+        self.assertEqual(it_document_problems(it_document_sources()), [])
 
     def test_private_stream_rechecks_open_subscribers(self):
         stream = words(section("references/platform-services.md", "## §94 "))

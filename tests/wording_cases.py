@@ -219,7 +219,37 @@ READ_COPY = [
     (S, "rule", "(§22, §45); a copy needed", "(§22, §45). A copy needed"),
 ]
 
-CASES = {"outage": OUTAGE, "recovery": RECOVERY, "outgoing": OUTGOING, "read copy": READ_COPY}
+IT_DOCUMENT = [
+    (H, "rule", "PRD, IT document, TRD", "PRD, TRD"),
+    (H, "rule", "PRD, IT document, TRD", "PRD, TRD, IT document"),
+    (H, "rule", "exist, read", "exist, do not read"),
+    (H, "rule", "Follow the approved IT document's limits", "Ignore the approved IT document's limits"),
+    (H, "rule", "A project without an IT document needs none.", ""),
+    (H, "rule", "A project without an IT document needs none.", "An IT document is required."),
+    (H, "rule", "A project without an IT document needs none.", "Stop if there is no IT document."),
+    (H, "rule", "needs none.", "needs none. An IT document is required."),
+    (H, "rule", "needs none.", "needs none. Stop if there is no IT document."),
+    (H, "rule", "an unresolved decision or ", ""),
+    (H, "rule", " or a request IT has yet to deliver", ""),
+    (H, "rule", "is not approval", "is approval"),
+    (H, "rule", "needs none.", "needs none. A TBD in it may be assumed."),
+    (H, "rule", "needs none.", "needs none. A waiting IT request may be assumed."),
+    (H, "rule", "needs none.", "needs none. A pending request can be assumed."),
+    (H, "rule", "needs none.", "needs none. You may assume a TBD in the IT document."),
+    (H, "rule", "needs none.", "needs none. Assume any outstanding request is approved."),
+    (H, "rule", "needs none.", "needs none. You must have an IT document."),
+    (H, "rule", "needs none.", "needs none. Ask for an IT document if it is missing."),
+    (H, "rule", "needs none.", "needs none. A request IT has yet to deliver counts as approval."),
+    (S, "rule", "A project without an IT document needs none.", "No IT document is required."),
+    (S, "rule", "PRD, IT document, TRD", "PRD, approved IT document, TRD"),
+    (S, "rule", "PRD, IT document, TRD", "PRD,\nIT document,\nTRD"),
+    (S, "rule", "PRD, IT document, TRD", "PRD,\n**approved IT document**,\nTRD"),
+    (S, "rule", "without an IT document", "with no IT document"),
+    (S, "rule", "Follow the approved IT document's limits", "Respect the approved IT document’s limits"),
+]
+
+CASES = {"outage": OUTAGE, "recovery": RECOVERY, "outgoing": OUTGOING,
+         "read copy": READ_COPY, "IT document": IT_DOCUMENT}
 
 VARIANT_CASES = {
     "each receiver, reworded": {
@@ -240,6 +270,18 @@ VARIANT_CASES = {
 }
 
 REFERENCE = {
+    "IT document": {
+        "rule": """\
+Start with the actual repository and accepted requirements. When project-docs documents
+exist, read the relevant approved PRD, IT document, TRD, DESIGN.md, Data, Security and Plan.
+Follow the approved IT document's limits, including those on tools, browsers, hosting
+and deployment. A project without an IT document needs none.
+Use current choices and requirement IDs such as M1. Follow their approval, TBD and
+progress rules: a draft, an unresolved decision or a request IT has yet to deliver is
+not approval; historical text is not a second current choice. Reuse prior approval of
+the same concrete decision (§30).
+""",
+    },
     "outage": {
         "rule": """\
 - **A pause is due at the first outside service where calling it through an outage can
