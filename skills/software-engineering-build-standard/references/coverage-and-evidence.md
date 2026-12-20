@@ -88,6 +88,30 @@ Write the map of what the code does today when §86 requires it. In a shared
 repository ask first before adding a document (§19). Never write requirements,
 a plan or an accepted decision on your own to decide what the product should do.
 
+**Resume.** Check saved progress when you resume substantial or architectural
+work in a new session, after an interruption, when taking over from another
+builder or when returning to your own earlier work. Tiny work is exempt. Read
+the actual plan, issue, handoff or progress notes in the repository or at the
+given path. Memory or a summary cannot replace the record (§59). Before
+relying on it, check five things.
+Confirm the task is current and its requirement unchanged.
+Check that no approved decision the record relied on has been replaced, reopened
+or rejected.
+Match the project checkout, branch and commit to the record or explain the
+differences, and name working-tree changes that are not yours (§18).
+Count earlier evidence only for the candidate checked, never for a newer build,
+diff or delivery, and only if the files and settings it covered are unchanged
+since the run.
+Confirm the next step still has any required approval (§30), since listing it
+grants no permission.
+If all five match, say so in one line and continue. Do not rerun checks with
+unchanged inputs just because you resumed. If anything differs or cannot be
+confirmed, name the difference or gap. Rerun each affected check or mark it not
+verified. Ask before building if this changes what to build. Never call work done,
+verified or approved from the record alone. Never change a status the Plan
+reserves for the owner. Reuse existing records. Do not create a new progress or
+state file.
+
 **Show.** Before the first edit, name each source in the task conversation and quote
 one complete, safe line from each exactly as written. Include the task itself
 and code used in place of documents.

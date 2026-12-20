@@ -4,6 +4,31 @@ The dated records below distinguish executed checks from behavioral exercises an
 Each record remains evidence for its original revision; earlier cross-platform results do not
 certify the current local release candidate.
 
+## 1.28.0 — 2026-12-20
+
+On arm64 macOS, Python 3.15.2 and 3.9.6 each ran
+`-B -m unittest discover -s tests -v`. Each passed 120/120 on clean 1.27.0
+(`0eefa7e420bb18ada985c895b43e644585fd1656`) and 121/121 on the 1.28.0
+candidate, with zero skips. Before the instructions changed, the new
+`test_check_saved_progress_when_resuming` failed on both interpreters for
+the missing §18 link and §87 Resume paragraph. The final test reproduced
+that failure on a copy from the base commit and passed on the revised package.
+
+The first wording check missed three edits that joined Resume to the previous
+paragraph or split it in two. The revised check preserves paragraph boundaries
+in the guide while allowing line wrapping. On each interpreter it rejected
+48 harmful edits and accepted eight equivalent edits, both on frozen text
+and when replayed in a disposable package. Missing or empty input failed
+the check for either file. Invalid UTF-8 raised a decoding error.
+
+A separate local check tried all 120 orders of the five checks with both
+“checkout” and “check out”. On each interpreter all 240 combinations passed.
+All 240 failed when listing the next step was made to grant permission.
+
+These checks compare the two affected sections with frozen text. They may
+reject other equivalent wording and cannot prove a builder will follow the
+rule. No agent exercises, hosted CI or installation checks were run.
+
 ## 1.27.0 — 2026-12-20
 
 On arm64 macOS, Python 3.15.2 and 3.9.6 each ran

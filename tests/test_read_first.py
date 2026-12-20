@@ -1,7 +1,7 @@
 """Check the instructions at their point of use. Exercise real builders separately."""
 
 import test_skill_package as package
-from test_instruction_wording import section, words
+from test_instruction_wording import resume_problems, resume_sources, section, words
 
 
 GUIDE = "references/coverage-and-evidence.md"
@@ -28,6 +28,9 @@ class ReadFirstTests(package.CandidateTestCase):
             f"and ask before building]({GUIDE}#read-first-and-ask-before-building)"))
         self.assertIn("a few lines for one feature. tiny fixes skip this step", entry)
         self.assertIn(HEADING, section(GUIDE, "## §87 "))
+
+    def test_check_saved_progress_when_resuming(self):
+        self.assertEqual(resume_problems(resume_sources()), [])
 
     def test_writer_checks_paths_before_handoff(self):
         path = package.checked_local_path(package.SKILL / "SKILL.md", package.SKILL)

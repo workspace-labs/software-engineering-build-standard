@@ -5,7 +5,7 @@ description: "Use when writing or changing software, including product text in c
 
 # Software Engineering Build Standard
 
-Standard version: 1.27.0
+Standard version: 1.28.0
 
 Never build software first and organize it later. Architecture, repository structure, module ownership, dependency direction, testing, documentation, Git hygiene, maintainability and extensibility are part of implementation from the beginning. Working code with poor engineering structure is not complete.
 
@@ -60,7 +60,7 @@ Pass any required architecture decision gate before implementation. A later deli
 
 ### Before the first edit (§18)
 
-For substantial and architectural work, [read the task first, show what you read and ask before building](references/coverage-and-evidence.md#read-first-and-ask-before-building) as part of the inspection below (§2, §3, §87). Keep it to a few lines for one feature. Tiny fixes skip this step (§33).
+For substantial and architectural work, [read the task first, show what you read and ask before building](references/coverage-and-evidence.md#read-first-and-ask-before-building) as part of the inspection below (§2, §3, §87). When resuming substantial or architectural work, [check saved progress first](references/coverage-and-evidence.md#read-first-and-ask-before-building). Keep it to a few lines for one feature. Tiny fixes skip this step (§33).
 
 **Writing a substantial or architectural task for another builder?** Put the reading order first. Give a path the builder can open for each required document and check that each path opens before handing over the task.
 

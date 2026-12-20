@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.28.0 — 2026-12-20
+
+- When resuming substantial or architectural work, check the saved task, decisions, source, evidence and permission for the next step. Reuse checks that still apply. Tiny work stays exempt.
+- If something changed or cannot be confirmed, name the gap and rerun the affected checks or mark them unverified. Ask before building if the change affects what to build.
+
 ## 1.27.0 — 2026-12-20
 
 - Check behaviour against the project's actual version when usage is new, the major version changes or you are unsure. Test disputed behaviour and report what remains unverified. Routine use stays lightweight.

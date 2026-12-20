@@ -487,6 +487,42 @@ def it_document_problems(sources):
     return problems
 
 
+def resume_sources():
+    return {"entry": section("SKILL.md", "### Before the first edit (§18)"),
+            "rule": section("references/coverage-and-evidence.md", "### Read first and ask before building")}
+
+
+def resume_problems(sources):
+    # Compare both sections so a second instruction cannot undo the rule from
+    # another paragraph. Preserve the alternatives already tested for §18.
+    reference = wording_cases.REFERENCE["resume"]
+    problems = []
+    entry = " ".join(sources["entry"].split()).replace(
+        "review the scripts, wrappers and hooks", "inspect the scripts, wrappers and hooks")
+    if entry != " ".join(reference["entry"].split()):
+        problems.append("§18 needs the resume link and the existing first-edit duties")
+
+    def parts(text):
+        # Rewrapping is fine, but Resume must stay one paragraph of its own.
+        blocks = re.split(r"\n\s*\n", text.strip())
+        text = "\n\n".join(" ".join(block.split()) for block in blocks)
+        text = text.replace("read the entire file", "read the whole file")
+        text = text.replace("project check out,", "project checkout,")
+        before, _, rest = text.partition(" check five things. ")
+        checks, _, after = rest.partition(". If all five match, ")
+        # Only the five complete checks may move. Keep duplicates visible.
+        return before, sorted(checks.split(". ")), after
+
+    if "**Resume.**" not in sources["rule"]:
+        problems.append("§87 needs the Resume paragraph")
+    else:
+        labels = ("reading before resuming", "the five resume checks", "acting on saved progress")
+        for label, actual, expected in zip(labels, parts(sources["rule"]), parts(reference["rule"])):
+            if actual != expected:
+                problems.append("§87 missing or changed instructions for " + label)
+    return problems
+
+
 def version_in_use_sources():
     return {"rule": section("references/repository-and-delivery.md", "## §47 ")}
 
@@ -526,6 +562,7 @@ def version_in_use_problems(sources):
 
 
 FAMILIES = {
+    "resume": (resume_sources, resume_problems),
     "version in use": (version_in_use_sources, version_in_use_problems),
     "gate proof": (gate_proof_sources, gate_proof_problems),
     "IT document": (it_document_sources, it_document_problems),

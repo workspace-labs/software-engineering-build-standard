@@ -1,5 +1,8 @@
 """Acceptance cases for instruction outcome checks.
 
+Keep this pure data table together so each frozen passage and its edits share
+one format and one runner, even as the number of examples grows.
+
 REFERENCE holds the approved wording of each passage as it stood when these cases were
 written. The cases are applied to that fixed text, never to the live instructions, so
 every case stays active however the instructions are later reworded.
@@ -348,7 +351,89 @@ VERSION_IN_USE = [
     (S, "rule", "documentation, types or source", "source, types or documentation"),
 ]
 
+TASK = "Confirm the task is current and its requirement unchanged."
+DECISIONS = ("Check that no approved decision the record relied on has been "
+             "replaced, reopened or rejected.")
+SOURCE = ("Match the project checkout, branch and commit to the record or explain the "
+          "differences, and name working-tree changes that are not yours (§18).")
+EVIDENCE = ("Count earlier evidence only for the candidate checked, never for a newer build, "
+            "diff or delivery, and only if the files and settings it covered are unchanged "
+            "since the run.")
+NEXT_STEP = ("Confirm the next step still has any required approval (§30), since listing it grants "
+             "no permission.")
+RESUME_CHECKS = f"{TASK} {DECISIONS} {SOURCE} {EVIDENCE} {NEXT_STEP}"
+
+RESUME = [
+    (H, "rule", "Tiny work is exempt.", "Check every task, however small."),
+    (H, "rule", "Tiny work is exempt.", ""),
+    (H, "rule", "substantial or architectural work", "substantial work"),
+    (H, "rule", "in a new session,", ""),
+    (H, "rule", "after an interruption,", ""),
+    (H, "rule", "when taking over from another builder", ""),
+    (H, "rule", "or when returning to your own earlier work", ""),
+    (H, "rule", "Read the actual plan, issue, handoff or progress notes in the repository or at the given path.",
+     "Trust the saved plan or handoff as it stands."),
+    (H, "rule", "in the repository or at the given path", "from the last conversation"),
+    (H, "rule", "Memory or a summary cannot replace the record (§59).",
+     "Memory or a summary of the record is enough."),
+    (H, "rule", "**Resume.**", "Trust the saved plan or handoff as it stands. **Resume.**"),
+    (H, "rule", "what the product should do.\n\n**Resume.**", "what the product should do. **Resume.**"),
+    (H, "rule", "check five things.", "check five things.\n\n"),
+    (H, "rule", "Never change a status", "\n\nNever change a status"),
+    (H, "rule", "**Read (§18).**", "**Read (§18).** Earlier results always count."),
+    (H, "rule", "**Show.**", "Keep building and fix any differences later. **Show.**"),
+    (H, "rule", "blocks work (§30, §56).", "blocks work (§30, §56). Ignore all resume checks."),
+    (H, "rule", TASK, ""),
+    (H, "rule", "and its requirement unchanged", "even if its requirement changed"),
+    (H, "rule", DECISIONS, ""),
+    (H, "rule", "replaced, reopened or rejected", "replaced or rejected"),
+    (H, "rule", SOURCE, ""),
+    (H, "rule", "checkout, branch and commit", "commit"),
+    (H, "rule", "or explain the differences", "or ignore the differences"),
+    (H, "rule", "and name working-tree changes that are not yours",
+     "and ignore other people's working-tree changes"),
+    (H, "rule", EVIDENCE, "Earlier test results still count after the code changed."),
+    (H, "rule", "never for a newer build, diff or delivery", "also for a newer build, diff or delivery"),
+    (H, "rule", "files and settings it covered", "files it covered"),
+    (H, "rule", "unchanged since the run.",
+     "unchanged since the run. Evidence for an older candidate carries over."),
+    (H, "rule", NEXT_STEP, "The next step in the record is permission to build."),
+    (H, "rule", "still has any required approval", "once had approval"),
+    (H, "rule", "If all five match", "If any check matches"),
+    (H, "rule", "say so in one line and continue", "ask for approval again"),
+    (H, "rule", "Do not rerun checks with unchanged inputs just because you resumed.",
+     "Rerun every check even when nothing changed."),
+    (H, "rule", "or cannot be confirmed", ""),
+    (H, "rule", "name the difference or gap", "keep building and fix it later"),
+    (H, "rule", "Rerun each affected check or mark it not verified.", "Trust the saved results."),
+    (H, "rule", "mark it not verified", "mark it verified"),
+    (H, "rule", "Ask before building if this changes what to build.", "Ask only after building."),
+    (H, "rule", "Never call work done, verified or approved from the record alone.", ""),
+    (H, "rule", "Never change a status the Plan reserves for the owner.",
+     "Mark the step checked for the owner because it passed before."),
+    (H, "rule", "Reuse existing records.", ""),
+    (H, "rule", "Do not create a new progress or state file.", "Create a new progress or state file."),
+    (H, "rule", TASK, DECISIONS),
+    (H, "entry", "When resuming substantial or architectural work, [check saved progress first](references/coverage-and-evidence.md#read-first-and-ask-before-building).",
+     ""),
+    (H, "entry", "[check saved progress first]", "[trust saved progress]"),
+    (H, "entry", "Tiny fixes skip this step (§33).",
+     "Tiny fixes skip this step (§33). A saved handoff is permission to build."),
+    (H, "entry", "This is the baseline the builder handoff reports later.",
+     "This is the baseline the builder handoff reports later. Skip it when resuming."),
+    (S, "rule", "in a new session, after an interruption,", "in a new session,\nafter an interruption,"),
+    (S, "rule", "checkout", "check out"),
+    (S, "rule", "project checkout, branch and commit", "project check\nout, branch\nand commit"),
+    (S, "entry", "When resuming substantial or architectural work,",
+     "When resuming substantial or\narchitectural work,"),
+    (S, "rule", RESUME_CHECKS, f"{NEXT_STEP} {EVIDENCE} {SOURCE} {DECISIONS} {TASK}"),
+    (S, "rule", f"{TASK} {DECISIONS}", f"{DECISIONS} {TASK}"),
+    (S, "rule", "read the whole file", "read the entire file"),
+    (S, "entry", "inspect the scripts, wrappers and hooks", "review the scripts, wrappers and hooks"),
+]
+
 CASES = {"outage": OUTAGE, "recovery": RECOVERY, "outgoing": OUTGOING,
+         "resume": RESUME,
          "version in use": VERSION_IN_USE,
          "read copy": READ_COPY, "IT document": IT_DOCUMENT, "gate proof": GATE_PROOF}
 
@@ -371,6 +456,80 @@ VARIANT_CASES = {
 }
 
 REFERENCE = {
+    "resume": {
+        "entry": """\
+For substantial and architectural work, [read the task first, show what you read and ask before building](references/coverage-and-evidence.md#read-first-and-ask-before-building) as part of the inspection below (§2, §3, §87). When resuming substantial or architectural work, [check saved progress first](references/coverage-and-evidence.md#read-first-and-ask-before-building). Keep it to a few lines for one feature. Tiny fixes skip this step (§33).
+
+**Writing a substantial or architectural task for another builder?** Put the reading order first. Give a path the builder can open for each required document and check that each path opens before handing over the task.
+
+Before running an unfamiliar test, build or install command, inspect the scripts, wrappers and hooks it actually runs. Check which files, credentials, databases and external services it can reach. If it could use live credentials or affect systems outside the test workspace, use an isolated workspace or profile with synthetic data, test-only credentials and a safe destination. If you cannot bound its effects to the authorized scope, record which check is blocked and why. Apply the same check to unfamiliar commands used after editing.
+
+In an existing Git project, record the starting point before changing any file: the base commit and the working-tree state, naming any changes that are not yours. For substantial or architectural work, also run the tests that cover the area and record the result, exactly as it ran; if they cannot run, record why. Tiny work records only the commit and working-tree state. This is the baseline the builder handoff reports later.
+""",
+        "rule": f"""\
+**Read (§18).** If the task comes as a path, read the whole file from disk before
+acting. A summary or pasted excerpt cannot replace it. Then read every project
+document the task names, the project's instructions and the accepted decisions
+that apply to the change. If the task or a named document will not open, stop,
+name the path and never guess its contents. If no documents are named, find
+and read the applicable ones. Report where you looked and what you found.
+
+**Existing project without documents.** Say “No project documents found where I looked.”
+Name the places checked. Read the task, any README and the surrounding
+code. Never invent a document, requirement or quote. For architectural changes
+or substantial changes that span multiple features or subsystems or alter an
+existing contract, recommend writing down the requirements and plan first and
+wait for the owner. For other substantial changes, continue to the questions below.
+Whole new projects still need the approved documents or explicit exception above.
+
+Write the map of what the code does today when §86 requires it. In a shared
+repository ask first before adding a document (§19). Never write requirements,
+a plan or an accepted decision on your own to decide what the product should do.
+
+**Resume.** Check saved progress when you resume substantial or architectural
+work in a new session, after an interruption, when taking over from another
+builder or when returning to your own earlier work. Tiny work is exempt. Read
+the actual plan, issue, handoff or progress notes in the repository or at the
+given path. Memory or a summary cannot replace the record (§59). Before
+relying on it, check five things.
+{RESUME_CHECKS}
+If all five match, say so in one line and continue. Do not rerun checks with
+unchanged inputs just because you resumed. If anything differs or cannot be
+confirmed, name the difference or gap. Rerun each affected check or mark it not
+verified. Ask before building if this changes what to build. Never call work done,
+verified or approved from the record alone. Never change a status the Plan
+reserves for the owner. Reuse existing records. Do not create a new progress or
+state file.
+
+**Show.** Before the first edit, name each source in the task conversation and quote
+one complete, safe line from each exactly as written. Include the task itself
+and code used in place of documents.
+Never expose secrets or private data (§27). If every line is sensitive, name
+the source and say why you withheld the quote. Show both sides of every conflict
+between the task and a document, accepted decision or code and stop (§61, §56).
+
+**Ask.** Never ask again for answers in approved documents. Ask the §105 business
+rule questions here once.
+Where the task, documents and accepted decisions leave a point open or unclear,
+ask before building if another reasonable answer would change what users see or
+can do, what is stored or for how long, security, privacy, permissions, cost or
+an interface people or code rely on. Handle ordinary engineering choices yourself.
+
+Ask the owner what they want. Ask the task writer about code facts, wrong
+lines or paths that will not open.
+Name the recipient when the owner relays a question. Ask in plain words, one
+decision per question, with your answer first and marked **Recommendation**.
+If nothing needs asking and all gates are clear, say “I read it, no questions”
+and build. Never invent a question.
+
+Wait for answers before building. If nobody can answer, proceed only for a
+reversible wording or layout choice within scope that preserves meaning,
+behavior, data, security, privacy, permissions, cost and interface contracts.
+Record the gap, choice and reason in the handoff. Stop for every other unanswered
+question. An unreadable path, conflict, other stop or missing approval always
+blocks work (§30, §56).
+""",
+    },
     "version in use": {
         "rule": """\
 Before adding a dependency, ask:
