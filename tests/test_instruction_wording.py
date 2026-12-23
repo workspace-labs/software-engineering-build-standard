@@ -561,7 +561,61 @@ def version_in_use_problems(sources):
     return ["§47 check for additional or reordered instructions about the version in use"]
 
 
+def copy_effect_sources():
+    return {"rule": section("references/team-and-lifecycle.md", "## §79 "),
+            "restore": section("references/coverage-and-evidence.md", "## §89 ")}
+
+
+def copy_effect_problems(sources):
+    reference = wording_cases.REFERENCE["test copy"]
+    problems = []
+
+    def parts(text):
+        # Compare the whole section so a second instruction cannot undo the rule.
+        # Sort only the effects. Preserve duplicates and require the final "and".
+        rule = words(text)
+        for alternative, original in (
+            ("queued or scheduled jobs", "scheduled or queued jobs"),
+            ("tables or queues", "queues or tables"),
+            ("of every kind", "of each kind"),
+            ("verify each is blocked", "confirm each is blocked"),
+            ("cannot send anything outside", "can send nothing outside"),
+            ("needs no additional checks", "needs no extra checks"),
+            ("start the restored system with sending disabled", "start the restored system with sending off"),
+            ("charged or sent", "sent or charged"),
+        ):
+            rule = rule.replace(alternative, original)
+        before, _, rest = rule.partition(" cover ")
+        effects, _, after = rest.partition(". include ")
+        # Email and other messages may be grouped, including as the last item.
+        effects = re.sub(r",? and email and other messages$", ", email and other messages", effects)
+        others, _, last = effects.rpartition(" and ")
+        others = others.replace("email and other messages", "email, other messages")
+        return before, sorted(others.removesuffix(",").split(", ") + [last]), after
+
+    labels = ("the trigger and default block or redirection", "the kinds of outgoing effects",
+              "pending work, proof, exemption, test data and real recovery")
+    for label, actual, expected in zip(labels, parts(sources["rule"]), parts(reference["rule"])):
+        if actual != expected:
+            problems.append("§79 missing or changed instructions for " + label)
+
+    # Preserve the alternatives in test_recovery_proof_matches_the_promised_loss.
+    restore = words(sources["restore"])
+    for alternative, original in (
+        ("may be enough", "can be enough"),
+        ("with the usual runtime permissions", "using the usual runtime permissions"),
+        ("inspect meaningful restored data", "read meaningful restored data"),
+        ("run an application operation", "perform an application operation"),
+        ("run a failure control", "try a failure control"),
+    ):
+        restore = restore.replace(alternative, original)
+    if restore != words(reference["restore"]):
+        problems.append("§89 needs the pre-start link to §79 and the existing recovery duties")
+    return problems
+
+
 FAMILIES = {
+    "test copy": (copy_effect_sources, copy_effect_problems),
     "resume": (resume_sources, resume_problems),
     "version in use": (version_in_use_sources, version_in_use_problems),
     "gate proof": (gate_proof_sources, gate_proof_problems),
@@ -811,6 +865,9 @@ class DecisionWordingTests(package.CandidateTestCase):
                                r"add a database just to enforce its data rules")
         self.assertRegex(data, r"where writes cannot compete, (?:try|attempt) (?:one|an) invalid write "
                                r"and (?:check|verify) that the store or its fallback (?:refuses|rejects) it")
+
+    def test_copies_cannot_send_real_effects(self):
+        self.assertEqual(copy_effect_problems(copy_effect_sources()), [])
 
     def test_recovery_proof_matches_the_promised_loss(self):
         recovery = words(section("references/coverage-and-evidence.md", "## §89 "))

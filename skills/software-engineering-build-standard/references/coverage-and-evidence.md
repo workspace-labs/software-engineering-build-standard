@@ -179,6 +179,8 @@ what the backup includes, how it gets a consistent copy and which companion stat
 restored. A casual copy of live database files may be unusable. Do not generalize one
 engine's commands to every store. Keep private backups outside version control.
 
+Before starting a restored system, follow [§79 on outgoing effects](team-and-lifecycle.md#79-environments-and-feature-flags).
+
 Match the backup and restore test to the agreed recovery promise. For local rollback, a
 copy beside the data can be enough. If the promise covers loss of the device, disk or host,
 keep a copy somewhere that survives that loss. Test with synthetic data and the original

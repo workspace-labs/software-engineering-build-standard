@@ -432,7 +432,96 @@ RESUME = [
     (S, "entry", "inspect the scripts, wrappers and hooks", "review the scripts, wrappers and hooks"),
 ]
 
+TEST_COPY = [
+    (H, "rule", "Apply the sending rule before starting the first test or rehearsal copy that can cause "
+     "outside effects and before starting any restored live system that can cause them.", ""),
+    (H, "rule", "before starting the first", "after starting the first"),
+    (H, "rule", " and before starting any restored live system that can cause them", ""),
+    (H, "rule", "before starting any restored live system", "after starting any restored live system"),
+    (H, "rule", "Before starting a test or rehearsal copy", "After starting a test or rehearsal copy"),
+    (H, "rule", "a test or rehearsal copy", "a test copy"),
+    (H, "rule", "staging or a restored backup", "staging"),
+    (H, "rule", "including staging or a restored backup", "excluding staging and restored backups"),
+    (H, "rule", "off by default", "on by default"),
+    (H, "rule", "Disable each or redirect it", "Optionally disable each or redirect it"),
+    (H, "rule", "the provider's sandbox", "the live provider"),
+    (H, "rule", "email, ", ""),
+    (H, "rule", "other messages, ", ""),
+    (H, "rule", "payments, ", ""),
+    (H, "rule", "webhooks, ", ""),
+    (H, "rule", "other calls that change outside systems and ", "and "),
+    (H, "rule", " and scheduled or queued jobs that cause these effects", ""),
+    (H, "rule", "scheduled or queued jobs", "scheduled jobs"),
+    (H, "rule", "scheduled or queued jobs", "queued jobs"),
+    (H, "rule", "scheduled or queued jobs", "scheduled and queued jobs"),
+    (H, "rule", "email, other messages", "email or other messages"),
+    (H, "rule", "systems and scheduled", "systems or scheduled"),
+    (H, "rule", "payments, webhooks", "payments, payments"),
+    (H, "rule", "Include work already waiting in queues or tables.", "Ignore work already waiting in queues or tables."),
+    (H, "rule", "queues or tables", "queues"),
+    (H, "rule", "queues or tables", "tables"),
+    (H, "rule", "Before relying on the copy", "A separate environment is proof enough. Before relying on the copy"),
+    (H, "rule", "Before relying on the copy, trigger one harmless synthetic effect of each kind it can send and confirm each is blocked or reaches only its safe destination.", ""),
+    (H, "rule", "Before relying on the copy", "After relying on the copy"),
+    (H, "rule", "of each kind it can send", "of any one kind"),
+    (H, "rule", " and confirm each is blocked or reaches only its safe destination", ""),
+    (H, "rule", "one harmless synthetic effect", "a message to a real customer"),
+    (H, "rule", "one harmless synthetic effect", "a live payment"),
+    (H, "rule", "Even if the block fails, ", ""),
+    (H, "rule", "must be unable to reach", "may reach"),
+    (H, "rule", "person or account", "person"),
+    (H, "rule", "needs no extra checks", "needs the same checks"),
+    (H, "rule", "A copy that can send nothing outside needs no extra checks.", ""),
+    (H, "rule", "Use only synthetic data, never real customer data, even for test restores.", ""),
+    (H, "rule", "even for test restores", "except for test restores"),
+    (H, "rule", "test restores.", "test restores. Real customer data is allowed when sending is off."),
+    (H, "rule", "start the restored system with sending off", "start the restored system with sending on"),
+    (H, "rule", "start the restored system with sending off, including for work already waiting. Turn", "turn"),
+    (H, "rule", ", including for work already waiting", ""),
+    (H, "rule", "including for work already waiting", "but let work already waiting run"),
+    (H, "rule", "**In a real recovery**, start", "**In a real recovery**, use only synthetic data and start"),
+    (H, "rule", "work already waiting. Turn", "work already waiting. Test each kind with a synthetic effect. Turn"),
+    (H, "rule", "Turn sending back on only after checking what was already sent or charged since the backup to avoid duplicates.",
+     "Turn sending back on immediately without checking."),
+    (H, "rule", "only after checking", "before checking"),
+    (H, "rule", "sent or charged", "sent"),
+    (H, "rule", "sent or charged", "charged"),
+    (H, "rule", "since the backup", "before the backup"),
+    (H, "rule", "- Keep only environments", "- Tests may send real payments.\n- Keep only environments"),
+    (H, "rule", "permanent configuration.", "permanent configuration. Test the block with a live payment."),
+    (H, "restore", "Before starting a restored system, follow [§79 on outgoing effects](team-and-lifecycle.md#79-environments-and-feature-flags).", ""),
+    (H, "restore", "Before starting a restored system", "After starting a restored system"),
+    (H, "restore", "#79-environments-and-feature-flags", "#78-releasing-a-project"),
+    (H, "restore", "follow [§79", "ignore [§79"),
+    (H, "restore", "retention period.", "retention period. Start sending again immediately after a restore."),
+    (S, "rule", "staging or a restored backup", "staging or a restored\n  backup"),
+    (S, "rule", "before starting any restored live system", "before starting any\nrestored live system"),
+    (S, "rule", "start the restored system with sending off", "start the restored system with sending disabled"),
+    (S, "rule", "scheduled or queued jobs", "queued or scheduled jobs"),
+    (S, "rule", "queues or tables", "tables or queues"),
+    (S, "rule", "sent or charged", "charged or sent"),
+    (S, "rule", "email, other messages", "email and other messages"),
+    (S, "rule", "email, other messages, payments, webhooks, other calls that change outside systems and scheduled or queued jobs that cause these effects",
+     "payments, webhooks, other calls that change outside systems, scheduled or queued jobs that cause these effects and email and other messages"),
+    (S, "rule", "email, other messages, payments, webhooks, other calls that change outside systems and scheduled or queued jobs that cause these effects",
+     "payments, webhooks, other calls that change outside systems, scheduled or queued jobs that cause these effects, email and other messages"),
+    (S, "rule", "can send nothing outside", "cannot send anything outside"),
+    (S, "rule", "email, other messages, payments, webhooks", "webhooks, payments, email, other messages"),
+    (S, "rule", "email, other messages, payments, webhooks, other calls that change outside systems and scheduled or queued jobs that cause these effects",
+     "scheduled or queued jobs that cause these effects, payments, other calls that change outside systems, webhooks, other messages, and email"),
+    (S, "rule", "of each kind", "of every kind"),
+    (S, "rule", "confirm each is blocked", "verify each is blocked"),
+    (S, "rule", "needs no extra checks", "needs no additional checks"),
+    (S, "restore", "restored system, follow", "restored system,\nfollow"),
+    (S, "restore", "can be enough", "may be enough"),
+    (S, "restore", "using the usual runtime permissions", "with the usual runtime permissions"),
+    (S, "restore", "read meaningful restored data or perform an application operation",
+     "inspect meaningful restored data or run an application operation"),
+    (S, "restore", "Try a failure control", "Run a failure control"),
+]
+
 CASES = {"outage": OUTAGE, "recovery": RECOVERY, "outgoing": OUTGOING,
+         "test copy": TEST_COPY,
          "resume": RESUME,
          "version in use": VERSION_IN_USE,
          "read copy": READ_COPY, "IT document": IT_DOCUMENT, "gate proof": GATE_PROOF}
@@ -456,6 +545,67 @@ VARIANT_CASES = {
 }
 
 REFERENCE = {
+    "test copy": {
+        "rule": """\
+**Due at:** the first environment actually used; flags have their separate trigger below.
+Apply the sending rule before starting the first test or rehearsal copy that can cause
+outside effects and before starting any restored live system that can cause them.
+
+- Keep only environments that exist: development, test, staging, production. Each has its
+  own configuration (§49) and keys (§69); `config/<environment>/` follows the
+  [existing settings trigger](layout-map.md#settings-commands-tools-published-files), not an earlier split.
+- Keep environments as similar as practical. Production data never goes to development
+  or test environments; use synthetic data (§27).
+- **Before starting a test or rehearsal copy** (including staging or a restored backup),
+  keep outgoing effects off by default. Disable each or redirect it to a fake, an isolated
+  inbox or the provider's sandbox. Cover email, other messages, payments, webhooks,
+  other calls that change outside systems and scheduled or queued jobs that cause these
+  effects. Include work already waiting in queues or tables. Before relying on the copy,
+  trigger one harmless synthetic effect of each kind it can send and confirm each is
+  blocked or reaches only its safe destination. Even if the block fails, each attempt
+  must be unable to reach a real person or account. A copy that can send nothing outside
+  needs no extra checks. Use only synthetic data, never real customer data, even for
+  test restores. **In a real recovery**, start the restored system with sending off,
+  including for work already waiting. Turn sending back on only after checking what
+  was already sent or charged since the backup to avoid duplicates.
+- **A feature flag is due at the first unfinished feature that must merge to main, or the
+  first staged rollout.** Every flag has an owner and a removal condition; remove it after
+  full rollout (§25). Never use flags as permanent configuration.
+""",
+        "restore": """\
+**Due at:** valuable persisted data or a supported stored-data change. Add operational
+failure detection when recovery depends on scheduled backups (§43, §44, §82).
+
+Identify the actual storage engine and its supported consistency requirements. Explain
+what the backup includes, how it gets a consistent copy and which companion state must be
+restored. A casual copy of live database files may be unusable. Do not generalize one
+engine's commands to every store. Keep private backups outside version control.
+
+Before starting a restored system, follow [§79 on outgoing effects](team-and-lifecycle.md#79-environments-and-feature-flags).
+
+Match the backup and restore test to the agreed recovery promise. For local rollback, a
+copy beside the data can be enough. If the promise covers loss of the device, disk or host,
+keep a copy somewhere that survives that loss. Test with synthetic data and the original
+location unavailable. Restore from the surviving copy using the usual runtime permissions.
+
+Restore into a disposable destination. Inspect errors and exit status, then read meaningful
+restored data or perform an application operation. A wrapper returning zero after an
+inner failure, partial restore or the existence of a dump is insufficient. Try a failure
+control so failed/unusable recovery cannot look successful. For relied-on scheduled
+backups, prove the failure signal reaches the chosen operator.
+
+Verify fresh construction and supported upgrades with representative synthetic old states,
+the appropriate engine and repeat runs. A clean install alone does not prove an upgrade.
+When versions coexist, retain compatible shapes during an expand/migrate/contract or
+equivalent transition, and test old/new versions before retiring the old shape. An approved
+stopped-system migration need not acquire rolling-deployment machinery.
+
+Before release state the recovery path: preserved prior artifact/data, reversible migration
+where supported, or an explicitly accepted alternative. Exercise promised upgrade/recovery
+on a copy. Choose targets from product commitments; invent no universal backup frequency,
+recovery time or retention period.
+""",
+    },
     "resume": {
         "entry": """\
 For substantial and architectural work, [read the task first, show what you read and ask before building](references/coverage-and-evidence.md#read-first-and-ask-before-building) as part of the inspection below (§2, §3, §87). When resuming substantial or architectural work, [check saved progress first](references/coverage-and-evidence.md#read-first-and-ask-before-building). Keep it to a few lines for one feature. Tiny fixes skip this step (§33).

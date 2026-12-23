@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.29.0 — 2026-12-23
+
+- Before starting a test or rehearsal copy, block or redirect outgoing effects, including queued work. Check each kind with a harmless synthetic attempt before relying on the copy.
+- During a real recovery, start the restored system with sending off, including for work already waiting. Check what was sent or charged since the backup before turning sending back on to avoid duplicates.
+
 ## 1.28.0 — 2026-12-20
 
 - When resuming substantial or architectural work, check the saved task, decisions, source, evidence and permission for the next step. Reuse checks that still apply. Tiny work stays exempt.

@@ -1,6 +1,6 @@
 # Idea: a test copy must not cause real side effects
 
-**Status: idea only, not decided.** Nothing in the skill has changed. Noted 2026-12-23.
+**Status: added in 1.29.0 in §79, with a pointer from §89.** Noted 2026-12-23.
 
 ## Source
 
@@ -18,9 +18,13 @@ business event twice.
 
 When a copy of a system is run for testing, its answers are thrown away but its side effects are not.
 It could still send real emails, messages, payments or webhooks, or run scheduled jobs.
+These examples are our extension of the lesson. The article makes no claim about email,
+payments, webhooks or jobs.
 
 ## What the skill already says
 
+- Development and tests use synthetic mail in an isolated inbox or fake sender
+  ([platform services](../../skills/software-engineering-build-standard/references/platform-services.md), §96).
 - Never call a live third party from tests:
   [platform services](../../skills/software-engineering-build-standard/references/platform-services.md), §98.
 - Production data never goes to development or test environments; use synthetic data:
@@ -40,9 +44,10 @@ only the side-effects lesson fits, not copying live data.
 > everything it can send out: email, messages, payments, webhooks and scheduled jobs. Check that
 > nothing real can leave it.
 
-## To decide
+## Decided
 
-- [ ] Add the rule, or leave the skill as it is because the current rules are enough.
-- [ ] If added: which section it belongs in, and when it is due.
+- [x] Add the rule because a running copy can send real effects even when nobody uses its answers.
+- [x] Put it in §79, due before starting the first test or rehearsal copy that can cause outside effects
+  and before starting any restored live system that can cause them.
 
 Stripe's database proxy, cursor mapping and whole-shard copies are for its own scale and are not proposed.

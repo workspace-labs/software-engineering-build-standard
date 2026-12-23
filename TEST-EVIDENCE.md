@@ -4,6 +4,43 @@ The dated records below distinguish executed checks from behavioral exercises an
 Each record remains evidence for its original revision; earlier cross-platform results do not
 certify the current local release candidate.
 
+## 1.29.0 — 2026-12-23
+
+On arm64 macOS, Python 3.15.2 and 3.9.6 each ran
+`-B -m unittest discover -s tests -v`. Each passed 121/121 on the clean base
+(`adf2339780b5da9c1be7e594dc142d08b8c13df9`) and 122/122 on the
+candidate, with zero skips. Before the instructions changed, the new
+`test_copies_cannot_send_real_effects` failed on both interpreters for the
+missing §79 duties and §89 link. The final test reproduced that failure on
+an export of the base package and passed on the revised package.
+
+Early checks rejected equivalent wording, including reversed pairs and
+grouping email with other messages at the end of the list. Before review,
+each interpreter rejected 51 harmful edits and accepted 18 equivalent edits
+both on frozen text and in a disposable package. Missing or empty guides
+failed the test. Invalid UTF-8 raised a decoding error.
+
+Review found that §79 assumed sending was already off at live startup.
+On each interpreter the revised test failed on the reviewed candidate for
+the missing live trigger and startup instruction. It also failed on the base
+export and passed after the correction. Both full suites passed 122/122
+with zero skips. Eight new harmful cases cover timing, sending at startup,
+waiting work and applying test-only duties to live recovery. Two new cases
+preserve the meaning. Each interpreter rejected all 59 harmful edits and
+accepted all 20 equivalent edits on frozen text and in a disposable package.
+
+Separate local checks on each interpreter accepted 1,680 effect lists across
+all orders, with email and other messages separate or grouped, with and without
+a final comma before “and”. All 5,040 variants that omitted the first item,
+replaced the last with the first or changed the final “and” to “or” failed.
+All 32 combinations of the existing §89 wording alternatives passed and all
+32 with the instruction to follow §79 reversed failed.
+
+These checks compare two sections with frozen text and may reject other
+equivalent phrasing. They cannot prove that a builder will follow the rule or
+that a running copy blocks real effects. No agent exercises, hosted CI or
+installation checks were run.
+
 ## 1.28.0 — 2026-12-20
 
 On arm64 macOS, Python 3.15.2 and 3.9.6 each ran

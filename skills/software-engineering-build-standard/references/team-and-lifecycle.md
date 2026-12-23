@@ -119,12 +119,26 @@ Apply the selected [distribution and assurance checks (§90)](coverage-and-evide
 ## §79 Environments and feature flags
 
 **Due at:** the first environment actually used; flags have their separate trigger below.
+Apply the sending rule before starting the first test or rehearsal copy that can cause
+outside effects and before starting any restored live system that can cause them.
 
 - Keep only environments that exist: development, test, staging, production. Each has its
   own configuration (§49) and keys (§69); `config/<environment>/` follows the
   [existing settings trigger](layout-map.md#settings-commands-tools-published-files), not an earlier split.
 - Keep environments as similar as practical. Production data never goes to development
   or test environments; use synthetic data (§27).
+- **Before starting a test or rehearsal copy** (including staging or a restored backup),
+  keep outgoing effects off by default. Disable each or redirect it to a fake, an isolated
+  inbox or the provider's sandbox. Cover email, other messages, payments, webhooks,
+  other calls that change outside systems and scheduled or queued jobs that cause these
+  effects. Include work already waiting in queues or tables. Before relying on the copy,
+  trigger one harmless synthetic effect of each kind it can send and confirm each is
+  blocked or reaches only its safe destination. Even if the block fails, each attempt
+  must be unable to reach a real person or account. A copy that can send nothing outside
+  needs no extra checks. Use only synthetic data, never real customer data, even for
+  test restores. **In a real recovery**, start the restored system with sending off,
+  including for work already waiting. Turn sending back on only after checking what
+  was already sent or charged since the backup to avoid duplicates.
 - **A feature flag is due at the first unfinished feature that must merge to main, or the
   first staged rollout.** Every flag has an owner and a removal condition; remove it after
   full rollout (§25). Never use flags as permanent configuration.
